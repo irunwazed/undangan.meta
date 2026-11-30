@@ -1,0 +1,11 @@
+---
+/** Balon kata. (x,y) = ujung ekor balon. */
+interface Props { x: number; y: number; text: string; w?: number; tail?: number }
+const { x, y, text, w = 64, tail = 0 } = Astro.props;
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <path d="M-5-10L0 0L7-10Z" fill="var(--paper)" />
+  <rect x={-w / 2 + tail} y="-32" width={w} height="23" rx="11.5" fill="var(--paper)" stroke="var(--old-rose)" stroke-width=".8" />
+  <text x={tail} y="-16.5" text-anchor="middle" class="t-say">{text}</text>
+</g>

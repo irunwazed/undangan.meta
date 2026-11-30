@@ -1,0 +1,139 @@
+/* ============================ IV. LAMPAHAN (FILM) ============================ */
+.film { position: relative; padding-bottom: 88px; }
+.film-track { position: relative; }
+.film-stage { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 88px 20px 0; }
+.film-stage > .chap { align-self: stretch; padding-left: 18px; margin-bottom: 0; }
+.film .chap-title { max-width: 12ch; }
+.film-view { width: 100%; max-width: 440px; }
+.film-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  border: 1px solid var(--rose-soft);
+  border-radius: var(--r-card);
+  background: var(--blush);
+  box-shadow: var(--shadow), 0 0 0 4px var(--bg), 0 0 0 5px var(--rose-soft);
+}
+.film-scene { position: relative; flex: none; aspect-ratio: 360 / 474; overflow: hidden; }
+/* tanpa mode film tidak perlu ruang untuk keterangan */
+.film:not([data-live]) .film-scene { aspect-ratio: 360 / 420; }
+
+/* langit */
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.sky-day { background: linear-gradient(180deg, var(--blush), var(--paper) 70%); }
+.sky-dusk { background: linear-gradient(180deg, var(--burgundy), var(--old-rose) 55%, var(--blush)); opacity: 0; }
+.sky-storm { background: linear-gradient(180deg, var(--il-storm), var(--il-hill) 75%); opacity: 0; }
+.sky-night { background: linear-gradient(180deg, var(--il-night), var(--il-velvet) 85%); opacity: 0; }
+.star { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--il-gold-hi); }
+
+/* dunia 3D: kanvas 360x420 diskalakan mengikuti lebar kartu */
+.world3d { position: absolute; inset: 0; }
+.world-scale { position: absolute; top: 0; left: 0; width: 360px; height: 474px; transform-origin: 0 0; transform: scale(var(--k, 1)); perspective: 360px; perspective-origin: 180px 210px; }
+.world { position: absolute; top: 210px; left: 180px; width: 0; height: 0; transform-style: preserve-3d; }
+.pl { position: absolute; top: 0; left: 0; width: 360px; height: 420px; backface-visibility: hidden; }
+.pl > svg { width: 360px; height: 420px; max-width: none; overflow: visible; }
+
+/* teks di dalam ilustrasi */
+.t-say { font-family: var(--f-body); font-size: 11px; font-weight: 600; fill: var(--rosewood); }
+.t-tag { font-family: var(--f-meta); font-size: 8.5px; letter-spacing: 0.16em; fill: var(--il-gold-hi); }
+.t-tag-dark { fill: var(--burgundy); }
+.t-sign { font-family: var(--f-meta); font-size: 10px; letter-spacing: 0.18em; fill: var(--burgundy); }
+.t-chalk { font-family: var(--f-meta); font-size: 11px; letter-spacing: 0.08em; fill: var(--paper); }
+.t-chalk-lg { font-size: 18px; }
+.t-shout { font-family: var(--f-body); font-size: 15px; font-weight: 800; letter-spacing: 0.06em; fill: var(--il-night); }
+.t-big { font-family: var(--f-head); font-size: 21px; font-style: italic; font-weight: 600; fill: var(--burgundy); }
+.t-script { font-family: var(--f-head); font-size: 22px; font-style: italic; fill: var(--burgundy); }
+.t-script-light { font-size: 19px; fill: var(--il-gold-hi); }
+.pl [data-pop], .pl [data-from], .pl [data-to] { transform-box: fill-box; transform-origin: center; }
+
+/* hujan */
+.film-rain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.film-rain path { stroke: var(--il-rain); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.film[data-play] .film-rain g { animation: rainfall 0.9s linear infinite; }
+@keyframes rainfall { from { transform: translateY(0); } to { transform: translateY(420px); } }
+
+/* keterangan: tanpa mode film, tampil sebagai daftar */
+.film-caps { display: grid; gap: 22px; margin: 0; padding: 18px 28px 26px; list-style: none; background: var(--bg); border-top: 1px solid var(--rose-soft); text-align: center; }
+.film-cap { display: grid; justify-items: center; align-content: end; gap: 3px; }
+.film-when { font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+.film-title { font-size: 1.2rem; }
+.film-text { font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
+
+.film-frame { position: absolute; inset: 9px; z-index: 3; border: 1px solid var(--old-rose); border-radius: calc(var(--r-card) - 8px); pointer-events: none; }
+.film-frame::after { content: ''; position: absolute; inset: 3px; border: 0.5px solid var(--old-rose); border-radius: inherit; opacity: 0.6; }
+.film-corner { position: absolute; z-index: 3; width: 34px; height: 34px; color: var(--old-rose); pointer-events: none; }
+.film-corner-tl { top: 4px; left: 4px; }
+.film-corner-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+.film-corner-bl { bottom: 4px; left: 4px; transform: scaleY(-1); }
+.film-corner-br { bottom: 4px; right: 4px; transform: scale(-1); }
+.film-foot { display: none; }
+
+/* ---- mode film (digerakkan gulir) ---- */
+.film[data-live] .film-track { height: calc(100svh + var(--n) * 86svh); }
+.film[data-live] .film-stage { position: sticky; top: 0; height: 100svh; justify-content: center; gap: clamp(10px, 2svh, 18px); padding: 14px 20px calc(76px + env(safe-area-inset-bottom)); overflow: hidden; }
+.film[data-live] .film-view { max-width: min(440px, max(250px, (100svh - 345px) * 0.76)); }
+.film[data-live] .film-caps { position: absolute; inset: auto 0 0; z-index: 2; gap: 0; padding: 0; background: none; border: 0; pointer-events: none; }
+.film[data-live] .film-cap { grid-area: 1 / 1; padding: 34px 22px 20px; opacity: 0; background: linear-gradient(to top, rgba(50, 26, 34, 0.96) 0, rgba(50, 26, 34, 0.88) 74%, transparent); text-shadow: 0 1px 6px rgba(50, 26, 34, 0.7); }
+.film[data-live] .film-when { color: var(--rose-soft); font-size: 10px; }
+.film[data-live] .film-title { font-size: clamp(1rem, 5.4cqi, 1.25rem); color: var(--paper); }
+.film[data-live] .film-text { font-size: clamp(0.72rem, 3.5cqi, 0.88rem); line-height: 1.45; color: rgba(255, 251, 247, 0.92); }
+.film[data-live] .film-foot { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 420px; }
+.thread { flex: 1 1 0; min-width: 0; height: 30px; overflow: visible; }
+.thread path { fill: none; stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.thread-base { stroke: var(--line); }
+.thread-fill { stroke: var(--accent); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.film-count { flex: none; font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+.film-count b { color: var(--ink); font-weight: 500; }
+.film-play { display: inline-flex; flex: none; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--f-meta); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.film-play svg { width: 16px; height: 16px; color: var(--accent); }
+.film-play[aria-pressed='true'] .i-play, .film-play[aria-pressed='false'] .i-pause { display: none; }
+
+/* ---- animasi ambien (aktif saat film terlihat) ---- */
+.film [class*='anim-'] { transform-box: fill-box; transform-origin: center; }
+.film[data-play] .anim-glow { animation: a-glow 2.8s ease-in-out infinite; }
+@keyframes a-glow { 50% { opacity: 0.65; transform: scale(1.12); } }
+.film[data-play] .anim-beat { animation: a-beat 2.2s ease-in-out infinite; }
+@keyframes a-beat { 12% { transform: scale(1.2); } 24% { transform: scale(1); } }
+.film[data-play] .anim-float { animation: a-float 3.4s ease-in-out infinite alternate; }
+@keyframes a-float { to { transform: translate(5px, -9px) rotate(-4deg); } }
+.film[data-play] .anim-cloud { animation: a-cloud 7s ease-in-out infinite alternate; }
+@keyframes a-cloud { from { transform: translateX(-10px); } to { transform: translateX(14px); } }
+.film[data-play] .anim-flash { animation: a-flash 3.4s steps(1) infinite; }
+@keyframes a-flash { 0%, 100% { opacity: 0; } 62% { opacity: 1; } 66% { opacity: 0.1; } 70% { opacity: 1; } 76% { opacity: 0; } }
+.film .anim-sway { transform-origin: 50% 100%; }
+.film[data-play] .anim-sway { animation: a-sway 2.6s ease-in-out infinite alternate; }
+@keyframes a-sway { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+.film .anim-ripple { fill: none; stroke: var(--paper); stroke-width: 1.2; opacity: 0; }
+.film[data-play] .anim-ripple { animation: a-ripple 1.7s ease-out infinite; }
+@keyframes a-ripple { 0% { opacity: 0.8; transform: scale(0.4); } 100% { opacity: 0; transform: scale(2.6); } }
+.film[data-play] .anim-steam { animation: a-steam 2.4s ease-in-out infinite; }
+@keyframes a-steam { from { opacity: 0.9; transform: translateY(2px); } to { opacity: 0; transform: translateY(-8px); } }
+.film[data-play] .anim-twinkle, .film[data-play] .star { animation: a-twinkle 2.2s ease-in-out infinite; }
+@keyframes a-twinkle { 50% { opacity: 0.25; } }
+.film[data-play] .anim-rise { animation: a-rise 2.8s ease-out infinite; }
+@keyframes a-rise { 0% { opacity: 0; transform: translateY(10px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-48px); } }
+.film[data-play] .anim-burst { animation: a-burst 1.8s ease-out infinite; }
+@keyframes a-burst { 0% { opacity: 0; transform: scale(0.2); } 18% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
+.film[data-play] .anim-confetti { animation: a-confetti 4.5s linear infinite; }
+@keyframes a-confetti { 0% { transform: translate(0, -20px) rotate(0); opacity: 0; } 8% { opacity: 1; } 100% { transform: translate(14px, 360px) rotate(520deg); opacity: 0.2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .film *, .film *::after { animation: none !important; }
+}
+
+/* titik tumpu transform dunia 3D harus di sudut kiri atas */
+.world, .pl { transform-origin: 0 0; }
+
+/* layar pendek: kepala babak diperkecil agar tidak terpotong */
+@media (max-height: 720px) {
+  .film[data-live] .film-stage { padding-top: 10px; padding-bottom: 70px; gap: 8px; }
+  .film[data-live] .film-stage > .chap { gap: 4px; }
+  .film[data-live] .chap-title { max-width: none; font-size: 1.35rem; }
+  .film[data-live] .chap-num { display: none; }
+  .film[data-live] .film-view { max-width: min(440px, max(240px, (100svh - 225px) * 0.76)); }
+  .film[data-live] .film-foot { height: 44px; }
+  .film[data-live] .film-play { height: 42px; }
+}

@@ -1,0 +1,29 @@
+---
+/** Pangestu — buku tamu bergaya kanal #doa-restu (disimpan di browser tamu). */
+import Chapter from './Chapter.astro';
+import Icon from './Icon.astro';
+---
+
+<section class="sec gb" id="ucapan" aria-labelledby="sec-wish">
+  <Chapter n={5} name="Pangestu · doa restu" title="Titip doa untuk kami" id="sec-wish" />
+  <p class="body gb-lead" data-rise>Tulis doa dan ucapanmu untuk kedua mempelai.</p>
+  <div class="gb-channel" data-rise>
+    <div class="gb-channel-head">
+      <h3 class="gb-channel-name"><span aria-hidden="true">#</span> doa-restu</h3>
+      <span class="gb-count mono" id="gb-count">belum ada pesan</span>
+    </div>
+    <form class="gb-form" id="gb-form" novalidate>
+      <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" autocomplete="name" aria-label="Nama" />
+      <textarea class="gb-input gb-text" name="text" rows="3" maxlength="500" placeholder="Tulis doa untuk kedua mempelai…" aria-label="Pesan"></textarea>
+      <p class="gb-error" role="alert" hidden></p>
+      <div class="gb-form-foot">
+        <span class="mono gb-left" aria-hidden="true">0/500</span>
+        <button class="btn btn-cta btn-sm" type="submit"><Icon name="send" />Kirim</button>
+      </div>
+    </form>
+    <p class="gb-state small muted" id="gb-empty">Belum ada doa. Jadilah yang pertama menulis.</p>
+    <ol class="gb-threads" id="gb-threads" aria-label="Doa restu tamu" aria-live="polite"></ol>
+    <button class="gb-more mono" id="gb-more" type="button" hidden>Tampilkan lebih banyak</button>
+  </div>
+  <p class="small muted gb-note">Ucapan tersimpan di perangkat ini sebagai kenang-kenangan.</p>
+</section>

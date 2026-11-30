@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 565" width="374" height="565">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dcd2"/><stop offset="1" stop-color="#fffbf7"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b76e79"/><stop offset="1" stop-color="#7b2d3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="374" height="565" fill="url(#bg)"/>
+  <path d="M42 565V210C42 128 108 66 187 66S332 128 332 210V565" fill="none" stroke="#b76e79" stroke-width="2" opacity=".45"/>
+  <g fill="#a9b79a" opacity=".7">
+    <ellipse cx="46" cy="430" rx="12" ry="34" transform="rotate(-34 46 430)"/><ellipse cx="82" cy="470" rx="11" ry="30" transform="rotate(-58 82 470)"/>
+    <ellipse cx="328" cy="430" rx="12" ry="34" transform="rotate(34 328 430)"/><ellipse cx="292" cy="470" rx="11" ry="30" transform="rotate(58 292 470)"/>
+  </g>
+  <!-- kerudung belakang -->
+  <path d="M187 112C104 112 92 190 94 256C96 308 74 358 66 400C100 424 140 430 187 430S274 424 308 400C300 358 278 308 280 256C282 190 270 112 187 112Z" fill="#d9a0a8"/>
+  <!-- gaun -->
+  <path d="M187 332C128 334 82 372 68 440L46 565H328L306 440C292 372 246 334 187 332Z" fill="url(#dress)"/>
+  <path d="M187 400V565" stroke="#f6dfc0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <!-- leher & wajah -->
+  <path d="M164 280H210V330Q187 350 164 330Z" fill="#e2b393"/>
+  <ellipse cx="187" cy="232" rx="63" ry="73" fill="#f1cdb0"/>
+  <!-- kerudung depan -->
+  <path d="M122 232C116 134 258 134 252 232C240 186 216 170 187 170S134 186 122 232Z" fill="#d9a0a8"/>
+  <path d="M123 230C124 292 150 316 187 318S250 292 251 230C272 300 262 336 300 396C262 380 236 400 187 400S112 380 74 396C112 336 102 300 123 230Z" fill="#e8c4c9"/>
+  <path d="M130 318Q187 372 244 318M112 352Q187 410 262 352" fill="none" stroke="#b76e79" stroke-width="2" opacity=".6"/>
+  <!-- wajah -->
+  <g fill="none" stroke="#4a2c33" stroke-linecap="round">
+    <path d="M150 218Q162 210 175 217M199 217Q212 210 224 218" stroke-width="3.2"/>
+    <path d="M153 236Q163 228 174 236M200 236Q211 228 221 236" stroke-width="4"/>
+    <path d="M186 240Q183 254 190 257" stroke-width="2" stroke="#b9805e"/>
+  </g>
+  <path d="M168 272Q187 292 206 272Q187 280 168 272Z" fill="#9d5763"/>
+  <ellipse cx="148" cy="256" rx="13" ry="8" fill="#e9a4ac" opacity=".65"/>
+  <ellipse cx="226" cy="256" rx="13" ry="8" fill="#e9a4ac" opacity=".65"/>
+  <!-- bros bunga -->
+  <g transform="translate(235 330)">
+    <g fill="#fffbf7">
+      <ellipse cy="-11" rx="7" ry="11"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(288)"/>
+    </g>
+    <circle r="6" fill="#c9975f"/>
+  </g>
+</svg>

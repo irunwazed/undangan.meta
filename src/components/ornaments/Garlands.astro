@@ -1,0 +1,36 @@
+---
+/** Untaian melati yang berayun di sudut atas. */
+const strands = [{ x: 3, len: 210 }, { x: 11, len: 150 }, { x: 19, len: 104 }];
+const buds = (len: number) => {
+  const list: { y: number; bud: boolean }[] = [];
+  for (let y = 14, i = 0; y < len - 30; y += 22, i++) list.push({ y, bud: i % 2 === 1 });
+  return list;
+};
+const petal = 'M0 0C-3.2-3-3-8.6 0-9.6C3-8.6 3.2-3 0 0Z';
+const turns = [0, 72, 144, 216, 288];
+---
+
+<div class="garlands" aria-hidden="true">
+  {['left', 'right'].map((side, s) =>
+    strands.map((st, i) => (
+      <svg class="strand" viewBox={`0 0 40 ${st.len}`} width="40" height={st.len} fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" style={`${side}:${st.x}%;--sway-delay:${-(1.3 * i + 0.7 * s)}s`}>
+        <path d={`M20 0V${st.len - 28}`} stroke-width=".8" />
+        {buds(st.len).map((b) =>
+          b.bud ? (
+            <path class="petal" d={`M20 ${b.y - 6}c3.4 4 3.4 9 0 12c-3.4-3-3.4-8 0-12Z`} />
+          ) : (
+            <g transform={`translate(20 ${b.y})`}>
+              {turns.map((r) => <path class="petal" d={petal} transform={`rotate(${r})`} />)}
+              <circle r="1.5" fill="currentColor" stroke="none" />
+            </g>
+          )
+        )}
+        <g transform={`translate(20 ${st.len - 26}) scale(1.25)`}>
+          {turns.map((r) => <path class="petal" d={petal} transform={`rotate(${r})`} />)}
+          <circle r="1.5" fill="currentColor" stroke="none" />
+        </g>
+        <path d={`M16 ${st.len - 18}l-2 14M20 ${st.len - 17}v16M24 ${st.len - 18}l2 14`} stroke-width=".8" />
+      </svg>
+    ))
+  )}
+</div>

@@ -1,0 +1,45 @@
+---
+/** Layout dasar — meta, font, dan shell halaman. */
+import { invitation } from '../config/invitation';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string }
+const { title = invitation.meta.title, description = invitation.meta.description } = Astro.props;
+const { meta } = invitation;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content={meta.themeColor} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Preview link (OG / WhatsApp) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="id_ID" />
+    {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..700,0..100,0..1;1,9..144,300..700,0..100,0..1&family=Noto+Sans+Javanese&family=Plus+Jakarta+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="is-locked">
+    <slot />
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

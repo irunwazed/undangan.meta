@@ -1,0 +1,92 @@
+---
+/** Pagelaran — tiket "Karcis lakon": jadwal, lokasi, RSVP, QR peta, kalender. */
+import QRCode from 'qrcode';
+import { invitation } from '../config/invitation';
+import { formatDateID, formatRangeID } from '../utils/dates';
+import Chapter from './Chapter.astro';
+import Icon from './Icon.astro';
+
+const { event, maps, theme } = invitation;
+const main = event.moments[0];
+const parts = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+}).formatToParts(new Date(main.start));
+const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+const range = (m: (typeof event.moments)[number]) =>
+  formatRangeID(m.start, m.end, m.until).replace(/ WIB s\/d Selesai/, ' WIB – selesai');
+
+const qr = QRCode.create(maps.url, { errorCorrectionLevel: 'M' });
+const size = qr.modules.size;
+let path = '';
+for (let y = 0; y < size; y++)
+  for (let x = 0; x < size; x++) if (qr.modules.get(y, x)) path += `M${x} ${y}h1v1h-1z`;
+---
+
+<section class="sec pagelaran" aria-labelledby="sec-when">
+  <Chapter n={3} name="Pagelaran" title="Waktu dan tempat" id="sec-when" />
+  <div class="ticket" data-rise="ticket">
+    <div class="ticket-main">
+      <p class="ticket-head mono"><span>Karcis lakon</span><span>No. {theme.ticketNo}</span></p>
+      <div class="ticket-date">
+        <span class="ticket-day">{get('day')}</span>
+        <span class="ticket-month">{get('month')}<br />{get('year')}</span>
+        <span class="ticket-wd mono">{get('weekday')}</span>
+      </div>
+      <dl class="ticket-rows">
+        {event.moments.map((m) => (
+          <div>
+            <dt class="sk-title">{m.label}</dt>
+            <dd class="mono">{range(m)}</dd>
+            <dd class="ticket-row-date">{formatDateID(m.start)}</dd>
+          </div>
+        ))}
+      </dl>
+      <address class="ticket-venue">
+        <strong>{main.venue}</strong>
+        <span>{main.address}</span>
+        {maps.hint && <span><em>{maps.hint}</em></span>}
+      </address>
+    </div>
+    <div class="ticket-stub">
+      <div class="ticket-for">
+        <p class="meta">Untuk</p>
+        <p class="ticket-guest sk-title" data-guest>Bapak/Ibu/Saudara/i</p>
+        <div class="rsvp-slot" data-rsvp></div>
+      </div>
+      <figure class="mapqr">
+        <svg viewBox={`-2 -2 ${size + 4} ${size + 4}`} role="img" aria-label={`Kode QR peta lokasi ${main.venue}`} shape-rendering="crispEdges">
+          <rect class="mapqr-bg" x="-2" y="-2" width={size + 4} height={size + 4} />
+          <path class="mapqr-ink" d={path} />
+        </svg>
+        <figcaption>
+          <span class="meta">QR lokasi</span>
+          <span class="small muted">Pindai dengan kamera ponsel untuk membuka peta ke lokasi acara.</span>
+        </figcaption>
+      </figure>
+      <div class="ticket-actions">
+        <a class="btn btn-cta btn-lg" href={maps.url} target="_blank" rel="noopener noreferrer"><Icon name="pin" />Buka peta</a>
+        <button class="btn btn-lg" type="button" id="btn-ics"><Icon name="calendar" />Simpan ke kalender</button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="map" data-rise>
+    <div class="map-frame" id="map-frame">
+      <iframe
+        src={maps.embed}
+        title={`Peta lokasi ${main.venue}`}
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+      <button type="button" class="map-shield" id="map-shield">
+        <span class="mono"><Icon name="pin" />Ketuk untuk menggeser peta</span>
+      </button>
+    </div>
+    <figcaption class="map-info">
+      <p class="map-venue">{main.venue}</p>
+      <button class="btn btn-sm" type="button" data-copy={`${main.venue}, ${main.address}`} data-copy-msg="Alamat tersalin">
+        <Icon name="copy" />Salin alamat
+      </button>
+    </figcaption>
+  </figure>
+</section>

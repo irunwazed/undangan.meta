@@ -1,0 +1,212 @@
+/* Tur otomatis: undangan bergulir sendiri, berhenti saat disentuh, lalu lanjut */
+import { $, reduceMotion, clamp, smooth } from './lib.js';
+import { filmScrollY, PLAY_EVENT } from './film.js';
+
+/* [detik, section, posisi 0..1 di dalam section] — atau film pada waktu t */
+const TIMELINE = [
+  { at: 0, sec: '.hero', f: 0 },
+  { at: 7, sec: '.hero', f: 0 },
+  { at: 10, sec: '.opening', f: 0 },
+  { at: 21, sec: '.opening', f: 1 },
+  { at: 24, sec: '.paraga', f: 0 },
+  { at: 36, sec: '.paraga', f: 1 },
+  { at: 39, sec: '.pagelaran', f: 0 },
+  { at: 54, sec: '.pagelaran', f: 1 },
+  { at: 59, film: 0 },
+  { at: 71, film: 1 },
+  { at: 82, film: 2 },
+  { at: 93, film: 3 },
+  { at: 105, film: 4 },
+  { at: 118, film: 5 },
+];
+const TOTAL = TIMELINE[TIMELINE.length - 1].at;
+
+export function initTour() {
+  if (reduceMotion) return;
+  const toggle = $('#tour-toggle');
+  const left = $('#tour-left');
+  const hint = $('#tour-hint');
+  const nudge = $('#tour-nudge');
+  const countEl = $('#tour-count');
+  const ring = nudge && $('.tournote-ring', nudge);
+  if (!toggle) return;
+
+  let state = 'paused'; // running | paused | done
+  let elapsed = 0;
+  let y = 0;
+  let raf = 0;
+  let prev = 0;
+  let idleTimer = 0;
+  let countTimer = 0;
+  let cancels = 0;
+  let autoResume = true;
+
+  const spotY = (spot) => {
+    const maxY = document.documentElement.scrollHeight - window.innerHeight;
+    if ('film' in spot) return clamp(filmScrollY(spot.film) ?? window.scrollY, 0, maxY);
+    const el = $(spot.sec);
+    if (!el) return window.scrollY;
+    const rect = el.getBoundingClientRect();
+    return clamp(rect.top + window.scrollY + spot.f * Math.max(0, rect.height - window.innerHeight), 0, maxY);
+  };
+
+  const targetAt = (time) => {
+    for (let i = 1; i < TIMELINE.length; i++) {
+      const b = TIMELINE[i];
+      if (time > b.at) continue;
+      const a = TIMELINE[i - 1];
+      const k = (time - a.at) / (b.at - a.at);
+      const glide = a.sec !== b.sec; // perpindahan antar section dibuat halus
+      return spotY(a) + (spotY(b) - spotY(a)) * (glide ? smooth(k) : k);
+    }
+    return spotY(TIMELINE[TIMELINE.length - 1]);
+  };
+
+  /* lanjutkan tur dari posisi gulir sekarang */
+  const timeFromScroll = () => {
+    let best = 0;
+    let gap = Infinity;
+    for (let t = 0; t <= TOTAL; t += 0.5) {
+      const d = Math.abs(targetAt(t) - window.scrollY);
+      if (d < gap) {
+        gap = d;
+        best = t;
+      }
+    }
+    return best;
+  };
+
+  const paint = () => {
+    toggle.setAttribute('aria-pressed', String(state === 'running'));
+    toggle.setAttribute('aria-label', state === 'running' ? 'Jeda tur otomatis' : 'Jalankan tur otomatis');
+    const s = Math.max(0, Math.ceil(TOTAL - elapsed));
+    left.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    toggle.hidden = state === 'done';
+  };
+
+  const clearNudge = () => {
+    window.clearTimeout(idleTimer);
+    window.clearInterval(countTimer);
+    countTimer = 0;
+    if (nudge) nudge.hidden = true;
+  };
+
+  const frame = (now) => {
+    if (state !== 'running') return;
+    const dt = Math.min(0.05, (now - prev) / 1000);
+    prev = now;
+    if (Math.abs(window.scrollY - y) > 40) return pause();
+    elapsed = Math.min(TOTAL, elapsed + dt);
+    const target = targetAt(elapsed);
+    const move = (target - y) * Math.min(1, 4 * dt);
+    y += clamp(move, -1200 * dt, 1200 * dt);
+    window.scrollTo({ top: y, behavior: 'instant' });
+    if (elapsed >= TOTAL && Math.abs(target - y) < 2) {
+      state = 'done';
+      paint();
+      return;
+    }
+    paint();
+    raf = requestAnimationFrame(frame);
+  };
+
+  const run = () => {
+    clearNudge();
+    state = 'running';
+    y = window.scrollY;
+    prev = performance.now();
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(frame);
+    paint();
+  };
+
+  const waitIdle = () => {
+    clearNudge();
+    if (!autoResume || state !== 'paused') return;
+    idleTimer = window.setTimeout(() => {
+      const typing = document.activeElement?.matches('input, textarea');
+      const pastEnd = window.scrollY > targetAt(TOTAL) + window.innerHeight * 0.5;
+      if (typing || document.hidden || pastEnd) return waitIdle();
+      let n = 5;
+      const show = () => {
+        countEl.textContent = String(n);
+        ring?.style.setProperty('--n', String(n / 5));
+      };
+      show();
+      nudge.hidden = false;
+      countTimer = window.setInterval(() => {
+        n -= 1;
+        if (n > 0) return show();
+        elapsed = timeFromScroll();
+        run();
+      }, 1000);
+    }, 3500);
+  };
+
+  function pause(wait = true) {
+    if (state !== 'running') return;
+    state = 'paused';
+    cancelAnimationFrame(raf);
+    if (hint) hint.hidden = true;
+    paint();
+    if (wait) waitIdle();
+  }
+
+  const interrupted = () => {
+    if (state === 'running') return pause();
+    if (state !== 'paused') return;
+    if (countTimer) {
+      cancels += 1;
+      if (cancels >= 2) autoResume = false;
+    }
+    waitIdle();
+  };
+
+  window.addEventListener('wheel', (e) => Math.abs(e.deltaY) > 4 && interrupted(), { passive: true });
+  window.addEventListener('touchmove', interrupted, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) interrupted();
+  });
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target.closest?.('#tour-toggle, #tour-nudge, #music-toggle, .critters')) return;
+    interrupted();
+  });
+  window.addEventListener('focusin', (e) => e.target.matches?.('input, textarea') && pause());
+  window.addEventListener(PLAY_EVENT, () => {
+    autoResume = false;
+    clearNudge();
+    pause(false);
+  });
+
+  toggle.addEventListener('click', () => {
+    if (state === 'running') {
+      autoResume = false;
+      pause(false);
+    } else {
+      autoResume = true;
+      cancels = 0;
+      elapsed = timeFromScroll();
+      /* sudah di akhir tur: ulangi dari atas */
+      if (elapsed >= TOTAL - 1 || window.scrollY > targetAt(TOTAL) + window.innerHeight * 0.5) {
+        elapsed = 0;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      run();
+    }
+  });
+  $('#tour-resume')?.addEventListener('click', () => {
+    elapsed = timeFromScroll();
+    run();
+  });
+  $('#tour-manual')?.addEventListener('click', () => {
+    autoResume = false;
+    clearNudge();
+  });
+
+  toggle.hidden = false;
+  if (hint) {
+    hint.hidden = false;
+    window.setTimeout(() => (hint.hidden = true), 6000);
+  }
+  window.setTimeout(run, 600);
+}

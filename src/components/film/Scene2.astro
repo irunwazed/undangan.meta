@@ -1,0 +1,82 @@
+---
+/** 2013–2019 — sahabat, sempat berjarak karena kesibukan, lalu dekat lagi. */
+import Layer from './Layer.astro';
+import Person from './Person.astro';
+import Bubble from './Bubble.astro';
+import Heart from './Heart.astro';
+---
+
+<!-- gedung kampus -->
+<Layer s={1} z={-300}>
+  <path d="M-120 252Q40 196 180 232T480 220V330H-120Z" fill="var(--il-hill-2)" />
+  <g transform="translate(112 122)">
+    <path d="M-8 34L68 0L144 34Z" fill="var(--il-wood)" />
+    <rect x="0" y="34" width="136" height="86" fill="var(--paper)" />
+    {[10, 34, 90, 114].map((cx) => <rect x={cx} y="46" width="12" height="62" fill="var(--il-hill)" />)}
+    <path d="M56 120V86Q68 72 80 86V120Z" fill="var(--il-wood-dark)" />
+    <text x="68" y="31" text-anchor="middle" class="t-sign">KAMPUS</text>
+    <rect x="-6" y="120" width="148" height="7" fill="var(--il-hill)" />
+  </g>
+  {[44, 316].map((tx) => (
+    <g transform={`translate(${tx} 236)`}>
+      <rect x="-3" y="-18" width="6" height="30" rx="3" fill="var(--il-wood)" />
+      <circle cy="-34" r="25" fill="var(--il-leaf)" />
+      <circle cx="-14" cy="-22" r="14" fill="var(--il-leaf-dark)" />
+    </g>
+  ))}
+</Layer>
+
+<!-- jalan yang bercabang lalu bertemu -->
+<Layer s={1} z={-90}>
+  <path d="M-120 262Q180 236 480 262V520H-120Z" fill="var(--il-hill)" />
+  <path d="M150 262C60 276 40 300 82 318C120 334 160 340 168 420H208C214 340 246 334 284 318C326 298 296 276 210 262C262 284 260 296 232 308C204 320 190 330 188 344C186 330 170 320 142 308C112 296 104 280 150 262Z" fill="var(--il-hill-2)" />
+</Layer>
+
+<Layer s={1}>
+  <!-- menjauh, lalu mendekat lagi -->
+  <g data-from="0.72,0.88,44,0">
+    <g data-to="0.98,1.14,64,0">
+      <Person who="she" x={90} y={286} outfit="campus" arms="front"
+        faces={[{ mood: 'smile', out: '0.78,0.86' }, { mood: 'sad', in: '0.78,0.86', out: '1.04,1.1' }, { mood: 'love', in: '1.04,1.1' }]} />
+      <!-- tumpukan buku -->
+      <g transform="translate(76 224)" data-out="0.96,1.06">
+        <rect x="0" y="12" width="28" height="7" rx="1.500" fill="var(--burgundy)" />
+        <rect x="2" y="5" width="25" height="7" rx="1.500" fill="var(--il-sun)" />
+        <rect x="1" y="-2" width="27" height="7" rx="1.500" fill="var(--il-leaf-dark)" />
+      </g>
+    </g>
+  </g>
+  <g data-from="0.72,0.88,-44,0">
+    <g data-to="0.98,1.14,-64,0">
+      <Person who="he" x={270} y={286} outfit="campus" arms="front"
+        faces={[{ mood: 'smile', out: '0.78,0.86' }, { mood: 'sad', in: '0.78,0.86', out: '1.04,1.1' }, { mood: 'love', in: '1.04,1.1' }]} />
+      <!-- laptop -->
+      <g transform="translate(254 220)" data-out="0.96,1.06">
+        <rect x="3" y="0" width="26" height="17" rx="2" fill="var(--rosewood)" />
+        <rect x="6" y="3" width="20" height="11" fill="var(--rose-soft)" />
+        <rect x="0" y="17" width="32" height="4" rx="2" fill="var(--il-grey)" />
+      </g>
+    </g>
+  </g>
+
+  <g data-out="0.74,0.82"><Bubble x={180} y={152} text="Sahabat!" w={70} /></g>
+  <g data-in="0.84,0.9" data-out="0.98,1.04" opacity="0">
+    <Bubble x={96} y={150} text="tugas…" w={58} />
+    <Bubble x={266} y={150} text="sibuk…" w={58} />
+  </g>
+  <g data-pop="1.1,1.2">
+    <Heart x={180} y={146} s={1.25} class="anim-beat" />
+    <Heart x={158} y={126} s={0.55} fill="var(--old-rose)" />
+    <Heart x={204} y={122} s={0.45} fill="var(--old-rose)" />
+  </g>
+  <g data-pop="1.14,1.24"><Bubble x={180} y={108} text="lebih dari sahabat" w={122} /></g>
+</Layer>
+
+<!-- daun gugur di depan -->
+<Layer s={1} z={80}>
+  <g class="anim-float" fill="var(--il-leaf-dark)">
+    <ellipse cx="34" cy="108" rx="9" ry="4.500" transform="rotate(-28 34 108)" />
+    <ellipse cx="318" cy="138" rx="8" ry="4" transform="rotate(34 318 138)" />
+    <ellipse cx="288" cy="72" rx="7" ry="3.500" transform="rotate(-8 288 72)" />
+  </g>
+</Layer>

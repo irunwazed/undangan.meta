@@ -1,0 +1,17 @@
+---
+import { invitation } from '../config/invitation';
+import Chapter from './Chapter.astro';
+const { opening } = invitation;
+---
+
+<section class="sec opening" aria-labelledby="sec-open">
+  <Chapter n={1} name="Pambuka" id="sec-open" />
+  <p class="basmalah" lang="ar" dir="rtl" data-rise>بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+  <p class="salam" data-rise>{opening.salam}</p>
+  <p class="body indent" data-rise>{opening.intro}</p>
+  <figure class="arch" data-rise>
+    <div class="arch-door"><p class="arabic" lang="ar" dir="rtl">{opening.verse.arabic}</p></div>
+    <blockquote class="quote">{opening.verse.translation.replace(/[“”]/g, '')}</blockquote>
+    <figcaption class="meta">{opening.verse.source}</figcaption>
+  </figure>
+</section>

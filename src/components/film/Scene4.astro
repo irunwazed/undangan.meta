@@ -1,0 +1,87 @@
+---
+/** 2019–2026 — diterpa masalah, tetap bertahan: payung, pelangi, 7 bunga. */
+import Layer from './Layer.astro';
+import Person from './Person.astro';
+import Heart from './Heart.astro';
+
+const blooms = [
+  [-46, -86], [-22, -118], [12, -132], [44, -112], [54, -78], [8, -92], [-18, -68],
+];
+const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025'];
+---
+
+<!-- pelangi & matahari setelah hujan -->
+<Layer s={3} z={-320}>
+  <g data-in="3.06,3.2" opacity="0" fill="none" stroke-width="10">
+    {['var(--burgundy)', 'var(--old-rose)', 'var(--il-sun)', 'var(--il-leaf)', 'var(--rose-soft)'].map((c, i) => (
+      <path d={`M${2 + i * 11} 236A${178 - i * 11} ${178 - i * 11} 0 0 1 ${358 - i * 11} 236`} stroke={c} opacity=".85" />
+    ))}
+  </g>
+  <g data-from="3.04,3.2,0,70"><g data-in="3.04,3.14" opacity="0">
+    <circle class="anim-glow" cx="58" cy="92" r="26" fill="var(--il-sun)" />
+  </g></g>
+  <path d="M-120 246Q10 190 130 232Q240 188 480 228V330H-120Z" fill="var(--il-hill-2)" />
+</Layer>
+
+<!-- awan badai -->
+<Layer s={3} z={-180}>
+  <g data-out="3.04,3.16">
+    <g class="anim-cloud" fill="var(--il-storm)">
+      <ellipse cx="86" cy="62" rx="64" ry="24" /><ellipse cx="132" cy="48" rx="40" ry="22" />
+      <ellipse cx="262" cy="76" rx="68" ry="24" /><ellipse cx="228" cy="62" rx="36" ry="20" />
+    </g>
+    <path class="anim-flash" d="M252 92L236 128H252L240 162L274 116H256L268 92Z" fill="var(--il-gold-hi)" />
+  </g>
+</Layer>
+
+<!-- pohon tujuh bunga -->
+<Layer s={3} z={-70}>
+  <path d="M-120 262Q120 240 240 258T480 254V520H-120Z" fill="var(--il-hill)" />
+  <g transform="translate(284 264)">
+    <path d="M-6 4Q-2-34-4-62M-3-36Q-22-52-34-76M-3-50Q14-72 34-86M-4-62Q-8-92 6-116" fill="none" stroke="var(--il-wood)" stroke-width="7" stroke-linecap="round" />
+    <g fill="var(--il-leaf)" opacity=".85">
+      <circle cx="-30" cy="-92" r="26" /><circle cx="6" cy="-114" r="32" /><circle cx="36" cy="-92" r="26" /><circle cx="6" cy="-80" r="28" />
+    </g>
+    {blooms.map(([bx, by], i) => (
+      <g data-pop={`${(3.02 + i * 0.03).toFixed(2)},${(3.07 + i * 0.03).toFixed(2)}`}>
+        <g transform={`translate(${bx} ${by})`}>
+          {[0, 72, 144, 216, 288].map((r) => <ellipse cx="0" cy="-5.500" rx="4" ry="5.500" fill="var(--rose-soft)" stroke="var(--burgundy)" stroke-width=".6" transform={`rotate(${r})`} />)}
+          <circle r="2.800" fill="var(--il-sun)" />
+        </g>
+      </g>
+    ))}
+  </g>
+</Layer>
+
+<Layer s={3}>
+  <g data-to="3.1,3.2,-26,0">
+    <Person who="she" x={140} y={290} outfit="casual" arms="right"
+      faces={[{ mood: 'sad', out: '3.04,3.1' }, { mood: 'smile', in: '3.04,3.1', out: '3.18,3.22' }, { mood: 'happy', in: '3.18,3.22' }]} />
+    <Person who="he" x={194} y={290} outfit="casual" arms="left"
+      faces={[{ mood: 'sad', out: '3.0,3.06' }, { mood: 'smile', in: '3.0,3.06', out: '3.18,3.22' }, { mood: 'happy', in: '3.18,3.22' }]} />
+    <!-- payung berdua -->
+    <g data-to="3.08,3.18,0,-14">
+      <g class="anim-sway">
+        <path d="M96 170Q106 106 167 106Q228 106 238 170Q221 158 202 170Q185 158 167 170Q149 158 132 170Q113 158 96 170Z" fill="var(--burgundy)" />
+        <path d="M167 108Q140 126 132 170M167 108Q194 126 202 170M167 108V170" fill="none" stroke="var(--old-rose)" stroke-width="1.200" />
+        <path d="M167 98V108" stroke="var(--il-wood-dark)" stroke-width="3" stroke-linecap="round" />
+        <path d="M167 168V232Q167 242 158 240" fill="none" stroke="var(--il-wood-dark)" stroke-width="3.500" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+  <ellipse cx="150" cy="300" rx="92" ry="8" fill="var(--il-rain)" opacity=".45" />
+  <ellipse class="anim-ripple" cx="104" cy="300" rx="8" ry="2.600" />
+  <ellipse class="anim-ripple" cx="212" cy="298" rx="7" ry="2.400" style="animation-delay:.8s" />
+</Layer>
+
+<!-- penghitung tahun -->
+<Layer s={3} z={40}>
+  <g data-pop="3.2,3.3">
+    <g transform="translate(116 82)">
+      <rect x="-62" y="-26" width="124" height="48" rx="14" fill="var(--paper)" stroke="var(--old-rose)" />
+      <text y="-2" text-anchor="middle" class="t-big">7 tahun</text>
+      <text y="14" text-anchor="middle" class="t-tag t-tag-dark">{years[0]} — 2026</text>
+    </g>
+    <Heart x={190} y={64} s={0.75} class="anim-beat" />
+  </g>
+</Layer>

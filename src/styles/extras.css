@@ -1,0 +1,90 @@
+/* ---- garis kemajuan di tepi ---- */
+.spine { position: fixed; top: 0; bottom: 0; left: max(8px, 50vw - 272px); z-index: 5; width: 14px; opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease-out); }
+.inv[data-stage='open'] .spine { opacity: 1; }
+.spine-line { position: absolute; top: 0; bottom: 0; left: 6.5px; width: 1px; background: linear-gradient(var(--ornament) 0 calc(var(--gd-prog) * 100%), var(--line) 0); }
+.spine-mark { position: absolute; left: 0; top: calc(14px + var(--gd-prog) * (100% - 46px)); width: 14px; color: var(--ornament); background: var(--bg); }
+.spine-mark svg { width: 100%; height: auto; }
+
+/* ---- dock: tur otomatis + musik ---- */
+.dock { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 10px; }
+.inv[data-stage='closed'] .dock { display: none; }
+.tour { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); font-family: var(--f-meta); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.tour svg { width: 16px; height: 16px; color: var(--accent); }
+.tour[aria-pressed='true'] .i-play, .tour[aria-pressed='false'] .i-pause { display: none; }
+.tour-left { color: var(--muted); letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.music { position: relative; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--ornament); border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: var(--shadow); cursor: pointer; }
+.music svg { width: 20px; height: 20px; }
+.music[aria-pressed='true'] .i-off, .music[aria-pressed='false'] .i-on { display: none; }
+.music[aria-pressed='true']::after { content: ''; position: absolute; inset: -5px; border: 1px solid var(--ornament); border-radius: 50%; pointer-events: none; animation: music-ring 2.2s ease-out infinite; }
+@keyframes music-ring { from { opacity: 0.9; transform: scale(0.9); } to { opacity: 0; transform: scale(1.3); } }
+
+.tournote { position: fixed; left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 10px; max-width: 360px; margin-left: auto; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--blush); color: var(--soft-ink); box-shadow: var(--shadow); animation: note-in 0.26s var(--ease-out) both; }
+@keyframes note-in { from { opacity: 0; transform: translateY(10px); } }
+.tournote-icon { flex: none; width: 18px; height: 18px; }
+.tournote-nudge { flex-wrap: wrap; }
+.tournote-body { flex: 1 1 0; min-width: 0; display: grid; gap: 2px; }
+.tournote-title { font-size: 0.95rem; font-weight: 700; }
+.tournote-acts { display: flex; justify-content: flex-end; gap: 6px; width: 100%; }
+.tournote-ring { --n: 1; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--n) * 360deg), var(--line) 0); }
+.tournote-ring b { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--blush); font-family: var(--f-meta); font-size: 0.9rem; }
+
+/* ---- teman kecil ---- */
+.critters { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 0.6s; }
+.critters[data-ready] { opacity: 1; }
+.inv[data-stage='closed'] .critters { display: none; }
+.critters svg { display: block; overflow: visible; max-width: none; }
+.ant, .bee { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+.ant-body, .bee-body { position: absolute; top: -12px; left: -17px; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.bee-body { top: -14px; }
+.critter-line { fill: none; stroke: var(--il-night); stroke-width: 0.9; stroke-linecap: round; }
+.ant-legs { fill: none; stroke: var(--il-night); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transform-box: view-box; transform-origin: 0 0; }
+.ant[data-gait] .ant-legs-a { animation: ant-step 0.22s ease-in-out infinite alternate; }
+.ant[data-gait] .ant-legs-b { animation: ant-step 0.22s ease-in-out infinite alternate-reverse; }
+@keyframes ant-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+.bee-wings { transform-box: view-box; transform-origin: 0 -2px; animation: bee-flap 70ms linear infinite alternate; }
+@keyframes bee-flap { from { transform: scaleY(1); } to { transform: scaleY(0.45); } }
+.melon { position: absolute; left: 12px; bottom: calc(22px + env(safe-area-inset-bottom)); pointer-events: auto; cursor: pointer; touch-action: manipulation; transform-origin: 50% 90%; }
+.melon.is-wobble { animation: melon-wobble 0.62s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes melon-wobble { 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.is-hop :is(.ant-body, .bee-body) svg { animation: hop 0.52s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes hop { 35% { transform: scale(1.45) translateY(-3px); } 70% { transform: scale(0.92); } }
+.say { position: absolute; bottom: 16px; left: 0; padding: 3px 9px; border: 1px solid var(--ornament); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); font-family: var(--f-meta); font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 4px) scale(0.8); transition: opacity 0.18s, transform 0.22s var(--ease-out); }
+[data-say] > .say { opacity: 1; transform: translate(-50%) scale(1); }
+
+/* konfeti RSVP */
+.confetti-bit { position: fixed; z-index: 97; width: 8px; height: 8px; border-radius: 2px; pointer-events: none; animation: confetti-fly 1.15s cubic-bezier(0.2, 0.7, 0.3, 1) forwards; }
+@keyframes confetti-fly { to { transform: translate(var(--tx), var(--ty)) rotate(var(--rot)); opacity: 0; } }
+
+/* ---- muncul saat digulir ---- */
+.inv [data-rise] { opacity: 0; transform: translateY(28px); transition: opacity 0.5s var(--ease-out), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.inv [data-rise='left'] { transform: translateX(-48px); }
+.inv [data-rise='right'] { transform: translateX(48px); }
+.inv [data-rise='wipe'] { opacity: 1; transform: none; }
+.inv [data-rise='wipe'] > * { clip-path: inset(-60% 100% -60% -10%); transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+.inv [data-rise='wipe'] > :nth-child(2) { transition-delay: 0.12s; }
+.inv [data-rise='wipe'] > :nth-child(3) { transition-delay: 0.22s; }
+.inv [data-rise='wipe'][data-shown] > * { clip-path: inset(-60% -60% -60% -10%); }
+.inv [data-rise='ticket'] { transform: translateY(60px) rotate(-8deg); transition-duration: 0.5s, 0.8s; }
+.inv [data-rise][data-shown] { opacity: 1; transform: none; }
+.inv [data-rise='ticket'][data-shown] { transform: rotate(-1.4deg); }
+.inv [data-rise='tancep'] { opacity: 1; transform: none; }
+.inv [data-rise='tancep'] .tancep-kayon { opacity: 0; }
+.inv [data-rise='tancep'] .tancep-ground { transform: scaleX(0); }
+.inv [data-rise='tancep'][data-shown] .tancep-kayon { animation: tancep 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.inv [data-rise='tancep'][data-shown] .tancep-ground { transform: scaleX(1); transition: transform 0.7s 0.38s var(--ease-out); }
+@keyframes tancep {
+  0% { opacity: 0; transform: translateY(-46%) rotate(-24deg); }
+  45% { opacity: 1; transform: translateY(3%) rotate(4deg); }
+  65% { transform: translateY(-1%) rotate(-2deg); }
+  82% { transform: rotate(0.8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv [data-rise], .inv [data-rise] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
+  .inv [data-rise='tancep'] .tancep-kayon { animation: none; }
+  .critters { display: none; }
+  .hero-kayon path[pathLength] { stroke-dashoffset: 0; }
+  .inv[data-stage='open'] .hn .l, .inv[data-stage='open'] .hero-kayon path[pathLength] { animation: none; }
+  .spine-mark { display: none; }
+}

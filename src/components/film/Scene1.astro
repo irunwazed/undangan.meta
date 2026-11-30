@@ -1,0 +1,80 @@
+---
+/** 2013 — bertemu di SMA, lalu duduk sebangku (2014–2015). */
+import Layer from './Layer.astro';
+import Person from './Person.astro';
+import Bubble from './Bubble.astro';
+import Heart from './Heart.astro';
+---
+
+<!-- dinding kelas -->
+<Layer s={0} z={-260}>
+  <rect x="-90" y="-60" width="540" height="372" fill="var(--il-hill-2)" />
+  <rect x="-90" y="250" width="540" height="62" fill="var(--il-hill)" />
+  <!-- jendela pagi -->
+  <g>
+    <rect x="6" y="58" width="78" height="104" rx="39" fill="var(--bg)" stroke="var(--il-wood)" stroke-width="5" />
+    <circle class="anim-glow" cx="48" cy="94" r="15" fill="var(--il-sun)" />
+    <path d="M10 136Q30 120 48 134T82 130V158H10Z" fill="var(--il-leaf)" />
+    <path d="M45 60V160M8 112H82" stroke="var(--il-wood)" stroke-width="2.500" />
+  </g>
+  <!-- papan tulis -->
+  <g>
+    <rect x="110" y="58" width="192" height="108" rx="6" fill="var(--il-leaf-dark)" stroke="var(--il-wood)" stroke-width="7" />
+    <text x="206" y="90" text-anchor="middle" class="t-chalk t-chalk-lg">SMA · 2013</text>
+    <text x="206" y="112" text-anchor="middle" class="t-chalk">Kelas 2 · 2014 – 2015</text>
+    <path d="M132 132h40M184 132h22M220 132h56M150 146h70" stroke="var(--paper)" stroke-width="2" stroke-linecap="round" opacity=".45" />
+    <rect x="128" y="168" width="156" height="4" rx="2" fill="var(--il-wood)" />
+    <rect x="150" y="163" width="14" height="5" rx="1.500" fill="var(--paper)" />
+  </g>
+  <!-- jam & bendera segitiga -->
+  <g>
+    <circle cx="332" cy="78" r="17" fill="var(--paper)" stroke="var(--il-wood)" stroke-width="3" />
+    <path d="M332 68V78L340 82" fill="none" stroke="var(--il-wood-dark)" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <path d="M-20 26Q180 58 380 26" fill="none" stroke="var(--il-wood)" stroke-width="1" />
+  {[24, 74, 124, 174, 224, 274, 324].map((fx, i) => (
+    <path d={`M${fx} ${33 + Math.sin((fx / 360) * Math.PI) * 9}l8 15l8-15z`} fill={i % 2 ? 'var(--old-rose)' : 'var(--burgundy)'} />
+  ))}
+</Layer>
+
+<!-- lantai & teman sekelas -->
+<Layer s={0} z={-110}>
+  <path d="M-90 268H450V520H-90Z" fill="var(--il-hill)" />
+  <g opacity=".5">
+    <rect x="-30" y="226" width="76" height="9" rx="3" fill="var(--il-wood)" />
+    <path d="M-20 235V270M36 235V270" stroke="var(--il-wood)" stroke-width="4" />
+    <rect x="314" y="226" width="76" height="9" rx="3" fill="var(--il-wood)" />
+    <path d="M324 235V270M380 235V270" stroke="var(--il-wood)" stroke-width="4" />
+  </g>
+</Layer>
+
+<!-- bangku bersama -->
+<Layer s={0}>
+  <Person who="she" x={138} y={262} s={1.12} outfit="sma" sit arms="front"
+    faces={[{ mood: 'shy', out: '0.04,0.1' }, { mood: 'happy', in: '0.04,0.1' }]} />
+  <Person who="he" x={226} y={262} s={1.12} outfit="sma" sit arms="front"
+    faces={[{ mood: 'smile', out: '0.06,0.12' }, { mood: 'happy', in: '0.06,0.12' }]} />
+
+  <path d="M72 226H288L300 242H60Z" fill="var(--il-wood)" />
+  <rect x="60" y="242" width="240" height="10" rx="3" fill="var(--il-wood-dark)" />
+  <path d="M78 252V318M282 252V318M96 286H264" stroke="var(--il-wood-dark)" stroke-width="8" stroke-linecap="round" />
+  <!-- buku, tempat pensil -->
+  <g transform="translate(110 222)"><path d="M0 8L26 5L54 8L52 17L26 14L2 17Z" fill="var(--paper)" stroke="var(--old-rose)" stroke-width=".8" /><path d="M26 5V14" stroke="var(--old-rose)" stroke-width=".8" /></g>
+  <g transform="translate(204 224)"><path d="M0 7L24 4L50 7L48 16L24 13L2 16Z" fill="var(--paper)" stroke="var(--old-rose)" stroke-width=".8" /><path d="M24 4V13" stroke="var(--old-rose)" stroke-width=".8" /></g>
+  <rect x="170" y="226" width="22" height="9" rx="4" fill="var(--burgundy)" />
+  <text x="180" y="270" text-anchor="middle" class="t-tag">TEMAN SEBANGKU</text>
+
+  <g data-out="0.02,0.08"><Bubble x={112} y={132} text="Halo…" w={56} tail={-6} /></g>
+  <g data-pop="0.06,0.14"><Bubble x={252} y={132} text="Pinjam pulpen?" w={100} tail={14} /></g>
+  <g data-pop="0.14,0.24"><Heart x={182} y={128} s={0.8} class="anim-beat" /></g>
+</Layer>
+
+<!-- pesawat kertas -->
+<Layer s={0} z={70}>
+  <g data-from="-0.05,0.3,-190,46">
+    <g class="anim-float">
+      <path d="M262 92L306 80L286 108L280 97Z" fill="var(--paper)" stroke="var(--old-rose)" stroke-width="1" stroke-linejoin="round" />
+      <path d="M280 97L306 80" stroke="var(--old-rose)" stroke-width="1" />
+    </g>
+  </g>
+</Layer>

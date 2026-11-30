@@ -1,0 +1,51 @@
+---
+import { invitation } from '../config/invitation';
+import Kayon from './ornaments/Kayon.astro';
+import Kawung from './ornaments/Kawung.astro';
+import Monogram from './ornaments/Monogram.astro';
+
+const { couple, event, theme } = invitation;
+const start = event.moments[0].start;
+const parts = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+}).formatToParts(new Date(start));
+const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+const [dd, mm, yyyy] = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Jakarta', day: '2-digit', month: '2-digit', year: 'numeric',
+}).format(new Date(start)).split('/');
+const a = couple.bride.name;
+const b = couple.groom.name;
+/* nama panjang diperkecil agar tetap muat selebar kolom */
+const fit = (name: string) => Math.min(1, 5 / name.length).toFixed(3);
+const cells = [['days', 'hari'], ['hours', 'jam'], ['minutes', 'menit'], ['seconds', 'detik']];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-field-wrap" data-depth=".12"><Kawung id="kw-hero" class="hero-field" /></div>
+  <div class="hero-kayon" aria-hidden="true"><Kayon draw /></div>
+
+  <div class="hero-top mono" aria-hidden="true">
+    <span>Lakon</span>
+    <Monogram class="hero-logo" />
+    <span>{dd}·{mm}·{yyyy.slice(2)}</span>
+  </div>
+
+  <h1 id="hero-title" class="hero-names" tabindex="-1" aria-label={`Pernikahan ${a} dan ${b}`}>
+    <span class="hn hn-a" style={`--fit:${fit(a)}`} aria-hidden="true">{[...a].map((c, i) => <span class="l" style={`--i:${i}`}>{c}</span>)}</span>
+    <span class="hn-amp" aria-hidden="true">&amp;</span>
+    <span class="hn hn-b" style={`--fit:${fit(b)}`} aria-hidden="true">{[...b].map((c, i) => <span class="l" style={`--i:${a.length + 1 + i}`}>{c}</span>)}</span>
+  </h1>
+
+  <p class="aksara" lang="jv-Java" aria-label={`${a} lan ${b}, dalam aksara Jawa`}>{theme.aksara}</p>
+  <p class="hero-side mono" aria-hidden="true">{theme.city} · {dd}.{mm}.{yyyy}</p>
+
+  <div class="hero-foot">
+    <p class="hero-date"><span>{get('weekday')},</span> {Number(get('day'))} {get('month')} {get('year')}</p>
+    <div class="clock" id="countdown" data-target={start} role="timer" aria-label="Hitung mundur menuju akad">
+      {cells.map(([k, label]) => (
+        <span class="clock-cell" aria-hidden="true"><b data-cd={k}>··</b><i>{label}</i></span>
+      ))}
+    </div>
+    <p class="small muted" id="countdown-done" hidden>Alhamdulillah, hari bahagia telah tiba.</p>
+  </div>
+</section>

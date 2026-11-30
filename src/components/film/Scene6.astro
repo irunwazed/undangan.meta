@@ -1,0 +1,110 @@
+---
+/** 1 Januari 2027 — hari bahagia: pelaminan, janur, kembang api tahun baru. */
+import Layer from './Layer.astro';
+import Person from './Person.astro';
+import Heart from './Heart.astro';
+
+const bursts = [
+  { x: 52, y: 72, r: 30, c: 'var(--il-sun)', at: 4.86 },
+  { x: 312, y: 62, r: 34, c: 'var(--rose-soft)', at: 4.9 },
+  { x: 90, y: 150, r: 20, c: 'var(--old-rose)', at: 4.95 },
+  { x: 286, y: 146, r: 22, c: 'var(--il-gold-hi)', at: 4.98 },
+];
+const confetti = Array.from({ length: 22 }, (_, i) => ({
+  x: (i * 67 + 13) % 356,
+  y: (i * 41) % 70,
+  d: ((i * 37) % 47) / 10,
+  t: 3.8 + ((i * 29) % 20) / 10,
+  c: ['var(--old-rose)', 'var(--il-sun)', 'var(--rose-soft)', 'var(--il-leaf)', 'var(--paper)'][i % 5],
+}));
+const petals = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+---
+
+<!-- langit & kembang api -->
+<Layer s={5} z={-340}>
+  {bursts.map((b) => (
+    <g data-pop={`${b.at},${(b.at + 0.07).toFixed(2)}`}>
+      <g class="anim-burst" style={`animation-delay:${(b.at * 7) % 1.6}s`}>
+        {Array.from({ length: 12 }, (_, i) => {
+          const a = (i * Math.PI) / 6;
+          return (
+            <g stroke={b.c} stroke-linecap="round">
+              <path d={`M${b.x + Math.cos(a) * b.r * 0.38} ${b.y + Math.sin(a) * b.r * 0.38}L${b.x + Math.cos(a) * b.r} ${b.y + Math.sin(a) * b.r}`} stroke-width="2.200" />
+              <circle cx={b.x + Math.cos(a) * (b.r + 6)} cy={b.y + Math.sin(a) * (b.r + 6)} r="1.400" fill={b.c} stroke="none" />
+            </g>
+          );
+        })}
+      </g>
+    </g>
+  ))}
+</Layer>
+
+<!-- pelaminan -->
+<Layer s={5} z={-180}>
+  <path d="M-120 258H480V520H-120Z" fill="var(--il-night)" />
+  <path d="M64 262V148Q64 50 180 50Q296 50 296 148V262Z" fill="var(--blush)" />
+  <path d="M76 262V150Q76 64 180 64Q284 64 284 150V262Z" fill="var(--paper)" stroke="var(--il-gold)" stroke-width="2" />
+  <path d="M92 262V154Q92 82 180 82Q268 82 268 154V262" fill="none" stroke="var(--il-gold)" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round" />
+  <!-- kayon kecil di puncak -->
+  <path d="M180 92C176 106 160 116 160 136C160 150 169 158 180 158C191 158 200 150 200 136C200 116 184 106 180 92Z" fill="var(--blush)" stroke="var(--il-gold)" stroke-width="1.400" />
+  <path d="M180 102V156M180 122Q170 118 167 128M180 122Q190 118 193 128M180 138Q171 134 168 144M180 138Q189 134 192 144" fill="none" stroke="var(--il-gold)" stroke-width="1.200" />
+  <!-- bunga lengkung -->
+  {petals.map((i) => {
+    const a = Math.PI + (i / 10) * Math.PI;
+    const cx = 180 + Math.cos(a) * 110;
+    const cy = 152 + Math.sin(a) * 96;
+    const r = i % 2 ? 9 : 13;
+    return (
+      <g>
+        <ellipse cx={cx - 9} cy={cy + 6} rx="9" ry="4" fill="var(--il-leaf-dark)" transform={`rotate(${i * 17 - 80} ${cx} ${cy})`} />
+        <circle cx={cx} cy={cy} r={r} fill={i % 2 ? 'var(--paper)' : 'var(--old-rose)'} stroke="var(--old-rose)" stroke-width=".8" />
+        <circle cx={cx} cy={cy} r={r * 0.55} fill={i % 2 ? 'var(--rose-soft)' : 'var(--burgundy)'} />
+        <circle cx={cx} cy={cy} r={r * 0.2} fill="var(--il-sun)" />
+      </g>
+    );
+  })}
+  <!-- janur kuning -->
+  {[38, 322].map((jx, k) => (
+    <g transform={`translate(${jx} 270)`}><g class="anim-sway">
+      <path d={`M0 0Q${k ? 4 : -4}-110 ${k ? -34 : 34}-188`} fill="none" stroke="var(--il-gold)" stroke-width="3" stroke-linecap="round" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+        const u = 0.25 + i * 0.11;
+        const px = (k ? -1 : 1) * (34 * u * u - 8 * (1 - u) * u);
+        const py = -188 * u - 20 * (1 - u) * u;
+        return (
+          <path d={`M${px} ${py}q${k ? 20 : -20} 8 ${k ? 15 : -15} 34q${k ? -12 : 12}-12 ${k ? -15 : 15}-34Z`} fill="var(--il-sun)" opacity=".92" />
+        );
+      })}
+    </g></g>
+  ))}
+</Layer>
+
+<Layer s={5}>
+  <rect x="66" y="288" width="228" height="12" rx="3" fill="var(--il-gold)" />
+  <rect x="48" y="299" width="264" height="14" rx="3" fill="var(--burgundy)" />
+  <g data-from="4.72,4.92,-34,0">
+    <Person who="she" x={150} y={289} s={1.12} outfit="wedding" arms="right"
+      faces={[{ mood: 'smile', out: '4.9,4.96' }, { mood: 'happy', in: '4.9,4.96' }]} />
+  </g>
+  <g data-from="4.72,4.92,34,0">
+    <Person who="he" x={216} y={289} s={1.12} outfit="wedding" arms="left"
+      faces={[{ mood: 'love', out: '4.92,4.98' }, { mood: 'happy', in: '4.92,4.98' }]} />
+  </g>
+  <g data-pop="4.9,4.99"><Heart x={183} y={150} s={0.85} class="anim-beat" /></g>
+  <g data-pop="4.86,4.96">
+    <g transform="translate(180 38)">
+      <rect x="-82" y="-24" width="164" height="42" rx="13" fill="var(--il-velvet)" stroke="var(--il-gold)" />
+      <text y="-4" text-anchor="middle" class="t-script t-script-light">Meta &amp; Ridho</text>
+      <text y="11" text-anchor="middle" class="t-tag">01 · 01 · 2027</text>
+    </g>
+  </g>
+</Layer>
+
+<!-- konfeti -->
+<Layer s={5} z={70}>
+  <g data-in="4.8,4.95" opacity="0">
+    {confetti.map((c, i) => (
+      <rect class="anim-confetti" x={c.x} y={c.y} width={i % 3 ? 5 : 6} height={i % 3 ? 8 : 6} rx={i % 3 ? 1 : 3} fill={c.c} style={`animation-delay:${-c.d}s;animation-duration:${c.t}s`} />
+    ))}
+  </g>
+</Layer>

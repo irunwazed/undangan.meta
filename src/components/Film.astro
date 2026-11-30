@@ -1,0 +1,106 @@
+---
+/**
+ * Lampahan · Kisah Kami — film 3D yang digerakkan gulir.
+ * Teks diambil dari `story` di config; adegan ke-1 s.d. ke-6 ada di
+ * components/film/Scene1..6.astro.
+ */
+import { invitation } from '../config/invitation';
+import Chapter from './Chapter.astro';
+import Icon from './Icon.astro';
+import Scene1 from './film/Scene1.astro';
+import Scene2 from './film/Scene2.astro';
+import Scene3 from './film/Scene3.astro';
+import Scene4 from './film/Scene4.astro';
+import Scene5 from './film/Scene5.astro';
+import Scene6 from './film/Scene6.astro';
+import { stations } from './film/stations';
+import '../styles/film.css';
+
+const { story, theme } = invitation;
+const n = stations.length;
+
+/* hujan */
+const drops = Array.from({ length: 70 }, (_, i) => ({
+  x: (i * 53 + 7) % 380 - 10,
+  y: ((i * 97) % 420) - 420,
+  l: 11 + (i % 3) * 5,
+}));
+/* bintang */
+const stars = Array.from({ length: 34 }, (_, i) => ({ x: (i * 71 + 11) % 100, y: (i * 37 + 5) % 52, d: (i % 5) * 0.4 }));
+/* benang kemajuan */
+const thread = 'M0 15C25 2 35 2 50 15S75 28 100 15';
+---
+
+<section class="film" id="kisah" aria-labelledby="sec-story" data-stations={JSON.stringify(stations)}>
+  <div class="film-track" style={`--n:${n}`}>
+    <div class="film-stage">
+      <Chapter n={4} name="Lampahan · kisah kami" title="Menata hati, merajut takdir" id="sec-story" />
+
+      <div class="film-view">
+        <div class="film-card">
+          <div class="film-scene" aria-hidden="true">
+            <div class="sky sky-day"></div>
+            <div class="sky sky-dusk" data-sky="dusk"></div>
+            <div class="sky sky-storm" data-sky="storm"></div>
+            <div class="sky sky-night" data-sky="night">
+              {stars.map((s) => <i class="star" style={`left:${s.x}%;top:${s.y}%;animation-delay:${s.d}s`}></i>)}
+            </div>
+            <div class="world3d">
+              <div class="world-scale">
+                <div class="world">
+                  <Scene1 />
+                  <Scene2 />
+                  <Scene3 />
+                  <Scene4 />
+                  <Scene5 />
+                  <Scene6 />
+                </div>
+              </div>
+            </div>
+            <svg class="film-rain" data-sky="rain" viewBox="0 0 360 420" preserveAspectRatio="none">
+              <g>
+                {drops.map((d) => <path d={`M${d.x} ${d.y}l-3 ${d.l}M${d.x} ${d.y + 420}l-3 ${d.l}`} />)}
+              </g>
+            </svg>
+          </div>
+
+          <ol class="film-caps">
+            {story.slice(0, n).map((s) => (
+              <li class="film-cap">
+                <p class="mono film-when">{s.when}</p>
+                <h3 class="film-title sk-title">{s.title}</h3>
+                <p class="film-text">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <span class="film-frame" aria-hidden="true"></span>
+          {['tl', 'tr', 'bl', 'br'].map((c) => (
+            <svg class={`film-corner film-corner-${c}`} viewBox="0 0 34 34" aria-hidden="true">
+              <path d="M2 32V10Q2 2 10 2H32" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="9" cy="9" r="2" fill="currentColor" />
+            </svg>
+          ))}
+        </div>
+      </div>
+
+      <div class="film-foot">
+        <svg class="thread" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+          <path class="thread-base" d={thread} />
+          <path class="thread-fill" d={thread} pathLength="1" />
+        </svg>
+        <p class="mono film-count" aria-hidden="true"><b id="film-count">01</b> / {String(n).padStart(2, '0')}</p>
+        <button type="button" class="film-play" id="film-play" aria-pressed="false">
+          <Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" />
+          <span>Putar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <figure class="proverb" data-rise>
+    <blockquote class="sk-title">{theme.proverb.text}</blockquote>
+    <figcaption class="small muted">{theme.proverb.meaning}</figcaption>
+  </figure>
+  <blockquote class="vow sk-title" data-rise>“{theme.vow}”</blockquote>
+</section>

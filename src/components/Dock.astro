@@ -1,0 +1,40 @@
+---
+/** Dock kanan bawah: tur otomatis + musik. */
+import { invitation } from '../config/invitation';
+import { publicFileExists } from '../utils/photos';
+import Icon from './Icon.astro';
+
+const { music } = invitation;
+const hasMusic = Boolean(music.src) && publicFileExists(music.src);
+---
+
+{hasMusic && <audio id="bg-music" src={music.src} loop preload="auto" data-autoplay={String(music.autoplay)}></audio>}
+
+<div class="tournote" id="tour-hint" role="status" hidden>
+  <Icon name="music" class="tournote-icon" />
+  <p class="small"><b>Santai saja.</b> Undangan berjalan sendiri{hasMusic ? ' diiringi lagu' : ''}, ± 2 menit.</p>
+</div>
+
+<div class="tournote tournote-nudge" id="tour-nudge" role="status" hidden>
+  <span class="tournote-ring" aria-hidden="true"><b id="tour-count">5</b></span>
+  <div class="tournote-body">
+    <p class="tournote-title">Lanjut berjalan sendiri?</p>
+    <p class="small">Undangan bergulir lagi sebentar lagi.</p>
+  </div>
+  <div class="tournote-acts">
+    <button type="button" class="btn btn-cta btn-sm" id="tour-resume">Lanjutkan</button>
+    <button type="button" class="btn btn-sm" id="tour-manual">Baca sendiri</button>
+  </div>
+</div>
+
+<div class="dock" id="dock">
+  <button type="button" class="tour" id="tour-toggle" aria-pressed="false" hidden>
+    <Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" />
+    <span class="tour-label">Tur</span><span class="tour-left mono" id="tour-left"></span>
+  </button>
+  {hasMusic && (
+    <button type="button" class="music" id="music-toggle" aria-pressed="false" aria-label={`Putar ${music.title}`} title={music.title}>
+      <Icon name="music" class="i-on" /><Icon name="mute" class="i-off" />
+    </button>
+  )}
+</div>

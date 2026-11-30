@@ -1,0 +1,19 @@
+---
+/** Monogram M & R di dalam gunungan — SVG + font Fraunces. */
+import { invitation } from '../../config/invitation';
+interface Props { class?: string; label?: boolean }
+const { class: cls, label = false } = Astro.props;
+const { bride, groom } = invitation.couple;
+---
+
+<svg class:list={['monogram', cls]} viewBox="0 0 200 270" role={label ? 'img' : undefined} aria-label={label ? `Monogram ${bride.name} dan ${groom.name}` : undefined} aria-hidden={label ? undefined : 'true'}>
+  <path class="mg-line" d="M100 6C88 36 54 58 38 96C22 134 18 176 28 212C36 242 62 262 100 262C138 262 164 242 172 212C182 176 178 134 162 96C146 58 112 36 100 6Z" />
+  <path class="mg-line mg-thin" d="M100 24C90 50 62 70 48 104C34 138 31 174 39 205C47 232 68 249 100 249C132 249 153 232 161 205C169 174 166 138 152 104C138 70 110 50 100 24Z" />
+  <text class="mg-letter" x="76" y="150" text-anchor="middle">{bride.name[0]}</text>
+  <text class="mg-letter" x="126" y="206" text-anchor="middle">{groom.name[0]}</text>
+  <text class="mg-amp" x="100" y="174" text-anchor="middle">&amp;</text>
+  <path class="mg-line mg-thin" d="M72 224Q100 238 128 224" />
+  <circle class="mg-dot" cx="100" cy="68" r="3" />
+  <circle class="mg-dot" cx="88" cy="80" r="2" />
+  <circle class="mg-dot" cx="112" cy="80" r="2" />
+</svg>

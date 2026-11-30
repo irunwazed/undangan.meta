@@ -1,0 +1,20 @@
+---
+/**
+ * Satu lapisan kedalaman di dunia film 3D.
+ * `s` = nomor adegan, `z` = kedalaman (negatif = lebih jauh dari kamera).
+ * Gambar ditulis pada kanvas 360 x 420; skala dikoreksi otomatis sehingga
+ * saat kamera diam semua lapisan pas, dan parallax muncul saat kamera bergerak.
+ */
+import { stations, PERSPECTIVE } from './stations';
+interface Props { s: number; z?: number }
+const { s, z = 0 } = Astro.props;
+const st = stations[s];
+const scale = (PERSPECTIVE - z) / PERSPECTIVE;
+const transform = `translate3d(${st.x}px,0px,${st.z}px) rotateY(${-st.yaw}deg) translate3d(0px,0px,${z}px) scale(${scale.toFixed(4)}) translate(-50%,-50%)`;
+---
+
+<div class="pl" data-s={s} data-z={z} style={`transform:${transform}`}>
+  <svg viewBox="0 0 360 420" width="360" height="420" focusable="false">
+    <slot />
+  </svg>
+</div>

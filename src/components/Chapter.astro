@@ -1,0 +1,13 @@
+---
+/** Kepala "Babak" dengan angka aksara Jawa besar di belakangnya. */
+interface Props { n: number; name: string; title?: string; id: string }
+const { n, name, title, id } = Astro.props;
+const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+const jawa = String.fromCharCode(0xa9d0 + n);
+---
+
+<header class="chap" data-rise="wipe">
+  <span class="chap-num" aria-hidden="true" data-depth=".22">{jawa}</span>
+  <p class="chap-label" id={title ? undefined : id}><span>Babak {roman[n]}</span>{name}</p>
+  {title && <h2 class="chap-title sk-title" id={id}>{title}</h2>}
+</header>

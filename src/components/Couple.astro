@@ -1,0 +1,37 @@
+---
+import { invitation } from '../config/invitation';
+import { resolvePhoto } from '../utils/photos';
+import Chapter from './Chapter.astro';
+
+const { bride, groom } = invitation.couple;
+const people = [
+  { person: bride, side: 'wanita', file: 'meta', fallback: '/images/default-wanita.svg' },
+  { person: groom, side: 'pria', file: 'ridho', fallback: '/images/default-pria.svg' },
+].map((p) => ({ ...p, photo: resolvePhoto(p.file, p.fallback, p.person.photo) }));
+---
+
+<section class="sec paraga" aria-labelledby="sec-couple">
+  <Chapter n={2} name="Paraga" title="Kedua mempelai" id="sec-couple" />
+  {people.map(({ person, side, photo }, i) => {
+    const [first, ...rest] = person.fullName.split(' ');
+    return (
+      <Fragment>
+        {i === 1 && <p class="paraga-amp" aria-hidden="true">lan</p>}
+        <article class="figure" data-side={side} data-rise={side === 'wanita' ? 'left' : 'right'}>
+          <span class="figure-initial" aria-hidden="true" data-depth=".18">{person.name[0]}</span>
+          <div class="figure-art">
+            <img class="portrait" src={photo.src} width="374" height="565" alt={`${photo.isDefault ? 'Ilustrasi' : 'Foto'} ${person.name}, mempelai ${side}`} loading="lazy" decoding="async" />
+          </div>
+          <div class="figure-text">
+            <p class="meta">Mempelai {side}</p>
+            <h3 class="figure-name sk-title">{first}<br /><span>{rest.join(' ')}</span></h3>
+            <p class="small muted">{person.desc}<br />{person.father}<br />&amp; {person.mother}</p>
+            {person.instagram && (
+              <a class="figure-ig mono" href={`https://instagram.com/${person.instagram}`} target="_blank" rel="noopener noreferrer">@{person.instagram}</a>
+            )}
+          </div>
+        </article>
+      </Fragment>
+    );
+  })}
+</section>

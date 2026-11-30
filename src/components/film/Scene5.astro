@@ -1,0 +1,85 @@
+---
+/** 13 November 2026 — lamaran, dua keluarga berkumpul. */
+import Layer from './Layer.astro';
+import Person from './Person.astro';
+import Heart from './Heart.astro';
+---
+
+<!-- ruang keluarga berlampu -->
+<Layer s={4} z={-290}>
+  <rect x="-110" y="-60" width="580" height="380" fill="var(--il-velvet)" />
+  <!-- tirai -->
+  <path d="M-40 -60H60Q44 90 66 150Q30 170 40 258H-40ZM400 -60H300Q316 90 294 150Q330 170 320 258H400Z" fill="var(--burgundy)" />
+  <path d="M-10 -60Q10 90-2 250M24 -60Q16 80 30 144M370 -60Q350 90 362 250M336 -60Q344 80 330 144" fill="none" stroke="var(--il-night)" stroke-width="3" opacity=".4" />
+  <!-- latar lengkung -->
+  <path d="M96 252V132Q96 54 180 54Q264 54 264 132V252Z" fill="var(--blush)" stroke="var(--il-gold)" stroke-width="4" />
+  <path d="M108 252V134Q108 68 180 68Q252 68 252 134V252" fill="none" stroke="var(--il-gold)" stroke-width="1" />
+  <text x="180" y="104" text-anchor="middle" class="t-script">Lamaran</text>
+  <text x="180" y="122" text-anchor="middle" class="t-tag t-tag-dark">13 · 11 · 2026</text>
+  <!-- lampu-lampu -->
+  <path d="M-30 22Q80 66 180 24Q280 66 390 22" fill="none" stroke="var(--il-gold)" stroke-width="1" />
+  {[10, 46, 82, 118, 150, 212, 244, 280, 316, 352].map((lx, i) => {
+    const u = lx < 180 ? (lx + 30) / 210 : (lx - 180) / 210;
+    const ly = 22 + 2 + Math.sin(u * Math.PI) * 21;
+    return <circle class="anim-twinkle" style={`animation-delay:${(i % 4) * 0.45}s`} cx={lx} cy={ly + 5} r="3.800" fill="var(--il-gold-hi)" />;
+  })}
+</Layer>
+
+<!-- keluarga kedua belah pihak -->
+<Layer s={4} z={-120}>
+  <path d="M-110 250H470V520H-110Z" fill="var(--il-night)" />
+  <g data-from="3.78,3.96,-40,0">
+    <Person who="she" x={26} y={252} s={0.84} outfit="formal" top="var(--il-leaf-dark)" bottom="var(--il-leaf-dark)" hijab="var(--il-leaf)" faces={[{ mood: 'smile', out: '4.12,4.18' }, { mood: 'happy', in: '4.12,4.18' }]} />
+    <Person who="he" x={72} y={252} s={0.88} outfit="formal" peci top="var(--il-wood)" faces={[{ mood: 'smile' }]} />
+  </g>
+  <g data-from="3.78,3.96,40,0">
+    <Person who="he" x={288} y={252} s={0.88} outfit="formal" peci glasses top="var(--il-wood)" faces={[{ mood: 'smile' }]} />
+    <Person who="she" x={334} y={252} s={0.84} outfit="formal" top="var(--il-leaf-dark)" bottom="var(--il-leaf-dark)" hijab="var(--il-sun)" faces={[{ mood: 'smile', out: '4.12,4.18' }, { mood: 'happy', in: '4.12,4.18' }]} />
+  </g>
+  <text x="49" y="274" text-anchor="middle" class="t-tag">KELUARGA META</text>
+  <text x="311" y="274" text-anchor="middle" class="t-tag">KELUARGA RIDHO</text>
+</Layer>
+
+<Layer s={4}>
+  <ellipse cx="180" cy="294" rx="118" ry="14" fill="var(--burgundy)" />
+  <ellipse cx="180" cy="294" rx="102" ry="10" fill="none" stroke="var(--il-gold)" stroke-width="1" stroke-dasharray="2 4" />
+  <Person who="she" x={142} y={294} s={1.06} outfit="formal" arms="right"
+    faces={[{ mood: 'shy', out: '3.94,4.0' }, { mood: 'wow', in: '3.94,4.0', out: '4.1,4.16' }, { mood: 'love', in: '4.1,4.16' }]} />
+  <Person who="he" x={220} y={294} s={1.06} outfit="formal" peci arms="left"
+    faces={[{ mood: 'shy', out: '4.08,4.14' }, { mood: 'happy', in: '4.08,4.14' }]} />
+
+  <!-- kotak cincin -->
+  <g data-pop="3.9,3.99">
+    <g transform="translate(181 190)">
+      <rect x="-15" y="0" width="30" height="15" rx="3" fill="var(--il-night)" />
+      <path d="M-15 0Q-14-17 0-17Q14-17 15 0Z" fill="var(--old-rose)" />
+      <path d="M-11 0Q-10-12 0-12Q10-12 11 0Z" fill="var(--paper)" />
+    </g>
+  </g>
+  <!-- cincin berpindah ke jari Meta -->
+  <g data-to="4.04,4.18,-3,34"><g data-pop="3.96,4.02">
+    <circle cx="181" cy="195" r="6" fill="none" stroke="var(--il-gold-hi)" stroke-width="2.600" />
+    <path d="M181 184l3 3.500-3 3.500-3-3.500z" fill="var(--paper)" />
+  </g></g>
+  <g data-pop="4.16,4.24">
+    <path class="anim-twinkle" d="M196 222l2.500 6.500 6.500 2.500-6.500 2.500-2.500 6.500-2.500-6.500-6.500-2.500 6.500-2.500z" fill="var(--il-gold-hi)" />
+  </g>
+  <g data-in="4.16,4.26" opacity="0">
+    <Heart x={140} y={152} s={0.7} fill="var(--rose-soft)" class="anim-rise" />
+    <Heart x={182} y={146} s={0.9} fill="var(--old-rose)" class="anim-rise" delay={0.9} />
+    <Heart x={224} y={154} s={0.6} fill="var(--rose-soft)" class="anim-rise" delay={1.7} />
+  </g>
+</Layer>
+
+<!-- bunga di depan -->
+<Layer s={4} z={60}>
+  {[[22, 292], [338, 292]].map(([bx, by], k) => (
+    <g transform={`translate(${bx} ${by}) scale(${k ? -1 : 1} 1)`}>
+      <path d="M0 24Q-6-6-18-18M0 24Q6-2 18-12M0 24V-22" fill="none" stroke="var(--il-leaf-dark)" stroke-width="2" />
+      {[[-18, -20, 9], [0, -28, 11], [19, -14, 8]].map(([cx, cy, r]) => (
+        <g><circle cx={cx} cy={cy} r={r} fill="var(--rose-soft)" /><circle cx={cx} cy={cy} r={r * 0.55} fill="var(--old-rose)" /><circle cx={cx} cy={cy} r={r * 0.22} fill="var(--burgundy)" /></g>
+      ))}
+      <path d="M-14 22H14L10 52H-10Z" fill="var(--il-gold)" />
+    </g>
+  ))}
+</Layer>

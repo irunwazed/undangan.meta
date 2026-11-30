@@ -1,0 +1,76 @@
+/* ============================================================================
+   TOKEN WARNA & TIPOGRAFI
+   Tema: burgundy · old rose · rosewood · blush · cream
+   Semua warna (termasuk ilustrasi) diatur dari file ini.
+   ========================================================================== */
+:root {
+  /* Warna inti */
+  --burgundy: #7b2d3b;
+  --old-rose: #b76e79;
+  --rosewood: #4a2c33;
+  --blush: #f3dcd2;
+  --cream: #faf1e9;
+
+  /* Turunan */
+  --burgundy-dark: #581e2a;
+  --rose-soft: #e8c4c9;
+  --paper: #fffbf7;
+
+  /* Peran */
+  --bg: var(--cream);
+  --bg-2: #f6e6dd;
+  --surface: var(--paper);
+  --ink: var(--rosewood);
+  --muted: #80545c;
+  --line: rgba(123, 45, 59, 0.2);
+  --accent: var(--burgundy);
+  --on-accent: #fff8f5;
+  --soft: var(--blush);
+  --soft-ink: var(--burgundy-dark);
+  --ornament: var(--old-rose);
+  --danger: #9b2c22;
+  --danger-bg: #f7e1dc;
+  --ok: #4f6b4a;
+  --ok-bg: #eef3e8;
+
+  /* Ilustrasi */
+  --il-skin: #f1cdb0;
+  --il-skin-line: #b9805e;
+  --il-skin-tan: #e2ae86;
+  --il-cheek: #e9a4ac;
+  --il-hijab: #d9a0a8;
+  --il-hijab-2: #b76e79;
+  --il-dress: #9d5763;
+  --il-hair: #2e181e;
+  --il-pants: #4a2c33;
+  --il-wood: #8a5a50;
+  --il-wood-dark: #6a3f3b;
+  --il-leaf: #a9b79a;
+  --il-leaf-dark: #7d906f;
+  --il-sun: #f2c27b;
+  --il-gold: #c9975f;
+  --il-gold-hi: #f6dfc0;
+  --il-hill: #e6c3bb;
+  --il-hill-2: #efd5cb;
+  --il-rain: #b9aab4;
+  --il-storm: #8d7078;
+  --il-night: #321a22;
+  --il-velvet: #5a2230;
+  --il-uniform: #fdfaf6;
+  --il-grey: #9a9096;
+
+  /* Tipografi */
+  --f-head: 'Fraunces', Georgia, serif;
+  --f-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --f-meta: 'DM Mono', ui-monospace, monospace;
+  --f-arab: 'Amiri', 'Noto Naskh Arabic', serif;
+  --f-jawa: 'Noto Sans Javanese', serif;
+
+  --W: min(100vw, 560px);
+  --r-card: 24px;
+  --r-btn: 14px;
+  --shadow: 0 10px 26px rgba(74, 44, 51, 0.12);
+  --shadow-lg: 0 18px 44px rgba(74, 44, 51, 0.24);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+}

@@ -1,0 +1,61 @@
+---
+/**
+ * Sampul — kelir wayang berlapis: blencong, kawung, kayon yang menggambar diri,
+ * debu (canvas), untaian melati, dan amplop bersegel.
+ * Nama tamu lewat ?to=Nama
+ */
+import { invitation } from '../config/invitation';
+import Kayon from './ornaments/Kayon.astro';
+import Kawung from './ornaments/Kawung.astro';
+import Garlands from './ornaments/Garlands.astro';
+import Monogram from './ornaments/Monogram.astro';
+import Icon from './Icon.astro';
+
+const { couple, event } = invitation;
+const parts = new Intl.DateTimeFormat('id-ID', {
+  timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
+}).formatToParts(new Date(event.moments[0].start));
+const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
+const dateLine = `${get('weekday')} · ${get('day')} · ${get('month')} · ${get('year')}`;
+---
+
+<section class="cover" id="cover" data-phase="intro" aria-label="Sampul undangan">
+  <div class="kelir" aria-hidden="true">
+    <div class="layer layer-far" style="--depth:6px"><Kawung id="kw-cover" class="far-field" /></div>
+    <div class="layer layer-mid" style="--depth:14px">
+      <Kayon class="side side-l" />
+      <Kayon class="side side-r" />
+    </div>
+    <div class="blencong"></div>
+    <canvas class="dust" id="cover-dust"></canvas>
+    <div class="layer" style="--depth:22px"><div class="big-kayon"><Kayon draw /></div></div>
+    <div class="layer layer-near" style="--depth:34px"><Garlands /></div>
+    <div class="vignette"></div>
+  </div>
+
+  <button type="button" class="cover-sound" id="cover-sound" aria-pressed="true" aria-label="Matikan suara dan lagu">
+    <Icon name="volume" class="i-on" />
+    <Icon name="mute" class="i-off" />
+  </button>
+
+  <div class="cover-text">
+    <p class="meta">Undangan pernikahan</p>
+    <p class="cover-names sk-title">{couple.bride.name} <em>&amp;</em> {couple.groom.name}</p>
+    <p class="cover-date mono">{dateLine}</p>
+  </div>
+
+  <div class="envelope" aria-hidden="true">
+    <div class="env-back"><Kawung id="kw-env" class="env-lining" /></div>
+    <div class="env-letter"><Monogram class="env-logo" /><span class="env-sheen"></span></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <span class="seal-ring"></span>
+    <div class="env-seal"><span>buka<br />dong!</span></div>
+  </div>
+
+  <div class="cover-guest">
+    <p class="small">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <p class="guest" data-guest>Tamu undangan</p>
+    <button class="btn btn-cta btn-lg cover-open" id="cover-open" type="button">Buka undangan</button>
+  </div>
+</section>
