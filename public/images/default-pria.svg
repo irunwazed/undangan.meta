@@ -1,46 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 565" width="374" height="565">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f3dcd2"/><stop offset="1" stop-color="#fffbf7"/>
-    </linearGradient>
-    <linearGradient id="jas" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6a2734"/><stop offset="1" stop-color="#4a2c33"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9dbbd8"/><stop offset=".6" stop-color="#cbdbea"/><stop offset="1" stop-color="#e6d8e2"/>
     </linearGradient>
   </defs>
-  <rect width="374" height="565" fill="url(#bg)"/>
-  <path d="M42 565V210C42 128 108 66 187 66S332 128 332 210V565" fill="none" stroke="#b76e79" stroke-width="2" opacity=".45"/>
-  <g fill="#a9b79a" opacity=".7">
-    <ellipse cx="46" cy="430" rx="12" ry="34" transform="rotate(-34 46 430)"/><ellipse cx="82" cy="470" rx="11" ry="30" transform="rotate(-58 82 470)"/>
-    <ellipse cx="328" cy="430" rx="12" ry="34" transform="rotate(34 328 430)"/><ellipse cx="292" cy="470" rx="11" ry="30" transform="rotate(58 292 470)"/>
+  <rect width="374" height="565" fill="url(#sky)"/>
+  <path transform="translate(78 128) scale(1.05)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(300 176) scale(0.95)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(52 296) scale(0.75)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(322 356) scale(0.8)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/>
+  <path d="M96 200q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M122 186q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M268 108q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M292 96q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M318 262q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M14 565V196C14 96 91 22 187 22S360 96 360 196V565" fill="none" stroke="#8f7396" stroke-width="5"/>
+  <path d="M24 565V198C24 104 97 33 187 33S350 104 350 198V565" fill="none" stroke="#b9a2bf" stroke-width="1.5"/>
+  <path d="M187 40C176 52 160 48 160 38C160 30 171 30 171 37M187 40C198 52 214 48 214 38C214 30 203 30 203 37M187 40C180 30 181 20 187 12C193 20 194 30 187 40Z" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 250q14 8 12 22q-2 10 -9 6M14 330q14-8 12-22q-2-10 -9-6M14 440q12 8 10 19q-2 8 -8 5" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/><path d="M360 250q-14 8 -12 22q2 10 9 6M360 330q-14-8 -12-22q2-10 9-6M360 440q-12 8 -10 19q2 8 8 5" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- leher -->
+    <path d="M162 248V316L187 344L212 316V248Z" fill="#e6b28d"/>
+    <!-- jas -->
+    <path d="M160 304C128 316 84 322 66 356C48 396 44 480 34 565H340C330 480 326 396 308 356C290 322 246 316 214 304L187 420Z" fill="#f3e8cf"/>
+    <!-- kemeja -->
+    <path d="M160 304L187 336L214 304L226 326L187 420L148 326Z" fill="#ffffff"/>
+    <path d="M160 302L187 336L170 354L150 318ZM214 302L187 336L204 354L224 318Z" fill="#ffffff"/>
+    <path d="M187 338V404" fill="none" stroke-width="1.4"/>
+    <!-- rompi -->
+    <path d="M144 330L187 420L230 330L242 352L238 540L212 560L187 538L162 560L136 540L132 352Z" fill="#ecdfc1"/>
+    <path d="M187 420V538" fill="none" stroke-width="1.4"/>
+    <!-- kerah jas -->
+    <path d="M160 304L142 312L124 356L142 366L130 378L180 470L148 366Z" fill="#f8efdb"/>
+    <path d="M214 304L232 312L250 356L232 366L244 378L194 470L226 366Z" fill="#f8efdb"/>
+    <path d="M100 392Q92 480 96 565M274 392Q282 480 278 565M250 428L292 424M82 510L124 516M250 516L292 510" fill="none" stroke="#a8937a" stroke-width="1.5"/>
   </g>
-  <!-- leher -->
-  <path d="M158 270H216V340Q187 366 158 340Z" fill="#c9946e"/>
-  <!-- beskap -->
-  <path d="M187 346C112 340 66 384 56 462L40 565H334L318 462C308 384 262 340 187 346Z" fill="url(#jas)"/>
-  <path d="M152 332L187 366L222 332L232 356L187 396L142 356Z" fill="#fffbf7"/>
-  <path d="M142 346L187 392L232 346" fill="none" stroke="#c9975f" stroke-width="3"/>
-  <path d="M187 396V565" stroke="#c9975f" stroke-width="3"/>
-  <g fill="#f6dfc0"><circle cx="187" cy="420" r="5"/><circle cx="187" cy="456" r="5"/><circle cx="187" cy="492" r="5"/><circle cx="187" cy="528" r="5"/></g>
-  <path d="M236 430Q262 466 246 505" fill="none" stroke="#c9975f" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"/>
-  <!-- wajah -->
-  <g fill="#e2ae86"><ellipse cx="119" cy="236" rx="13" ry="18"/><ellipse cx="255" cy="236" rx="13" ry="18"/></g>
-  <ellipse cx="187" cy="230" rx="68" ry="78" fill="#e2ae86"/>
-  <!-- rambut & peci -->
-  <path d="M119 226C112 190 122 168 138 160H236C254 170 262 192 255 226C250 200 240 190 232 186Q187 198 142 186C132 192 124 204 119 226Z" fill="#2e181e"/>
-  <path d="M123 182L131 118Q187 96 243 118L251 182Q187 164 123 182Z" fill="#2e181e"/>
-  <path d="M126 166Q187 148 248 166" fill="none" stroke="#c9975f" stroke-width="5"/>
-  <g fill="none" stroke="#2e181e" stroke-linecap="round">
-    <path d="M147 210Q161 202 176 209M198 209Q213 202 227 210" stroke-width="5"/>
-    <path d="M152 229Q162 222 172 229M202 229Q212 222 222 229" stroke-width="4.5"/>
-    <path d="M187 232Q181 254 192 257" stroke-width="2.4" stroke="#9e6646"/>
+  <g fill="#d8c49c" stroke="#4d352d" stroke-width="1.3">
+    <circle cx="194" cy="438" r="4.500"/><circle cx="194" cy="468" r="4.500"/><circle cx="194" cy="498" r="4.500"/><circle cx="187" cy="352" r="2.400"/><circle cx="187" cy="382" r="2.400"/>
   </g>
-  <!-- kacamata -->
-  <g fill="#ffffff" fill-opacity=".14" stroke="#24121a" stroke-width="4" stroke-linejoin="round">
-    <rect x="140" y="212" width="42" height="34" rx="14"/>
-    <rect x="192" y="212" width="42" height="34" rx="14"/>
+  <!-- bunga di saku jas -->
+  <g stroke="#8f4f5a" stroke-width="1"><path d="M262 392l8 26" stroke="#6f8a62" stroke-width="3"/><circle cx="259" cy="388" r="10" fill="#f1bcc0"/><circle cx="273" cy="396" r="7" fill="#fdf8f2"/><path d="M254 386q5-7 11 0q-2 6-7 3" fill="none"/></g>
+  <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- telinga & wajah -->
+    <path d="M133 196C116 190 116 228 137 230ZM241 196C258 190 258 228 237 230Z" fill="#efc09a"/>
+    <path d="M132 180C132 140 156 128 187 128S242 140 242 180C242 214 238 240 220 258C208 270 198 278 187 278S166 270 154 258C136 240 132 214 132 180Z" fill="#f2c6a0"/>
+    <!-- rambut -->
+    <path d="M132 204C120 188 112 160 122 140C116 124 132 106 148 108C154 88 184 82 198 96C214 82 244 94 244 112C262 118 266 146 254 160C260 176 250 192 242 204C244 180 238 166 230 156C214 164 196 160 190 148C182 162 160 170 142 164C136 176 133 188 132 204Z" fill="#2c2220"/>
   </g>
-  <path d="M182 224Q187 219 192 224M140 224L120 222M234 224L254 222" fill="none" stroke="#24121a" stroke-width="4" stroke-linecap="round"/>
-  <path d="M164 272Q187 296 210 272Q187 282 164 272Z" fill="#7b2d3b"/>
-  <ellipse cx="146" cy="256" rx="12" ry="7" fill="#e9a4ac" opacity=".45"/>
-  <ellipse cx="228" cy="256" rx="12" ry="7" fill="#e9a4ac" opacity=".45"/>
+  <path d="M146 128Q164 104 190 112M196 108Q222 100 238 124M138 150Q160 150 180 130M206 134Q228 136 244 154" fill="none" stroke="#5b4741" stroke-width="2.4" stroke-linecap="round"/>
+  <g fill="none" stroke="#2c2220" stroke-linecap="round">
+    <path d="M146 184Q161 176 176 182M198 182Q213 176 228 184" stroke-width="4.5"/>
+    <path d="M187 208Q186 228 180 235Q186 240 193 237" stroke="#b97f5e" stroke-width="1.8"/>
+  </g>
+  <g fill="#34221e"><ellipse cx="162" cy="204" rx="4.500" ry="5"/><ellipse cx="212" cy="204" rx="4.500" ry="5"/></g>
+  <g fill="#fff"><circle cx="164" cy="202" r="1.500"/><circle cx="214" cy="202" r="1.500"/></g>
+  <path d="M154 198Q162 193 171 197M204 197Q213 193 221 198" fill="none" stroke="#4d352d" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- kacamata bulat -->
+  <g fill="#ffffff" fill-opacity=".13" stroke="#7a4a2e" stroke-width="3.6">
+    <circle cx="161" cy="205" r="21"/><circle cx="213" cy="205" r="21"/>
+  </g>
+  <path d="M182 201Q187 196 192 201M140 201L128 205M234 201L246 205" fill="none" stroke="#7a4a2e" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M168 249Q187 262 207 247" fill="none" stroke="#8f4a44" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#e98f84" opacity=".35"><ellipse cx="150" cy="235" rx="11" ry="6"/><ellipse cx="225" cy="235" rx="11" ry="6"/></g>
 </svg>

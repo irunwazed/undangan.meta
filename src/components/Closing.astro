@@ -1,21 +1,17 @@
 ---
-/** penutup, doa, tanda tangan keluarga, RSVP cepat, hadiah. */
+/** penutup, doa, tanda tangan keluarga, RSVP cepat. */
 import { invitation } from '../config/invitation';
 import Chapter from './Chapter.astro';
 import Garlands from './ornaments/Garlands.astro';
 import Rafflesia from './ornaments/Rafflesia.astro';
-import Rebung from './ornaments/Rebung.astro';
 import Monogram from './ornaments/Monogram.astro';
-import Icon from './Icon.astro';
 
 const { closing, couple, gift } = invitation;
-/* nomor rekening ditampilkan per 4 digit; yang disalin tetap nomor asli */
-const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
 ---
 
 <section class="sec closing" aria-labelledby="sec-close">
   <Garlands />
-  <Chapter n={6} name="Penutup" id="sec-close" />
+  <Chapter n={gift.enabled ? 7 : 6} name="Penutup" id="sec-close" />
   <div class="tancep" data-rise="tancep" aria-hidden="true">
     <Rafflesia class="finale-flower" />
     <span class="tancep-ground"></span>
@@ -45,48 +41,6 @@ const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
   </div>
 
   <div class="rsvp-slot" data-rsvp></div>
-
-  {gift.enabled && (
-    <div class="gift" id="hadiah">
-      <div class="gift-head" data-rise>
-        <h3 class="gift-title sk-title"><Icon name="gift" />Tanda kasih</h3>
-        <p class="small muted">{gift.intro}</p>
-      </div>
-      <ul class="gift-list">
-        {gift.accounts.map((acc, i) => (
-          <li class="bank-card" data-tone={i % 3} data-rise>
-            <Rebung id={`kw-bank-${i}`} class="bank-pattern" />
-            <div class="bank-top">
-              <p class="bank-name">{acc.bank}</p>
-              <svg class="bank-chip" viewBox="0 0 44 32" aria-hidden="true">
-                <rect x="1" y="1" width="42" height="30" rx="6" />
-                <path d="M1 11H14Q18 11 18 16T14 21H1M43 11H30Q26 11 26 16T30 21H43M18 16H26M22 1V12M22 20V31" />
-              </svg>
-            </div>
-            <p class="bank-number mono" aria-label={`Nomor rekening ${acc.number}`}>
-              {groups(acc.number).map((group) => <span aria-hidden="true">{group}</span>)}
-            </p>
-            <div class="bank-bottom">
-              <p class="bank-holder"><span class="mono">Atas nama</span>{acc.holder}</p>
-              <button type="button" class="bank-copy" data-copy={acc.number} data-copy-msg={`Nomor rekening ${acc.bank} tersalin`}>
-                <Icon name="copy" />Salin nomor
-              </button>
-            </div>
-          </li>
-        ))}
-        {gift.shipping && (
-          <li class="ship-card" data-rise>
-            <p class="meta">Kirim kado</p>
-            <p class="ship-name">a.n. {gift.shipping.name}</p>
-            <p class="small muted">{gift.shipping.address}</p>
-            <button type="button" class="btn btn-sm" data-copy={gift.shipping.address} data-copy-msg="Alamat pengiriman kado tersalin">
-              <Icon name="copy" />Salin alamat
-            </button>
-          </li>
-        )}
-      </ul>
-    </div>
-  )}
 
   <p class="tamat mono" aria-hidden="true"><span>꥟</span>tamat<span>꥟</span></p>
 </section>

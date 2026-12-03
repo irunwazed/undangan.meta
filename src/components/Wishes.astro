@@ -2,10 +2,11 @@
 /** Doa restu — buku tamu bergaya kanal #doa-restu (tersimpan di Supabase). */
 import Chapter from './Chapter.astro';
 import Icon from './Icon.astro';
+import { invitation } from '../config/invitation';
 ---
 
 <section class="sec gb" id="ucapan" aria-labelledby="sec-wish">
-  <Chapter n={5} name="Doa restu" title="Titip doa untuk kami" id="sec-wish" />
+  <Chapter n={invitation.gift.enabled ? 6 : 5} name="Doa restu" title="Titip doa untuk kami" id="sec-wish" />
   <p class="body gb-lead" data-rise>Tulis doa dan ucapanmu untuk kedua mempelai.</p>
   <div class="gb-channel" data-rise>
     <div class="gb-channel-head">

@@ -1,0 +1,53 @@
+---
+/** Tanda kasih — kartu rekening (warna mengikuti bank) dan alamat kirim kado. */
+import { invitation } from '../config/invitation';
+import Chapter from './Chapter.astro';
+import Rebung from './ornaments/Rebung.astro';
+import Icon from './Icon.astro';
+
+const { gift } = invitation;
+/* nomor rekening ditampilkan per 4 digit; yang disalin tetap nomor asli */
+const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
+/* "Bank BCA" -> "bca", dipakai untuk memilih warna kartu di sections.css */
+const bankKey = (name: string) => name.replace(/^bank\s+/i, '').trim().toLowerCase();
+---
+
+{gift.enabled && (
+  <section class="sec tanda" id="hadiah" aria-labelledby="sec-gift">
+    <Chapter n={5} name="Hadiah" title="Tanda kasih" id="sec-gift" />
+    <p class="body tanda-lead" data-rise>{gift.intro}</p>
+    <ul class="gift-list">
+      {gift.accounts.map((acc, i) => (
+        <li class="bank-card" data-bank={bankKey(acc.bank)} data-rise>
+          <Rebung id={`kw-bank-${i}`} class="bank-pattern" />
+          <div class="bank-top">
+            <p class="bank-name">{acc.bank}</p>
+            <svg class="bank-chip" viewBox="0 0 44 32" aria-hidden="true">
+              <rect x="1" y="1" width="42" height="30" rx="6" />
+              <path d="M1 11H14Q18 11 18 16T14 21H1M43 11H30Q26 11 26 16T30 21H43M18 16H26M22 1V12M22 20V31" />
+            </svg>
+          </div>
+          <p class="bank-number mono" aria-label={`Nomor rekening ${acc.number}`}>
+            {groups(acc.number).map((group) => <span aria-hidden="true">{group}</span>)}
+          </p>
+          <div class="bank-bottom">
+            <p class="bank-holder"><span class="mono">Atas nama</span>{acc.holder}</p>
+            <button type="button" class="bank-copy" data-copy={acc.number} data-copy-msg={`Nomor rekening ${acc.bank} tersalin`}>
+              <Icon name="copy" />Salin nomor
+            </button>
+          </div>
+        </li>
+      ))}
+      {gift.shipping && (
+        <li class="ship-card" data-rise>
+          <p class="meta">Kirim kado</p>
+          <p class="ship-name">a.n. {gift.shipping.name}</p>
+          <p class="small muted">{gift.shipping.address}</p>
+          <button type="button" class="btn btn-sm" data-copy={gift.shipping.address} data-copy-msg="Alamat pengiriman kado tersalin">
+            <Icon name="copy" />Salin alamat
+          </button>
+        </li>
+      )}
+    </ul>
+  </section>
+)}

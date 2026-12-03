@@ -1,44 +1,110 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 374 565" width="374" height="565">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f3dcd2"/><stop offset="1" stop-color="#fffbf7"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9dbbd8"/><stop offset=".6" stop-color="#cbdbea"/><stop offset="1" stop-color="#e6d8e2"/>
     </linearGradient>
-    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b76e79"/><stop offset="1" stop-color="#7b2d3b"/>
-    </linearGradient>
-  </defs>
-  <rect width="374" height="565" fill="url(#bg)"/>
-  <path d="M42 565V210C42 128 108 66 187 66S332 128 332 210V565" fill="none" stroke="#b76e79" stroke-width="2" opacity=".45"/>
-  <g fill="#a9b79a" opacity=".7">
-    <ellipse cx="46" cy="430" rx="12" ry="34" transform="rotate(-34 46 430)"/><ellipse cx="82" cy="470" rx="11" ry="30" transform="rotate(-58 82 470)"/>
-    <ellipse cx="328" cy="430" rx="12" ry="34" transform="rotate(34 328 430)"/><ellipse cx="292" cy="470" rx="11" ry="30" transform="rotate(58 292 470)"/>
-  </g>
-  <!-- kerudung belakang -->
-  <path d="M187 112C104 112 92 190 94 256C96 308 74 358 66 400C100 424 140 430 187 430S274 424 308 400C300 358 278 308 280 256C282 190 270 112 187 112Z" fill="#d9a0a8"/>
-  <!-- gaun -->
-  <path d="M187 332C128 334 82 372 68 440L46 565H328L306 440C292 372 246 334 187 332Z" fill="url(#dress)"/>
-  <path d="M187 400V565" stroke="#f6dfc0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
-  <!-- leher & wajah -->
-  <path d="M164 280H210V330Q187 350 164 330Z" fill="#e2b393"/>
-  <ellipse cx="187" cy="232" rx="63" ry="73" fill="#f1cdb0"/>
-  <!-- kerudung depan -->
-  <path d="M122 232C116 134 258 134 252 232C240 186 216 170 187 170S134 186 122 232Z" fill="#d9a0a8"/>
-  <path d="M123 230C124 292 150 316 187 318S250 292 251 230C272 300 262 336 300 396C262 380 236 400 187 400S112 380 74 396C112 336 102 300 123 230Z" fill="#e8c4c9"/>
-  <path d="M130 318Q187 372 244 318M112 352Q187 410 262 352" fill="none" stroke="#b76e79" stroke-width="2" opacity=".6"/>
-  <!-- wajah -->
-  <g fill="none" stroke="#4a2c33" stroke-linecap="round">
-    <path d="M150 218Q162 210 175 217M199 217Q212 210 224 218" stroke-width="3.2"/>
-    <path d="M153 236Q163 228 174 236M200 236Q211 228 221 236" stroke-width="4"/>
-    <path d="M186 240Q183 254 190 257" stroke-width="2" stroke="#b9805e"/>
-  </g>
-  <path d="M168 272Q187 292 206 272Q187 280 168 272Z" fill="#9d5763"/>
-  <ellipse cx="148" cy="256" rx="13" ry="8" fill="#e9a4ac" opacity=".65"/>
-  <ellipse cx="226" cy="256" rx="13" ry="8" fill="#e9a4ac" opacity=".65"/>
-  <!-- bros bunga -->
-  <g transform="translate(235 330)">
-    <g fill="#fffbf7">
-      <ellipse cy="-11" rx="7" ry="11"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(72)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(144)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(216)"/><ellipse cy="-11" rx="7" ry="11" transform="rotate(288)"/>
+    <g id="orchid-w" stroke="#a8957f" stroke-width="1.2" fill="#fdf8f2">
+      <path d="M0-3C-12-12-11-28 0-29S12-12 0-3Z"/>
+      <path d="M-3 4C-8 18-22 24-23 16S-14 3-3 4ZM3 4C8 18 22 24 23 16S14 3 3 4Z"/>
+      <path d="M-2 1C-10-20-34-17-31-2S-12 14-2 1ZM2 1C10-20 34-17 31-2S12 14 2 1Z"/>
+      <path d="M0-1C-9 2-9 13 0 15C9 13 9 2 0-1Z" fill="#d9798f"/>
+      <circle cy="2" r="3" fill="#f0c25a" stroke="none"/>
     </g>
-    <circle r="6" fill="#c9975f"/>
+    <g id="orchid-m" stroke="#8d5f74" stroke-width="1.2" fill="#d9aebd">
+      <path d="M0-3C-12-12-11-28 0-29S12-12 0-3Z"/>
+      <path d="M-3 4C-8 18-22 24-23 16S-14 3-3 4ZM3 4C8 18 22 24 23 16S14 3 3 4Z"/>
+      <path d="M-2 1C-10-20-34-17-31-2S-12 14-2 1ZM2 1C10-20 34-17 31-2S12 14 2 1Z"/>
+      <path d="M0-1C-9 2-9 13 0 15C9 13 9 2 0-1Z" fill="#a8466a"/>
+      <circle cy="2" r="3" fill="#f0c25a" stroke="none"/>
+    </g>
+    <g id="rose-p" fill="#f1bcc0" stroke="#a86a70" stroke-width="1.2">
+      <circle r="15"/>
+      <path d="M-11-3C-9-13 8-13 11-3M-9 5C-4 14 9 11 10 2M-5-1C-4-8 7-7 6 1C5 7-3 7-3 2C-2-2 2-2 2 1" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="rose-w" fill="#fbeee6" stroke="#b29383" stroke-width="1.2">
+      <circle r="15"/>
+      <path d="M-11-3C-9-13 8-13 11-3M-9 5C-4 14 9 11 10 2M-5-1C-4-8 7-7 6 1C5 7-3 7-3 2C-2-2 2-2 2 1" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="rose-d" fill="#e2a3a8" stroke="#8f4f5a" stroke-width="1.2">
+      <circle r="15"/>
+      <path d="M-11-3C-9-13 8-13 11-3M-9 5C-4 14 9 11 10 2M-5-1C-4-8 7-7 6 1C5 7-3 7-3 2C-2-2 2-2 2 1" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="small" fill="#fdfaf3" stroke="#a89a80" stroke-width=".9">
+      <circle cx="0" cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="3.500" cy="6" r="5"/><circle cx="-3.500" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/>
+      <circle r="3" fill="#e9c46a" stroke="none"/>
+    </g>
+    <path id="leaf" d="M0 0C8-9 26-9 34 0C26 9 8 9 0 0ZM2 0H26" fill="#8ea57e" stroke="#55704f" stroke-width="1.2"/>
+  </defs>
+  <rect width="374" height="565" fill="url(#sky)"/>
+  <path transform="translate(78 128) scale(1.05)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(300 176) scale(0.95)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(52 296) scale(0.75)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/><path transform="translate(322 356) scale(0.8)" d="M-62 14C-72 14-74-2-58-4C-60-20-38-28-28-18C-22-40 16-42 22-18C36-30 58-20 52-4C70-6 72 14 56 14Z" fill="#fdfcfb" stroke="#8fa6bd" stroke-width="1.2"/>
+  <path d="M96 200q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M122 186q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M268 108q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M292 96q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/><path d="M318 262q5-5 9 0q4-5 9 0" fill="none" stroke="#5d6f84" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M14 565V196C14 96 91 22 187 22S360 96 360 196V565" fill="none" stroke="#8f7396" stroke-width="5"/>
+  <path d="M24 565V198C24 104 97 33 187 33S350 104 350 198V565" fill="none" stroke="#b9a2bf" stroke-width="1.5"/>
+  <path d="M187 40C176 52 160 48 160 38C160 30 171 30 171 37M187 40C198 52 214 48 214 38C214 30 203 30 203 37M187 40C180 30 181 20 187 12C193 20 194 30 187 40Z" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 250q14 8 12 22q-2 10 -9 6M14 330q14-8 12-22q-2-10 -9-6M14 440q12 8 10 19q-2 8 -8 5" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/><path d="M360 250q-14 8 -12 22q2 10 9 6M360 330q-14-8 -12-22q2-10 9-6M360 440q-12 8 -10 19q2 8 8 5" fill="none" stroke="#8f7396" stroke-width="3" stroke-linecap="round"/>
+  <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ujung jilbab panjang di sisi kiri -->
+    <path d="M132 196C114 238 100 290 82 340C64 390 50 440 40 494C64 506 90 498 108 482C114 432 118 384 124 340Z" fill="#86253b"/>
+    <path d="M110 300C94 360 76 420 58 482M122 330C112 390 104 440 94 486" fill="none" stroke="#661629" stroke-width="1.6"/>
+    <!-- gaun -->
+    <path d="M112 330C94 352 90 400 88 450C86 500 82 535 74 565H304C296 535 292 500 290 450C288 400 284 352 266 330Z" fill="#7a1430"/>
+    <path d="M128 496Q124 532 114 565M154 506Q152 536 148 565M234 508Q240 538 250 565M190 524V565M262 500Q268 532 282 565" fill="none" stroke="#4f0a1c" stroke-width="1.8"/>
+    <!-- jilbab menutup dada -->
+    <path d="M104 292C94 326 92 352 96 380C128 402 182 408 224 394C250 386 268 366 282 338C280 316 274 300 266 288Z" fill="#a8394f"/>
+    <path d="M104 346C146 378 212 380 266 346M100 368C138 394 200 398 250 378" fill="none" stroke="#661629" stroke-width="1.6"/>
+    <path d="M118 334C150 356 196 360 236 348" fill="none" stroke="#c96a7e" stroke-width="2.4"/>
+  </g>
+  <!-- kepala sedikit miring ke kanan, seperti pada contoh -->
+  <g transform="rotate(9 190 230)">
+    <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <!-- tudung -->
+      <path d="M190 98C136 98 108 136 106 188C104 230 110 266 122 296H260C272 266 276 230 274 188C272 136 244 98 190 98Z" fill="#a8394f"/>
+      <!-- lilitan di bawah dagu, disampirkan dari kiri ke kanan -->
+      <path d="M142 230C130 260 122 284 106 304C100 316 108 330 124 338C160 356 214 354 250 336C268 326 276 312 270 296C258 280 248 260 240 232C236 262 216 286 190 288C166 286 148 264 142 230Z" fill="#a8394f"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M120 176C110 214 112 256 124 286M256 172C266 206 266 244 258 272" stroke="#661629" stroke-width="1.6"/>
+      <path d="M150 112C178 102 218 106 244 128" stroke="#c96a7e" stroke-width="3"/>
+      <path d="M124 300C158 330 222 332 262 302M116 318C156 348 226 348 266 318" stroke="#661629" stroke-width="1.6"/>
+      <path d="M134 296C170 318 214 318 250 294" stroke="#c96a7e" stroke-width="2.4"/>
+    </g>
+    <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+      <!-- wajah oval dengan dagu lancip -->
+      <path d="M144 210C144 172 164 152 190 152S236 172 236 210C236 246 218 278 190 282C162 278 144 246 144 210Z" fill="#f7d3b4"/>
+      <!-- ciput di dahi -->
+      <path d="M145 214C141 166 164 144 190 144S239 166 235 214C230 180 212 162 190 162S150 180 145 214Z" fill="#6e1529" stroke-width="1.6"/>
+    </g>
+    <!-- alis, mata, hidung, bibir -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M156 196Q167 189 179 194M201 194Q213 189 224 196" stroke="#6b4636" stroke-width="2.2"/>
+      <path d="M155 215Q166 206 178 213M202 213Q214 206 225 215" stroke="#2f1d19" stroke-width="3"/>
+      <path d="M158 222Q166 225 174 222M206 222Q214 225 222 222" stroke="#b08772" stroke-width="1.1"/>
+      <path d="M194 220Q197 233 191 238" stroke="#c58a6c" stroke-width="1.8"/>
+    </g>
+    <g fill="#3a241f"><ellipse cx="167" cy="215.500" rx="5.400" ry="6"/><ellipse cx="213" cy="215.500" rx="5.400" ry="6"/></g>
+    <g fill="#fff"><circle cx="169" cy="213" r="1.800"/><circle cx="215" cy="213" r="1.800"/></g>
+    <path d="M177 253Q191 259 205 251Q200 262 191 262Q182 262 177 253Z" fill="#dc8a86" stroke="#9a4a4c" stroke-width="1.3" stroke-linejoin="round"/>
+    <g fill="#ef9f97" opacity=".55"><ellipse cx="160" cy="238" rx="12" ry="7"/><ellipse cx="222" cy="238" rx="12" ry="7"/></g>
+    <path d="M153 241l4-5M159 242l4-5M165 242l4-5M215 242l4-5M221 242l4-5M227 241l4-5" stroke="#d9746f" stroke-width="1.1" stroke-linecap="round"/>
+  </g>
+  <!-- buket -->
+  <g transform="translate(0 22)">
+    <g fill="none" stroke="#6f8a62" stroke-width="3.5" stroke-linecap="round"><path d="M176 452L158 532"/><path d="M183 452L172 540"/><path d="M190 452L187 544"/><path d="M197 452L203 538"/><path d="M202 452L216 528"/></g>
+    <g fill="none" stroke="#6f8a62" stroke-width="1.8" stroke-linecap="round"><path d="M150 390Q112 372 100 338M222 388Q250 362 254 330M146 430Q112 432 92 412"/></g><g fill="#a9bd98" stroke="#55704f" stroke-width=".8"><ellipse cx="104" cy="350" rx="7" ry="3.500" transform="rotate(40 104 350)"/><ellipse cx="97" cy="342" rx="7" ry="3.500" transform="rotate(100 97 342)"/><ellipse cx="116" cy="366" rx="7" ry="3.500" transform="rotate(20 116 366)"/><ellipse cx="115" cy="376" rx="7" ry="3.500" transform="rotate(70 115 376)"/><ellipse cx="250" cy="344" rx="7" ry="3.500" transform="rotate(-60 250 344)"/><ellipse cx="256" cy="333" rx="7" ry="3.500" transform="rotate(-100 256 333)"/><ellipse cx="240" cy="364" rx="7" ry="3.500" transform="rotate(-25 240 364)"/><ellipse cx="104" cy="424" rx="7" ry="3.500" transform="rotate(60 104 424)"/><ellipse cx="96" cy="414" rx="7" ry="3.500" transform="rotate(0 96 414)"/><ellipse cx="118" cy="432" rx="7" ry="3.500" transform="rotate(-20 118 432)"/></g>
+    <use href="#leaf" transform="translate(150 392) rotate(200) scale(1.5)"/><use href="#leaf" transform="translate(150 372) rotate(235) scale(1.3)"/><use href="#leaf" transform="translate(180 366) rotate(265) scale(1.25)"/><use href="#leaf" transform="translate(206 372) rotate(305) scale(1.3)"/><use href="#leaf" transform="translate(226 396) rotate(342) scale(1.5)"/><use href="#leaf" transform="translate(228 424) rotate(12) scale(1.3)"/><use href="#leaf" transform="translate(150 418) rotate(170) scale(1.4)"/><use href="#leaf" transform="translate(158 446) rotate(140) scale(1.2)"/><use href="#leaf" transform="translate(214 452) rotate(45) scale(1.1)"/>
+    <use href="#small" transform="translate(132 368) rotate(0) scale(1.1)"/><use href="#small" transform="translate(214 356) rotate(0) scale(1)"/><use href="#small" transform="translate(236 384) rotate(0) scale(0.85)"/><use href="#rose-p" transform="translate(172 372) rotate(0) scale(1.15)"/><use href="#rose-w" transform="translate(200 386) rotate(0) scale(1)"/><use href="#orchid-w" transform="translate(160 406) rotate(-10) scale(1.12)"/><use href="#rose-p" transform="translate(224 414) rotate(0) scale(1.1)"/><use href="#orchid-m" transform="translate(198 430) rotate(12) scale(1.05)"/><use href="#rose-d" transform="translate(130 404) rotate(0) scale(1.05)"/><use href="#rose-w" transform="translate(142 438) rotate(0) scale(0.95)"/><use href="#orchid-m" transform="translate(168 456) rotate(-18) scale(0.8)"/><use href="#small" transform="translate(182 400) rotate(0) scale(0.8)"/><use href="#small" transform="translate(232 444) rotate(0) scale(0.9)"/><use href="#rose-d" transform="translate(210 460) rotate(0) scale(0.75)"/><use href="#small" transform="translate(120 430) rotate(0) scale(0.75)"/><use href="#orchid-w" transform="translate(226 480) rotate(30) scale(0.5)"/><use href="#orchid-m" transform="translate(232 506) rotate(40) scale(0.38)"/>
+  </g>
+  <use href="#leaf" transform="translate(226 478) rotate(70) scale(1.1)"/><use href="#leaf" transform="translate(214 500) rotate(110) scale(0.9)"/><use href="#orchid-m" transform="translate(222 478) rotate(18) scale(0.78)"/><use href="#orchid-m" transform="translate(232 510) rotate(38) scale(0.62)"/><use href="#orchid-m" transform="translate(226 535) rotate(10) scale(0.4)"/>
+  <!-- lengan & tangan memegang buket -->
+  <g stroke="#4d352d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M100 372C80 426 80 488 104 522C122 540 146 528 168 516L160 486C142 494 126 502 120 492C110 474 112 432 124 398Z" fill="#8c1c38"/>
+    <path d="M276 374C296 428 294 490 270 524C252 542 232 532 210 520L216 488C232 496 248 502 254 492C266 472 262 430 250 398Z" fill="#8c1c38"/>
+    <path d="M110 420Q104 460 116 490M266 420Q272 460 260 490" fill="none" stroke="#4f0a1c" stroke-width="1.5"/>
+    <path d="M159 486L169 517M217 488L209 521" fill="none" stroke="#f1d9a8" stroke-width="3"/>
+    <g transform="translate(0 20)">
+      <g fill="#f6e7e4" stroke="#b59a96" stroke-width="1.2" stroke-linejoin="round"><path d="M178 490Q156 510 160 548L172 540L176 552Q172 516 190 494Z"/><path d="M196 490Q220 512 212 552L202 542L196 550Q204 516 186 496Z"/></g>
+      <path d="M162 470C174 464 194 468 200 475C204 481 198 484 191 482C202 484 200 493 190 492C198 495 194 503 184 501C178 506 168 502 164 497Z" fill="#f7d3b4" stroke-width="1.7"/>
+      <path d="M214 474C204 470 196 472 193 477M212 500C204 503 196 500 191 497" fill="none" stroke-width="1.4"/>
+    </g>
   </g>
 </svg>

@@ -143,8 +143,14 @@
 .figure { position: relative; z-index: 0; display: grid; grid-template-columns: 46% 1fr; align-items: end; gap: 18px; }
 .figure[data-side='pria'] { grid-template-columns: 1fr 46%; }
 .figure[data-side='pria'] .figure-art { order: 2; }
-.figure-art { position: relative; padding: 5px; border: 1.5px solid var(--ornament); border-radius: 999px 999px 14px 14px; background: var(--surface); box-shadow: 0 14px 26px rgba(52, 23, 31, 0.14); }
-.portrait { width: 100%; height: auto; aspect-ratio: 374 / 565; object-fit: cover; object-position: center top; border-radius: 999px 999px 9px 9px; }
+.figure-art { position: relative; margin-top: 18px; border-radius: 999px 999px 14px 14px; box-shadow: 0 16px 30px rgba(52, 23, 31, 0.18); }
+.portrait { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 374 / 565; object-fit: cover; object-position: center top; border-radius: 999px 999px 14px 14px; }
+.frame-back { position: absolute; inset: 0; overflow: hidden; border-radius: 999px 999px 14px 14px; background: radial-gradient(90% 60% at 50% 30%, var(--paper), var(--blush) 62%, var(--rose-soft)); }
+.frame-medal { position: absolute; top: 2%; left: -6%; width: 112%; height: auto; color: var(--ornament); opacity: 0.55; }
+.frame-front { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.frame-rose { stroke-width: 1.6; stroke-linecap: round; }
+.frame-rose.is-deep { fill: var(--burgundy-dark); stroke: var(--rose-soft); }
+.frame-rose.is-blush { fill: var(--rose-soft); stroke: var(--old-rose); }
 .figure-initial {
   position: absolute;
   top: -0.28em;
@@ -293,7 +299,7 @@
 .ticket .rsvp-done { background: var(--ok-bg); }
 .rsvp.rsvp-done { background: var(--ok-bg); }
 
-/* ---- VI. Penutup ---- */
+/* ---- VII. Penutup ---- */
 .closing { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .closing > .chap { align-self: stretch; margin-bottom: 8px; }
 .tancep { position: relative; width: min(62%, 250px); aspect-ratio: 1; margin: 8px 0 4px; }
@@ -310,14 +316,17 @@
 .sign-family span { display: block; }
 .note { display: grid; gap: 8px; width: 100%; max-width: 26rem; padding: 18px 20px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); text-align: left; }
 .closing > .rsvp-slot { max-width: 26rem; }
-.gift { display: grid; gap: 18px; width: 100%; max-width: 26rem; }
-.gift-head { display: grid; justify-items: center; gap: 10px; }
-.gift-title { display: inline-flex; align-items: center; gap: 10px; font-size: 1.6rem; font-style: italic; font-weight: 500; }
-.gift-title svg { width: 22px; height: 22px; color: var(--accent); }
-.gift-list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; text-align: left; }
+/* ---- V. Tanda kasih ---- */
+.tanda > .chap { margin-bottom: 8px; }
+.tanda-lead { margin: 12px 0 24px; color: var(--muted); }
+.gift-list { display: grid; gap: 16px; max-width: 26rem; margin: 0 auto; padding: 0; list-style: none; }
 
-/* kartu rekening */
+/* kartu rekening: warna per bank, burgundy sebagai cadangan */
 .bank-card {
+  --card-from: var(--burgundy);
+  --card-to: var(--burgundy-dark);
+  --card-tint: var(--rose-soft);
+  --card-accent: var(--ornament);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -325,15 +334,17 @@
   gap: 18px;
   padding: 20px 20px 18px;
   border-radius: 18px;
+  background: linear-gradient(135deg, var(--card-from) 0%, var(--card-to) 100%);
   color: var(--on-accent);
   box-shadow: var(--shadow-lg);
   container-type: inline-size;
 }
-.bank-card[data-tone='0'] { background: linear-gradient(135deg, var(--burgundy) 0%, var(--burgundy-dark) 100%); }
-.bank-card[data-tone='1'] { background: linear-gradient(135deg, var(--rosewood) 0%, var(--burgundy) 100%); }
-.bank-card[data-tone='2'] { background: linear-gradient(135deg, var(--old-rose) 0%, var(--burgundy-dark) 100%); }
-.bank-card::after { content: ''; position: absolute; inset: 7px; z-index: -1; border: 1px solid rgba(242, 184, 198, 0.4); border-radius: 12px; pointer-events: none; }
-.bank-pattern { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--rose-soft); opacity: 0.14; -webkit-mask-image: linear-gradient(115deg, transparent 30%, #000); mask-image: linear-gradient(115deg, transparent 30%, #000); }
+.bank-card[data-bank='bca'] { --card-from: #0a6ebd; --card-to: #003d79; --card-tint: #cfe6fb; --card-accent: #6cb8f0; }
+.bank-card[data-bank='bri'] { --card-from: #00529c; --card-to: #002f6c; --card-tint: #d3e3f6; --card-accent: #f37021; }
+.bank-card[data-bank='bni'] { --card-from: #006f7a; --card-to: #00454f; --card-tint: #cdeaec; --card-accent: #f15a23; }
+.bank-card::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--card-accent); }
+.bank-card::after { content: ''; position: absolute; inset: 7px; z-index: -1; border: 1px solid color-mix(in srgb, var(--card-tint) 40%, transparent); border-radius: 12px; pointer-events: none; }
+.bank-pattern { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; color: var(--card-tint); opacity: 0.14; -webkit-mask-image: linear-gradient(115deg, transparent 30%, #000); mask-image: linear-gradient(115deg, transparent 30%, #000); }
 .bank-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .bank-name { font-family: var(--f-head); font-size: 1.25rem; font-style: italic; font-weight: 600; }
 .bank-chip { flex: none; width: 44px; height: 32px; }
@@ -342,10 +353,10 @@
 .bank-number { display: flex; flex-wrap: wrap; column-gap: 0.6em; font-size: clamp(1.05rem, 6.6cqi, 1.5rem); letter-spacing: 0.06em; }
 .bank-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .bank-holder { display: grid; gap: 2px; font-weight: 600; }
-.bank-holder span { font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose-soft); }
-.bank-copy { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-left: auto; padding: 0 16px; border: 0; border-radius: 999px; background: var(--cream); color: var(--burgundy); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+.bank-holder span { font-size: 10px; font-weight: 400; letter-spacing: 0.18em; text-transform: uppercase; color: var(--card-tint); }
+.bank-copy { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin-left: auto; padding: 0 16px; border: 0; border-radius: 999px; background: var(--paper); color: var(--card-to); font-size: 0.88rem; font-weight: 700; cursor: pointer; }
 .bank-copy svg { width: 16px; height: 16px; }
-.bank-copy:focus-visible { outline-color: var(--rose-soft); }
+.bank-copy:focus-visible { outline-color: var(--card-tint); }
 
 /* kartu alamat kado */
 .ship-card { display: grid; justify-items: start; gap: 8px; padding: 20px; border: 1px solid var(--ornament); border-radius: 18px; background: var(--blush); box-shadow: var(--shadow); }

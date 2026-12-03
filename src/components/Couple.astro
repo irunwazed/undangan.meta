@@ -2,6 +2,7 @@
 import { invitation } from '../config/invitation';
 import { resolvePhoto } from '../utils/photos';
 import Chapter from './Chapter.astro';
+import PortraitFrame from './ornaments/PortraitFrame.astro';
 
 const { bride, groom } = invitation.couple;
 const people = [
@@ -20,7 +21,9 @@ const people = [
         <article class="figure" data-side={side} data-rise={side === 'wanita' ? 'left' : 'right'}>
           <span class="figure-initial" aria-hidden="true" data-depth=".18">{person.name[0]}</span>
           <div class="figure-art">
-            <img class="portrait" src={photo.src} width="374" height="565" alt={`${photo.isDefault ? 'Ilustrasi' : 'Foto'} ${person.name}, mempelai ${side}`} loading="lazy" decoding="async" />
+            <PortraitFrame side={side}>
+              <img class="portrait" src={photo.src} width="374" height="565" alt={`${photo.isDefault ? 'Ilustrasi' : 'Foto'} ${person.name}, mempelai ${side}`} loading="lazy" decoding="async" />
+            </PortraitFrame>
           </div>
           <div class="figure-text">
             <p class="meta">Mempelai {side}</p>
