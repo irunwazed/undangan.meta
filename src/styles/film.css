@@ -72,9 +72,9 @@
 .film-foot { display: none; }
 
 /* ---- mode film (digerakkan gulir) ---- */
-.film[data-live] .film-track { height: calc(100svh + var(--n) * 86svh); }
-.film[data-live] .film-stage { position: sticky; top: 0; height: 100svh; justify-content: center; gap: clamp(10px, 2svh, 18px); padding: 14px 20px calc(76px + env(safe-area-inset-bottom)); overflow: hidden; }
-.film[data-live] .film-view { max-width: min(440px, max(250px, (100svh - 345px) * 0.76)); }
+.film[data-live] .film-track { height: calc(var(--svh) * (100 + var(--n) * 86)); }
+.film[data-live] .film-stage { position: sticky; top: 0; height: calc(var(--svh) * 100); justify-content: center; gap: clamp(10px, calc(var(--svh) * 2), 18px); padding: 14px 20px calc(76px + env(safe-area-inset-bottom)); overflow: hidden; }
+.film[data-live] .film-view { max-width: min(440px, max(250px, (var(--svh) * 100 - 345px) * 0.76)); }
 .film[data-live] .film-caps { position: absolute; inset: auto 0 0; z-index: 2; gap: 0; padding: 0; background: none; border: 0; pointer-events: none; }
 .film[data-live] .film-cap { grid-area: 1 / 1; padding: 34px 22px 20px; opacity: 0; background: linear-gradient(to top, rgba(36, 18, 26, 0.96) 0, rgba(36, 18, 26, 0.88) 74%, transparent); text-shadow: 0 1px 6px rgba(36, 18, 26, 0.7); }
 .film[data-live] .film-when { color: var(--rose-soft); font-size: 10px; }
@@ -133,7 +133,7 @@
   .film[data-live] .film-stage > .chap { gap: 4px; }
   .film[data-live] .chap-title { max-width: none; font-size: 1.35rem; }
   .film[data-live] .chap-num { display: none; }
-  .film[data-live] .film-view { max-width: min(440px, max(240px, (100svh - 225px) * 0.76)); }
+  .film[data-live] .film-view { max-width: min(440px, max(240px, (var(--svh) * 100 - 225px) * 0.76)); }
   .film[data-live] .film-foot { height: 44px; }
   .film[data-live] .film-play { height: 42px; }
 }

@@ -9,6 +9,7 @@ import { initGuestbook } from './guestbook.js';
 import { initFilm } from './film.js';
 import { initTour } from './tour.js';
 import { initCritters } from './critters.js';
+import { initTyping } from './typing.js';
 
 /* Personalisasi tamu — ?to=Nama%20Tamu */
 if (guestName) {
@@ -22,6 +23,7 @@ initEvent();
 initRsvp();
 initGuestbook();
 initFilm();
+initTyping();
 
 /* dijalankan setelah amplop dibuka */
 initCover(() => {

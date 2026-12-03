@@ -69,6 +69,8 @@
   --f-rejang: 'Noto Sans Rejang', serif;
 
   --W: min(100vw, 560px);
+  /* 1% tinggi layar; dikunci ke px selama mengetik di HP (scripts/typing.js) */
+  --svh: 1svh;
   --r-card: 24px;
   --r-btn: 14px;
   --shadow: 0 10px 26px rgba(52, 23, 31, 0.12);

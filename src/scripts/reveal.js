@@ -1,5 +1,5 @@
 /* Muncul saat digulir, garis kemajuan, dan parallax kedalaman */
-import { $, $$, reduceMotion, clamp } from './lib.js';
+import { $, $$, reduceMotion, touchDevice, clamp } from './lib.js';
 
 export function initReveal() {
   const targets = $$('[data-rise]');
@@ -22,7 +22,8 @@ export function initReveal() {
 
   const hero = $('.hero');
   const spine = $('.spine');
-  const layers = $$('[data-depth]').map((el) => ({ el, k: Number(el.dataset.depth) || 0, y: 0 }));
+  /* di layar sentuh parallax tertinggal satu frame dari gulir sehingga tampak goyang */
+  const layers = (touchDevice ? [] : $$('[data-depth]')).map((el) => ({ el, k: Number(el.dataset.depth) || 0, y: 0 }));
   let raf = 0;
 
   const update = () => {

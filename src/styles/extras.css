@@ -85,3 +85,6 @@
   .inv[data-stage='open'] .hn .l, .inv[data-stage='open'] .hero-flower path[pathLength] { animation: none; }
   .spine-mark { display: none; }
 }
+
+/* saat mengetik di HP, tombol melayang tidak boleh menutupi kolom */
+[data-typing] :is(.dock, .critters, .tournote) { visibility: hidden; }

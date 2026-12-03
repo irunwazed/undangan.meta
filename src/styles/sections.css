@@ -4,7 +4,7 @@
   isolation: isolate;
   display: grid;
   grid-template-rows: auto 1fr auto auto;
-  min-height: 100svh;
+  min-height: calc(var(--svh) * 100);
   padding: calc(22px + env(safe-area-inset-top)) 34px 30px 38px;
   overflow: hidden;
 }

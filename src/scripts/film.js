@@ -42,6 +42,7 @@ export function initFilm() {
   const stations = JSON.parse(film.dataset.stations);
   const last = stations.length - 1;
   const world = $('.world', film);
+  const stage = $('.film-stage', film);
   const scene = $('.film-scene', film);
   const caps = $$('.film-cap', film);
   const countEl = $('#film-count');
@@ -175,29 +176,40 @@ export function initFilm() {
   film.dataset.live = '';
   fit();
 
+  /* jarak gulir selama panggung menempel; tinggi panggung (100svh) tidak ikut berubah saat address bar HP muncul/hilang */
+  const travel = (rect) => Math.max(0, rect.height - (stage?.offsetHeight || window.innerHeight));
   const progress = () => {
     const rect = trackEl.getBoundingClientRect();
-    return clamp(-rect.top / Math.max(1, rect.height - window.innerHeight));
+    return clamp(-rect.top / Math.max(1, travel(rect)));
   };
   const timeNow = () => clamp(progress() * (last + 2 * LEAD) - LEAD, 0, last);
   const scrollFor = (t) => {
     const rect = trackEl.getBoundingClientRect();
     const top = rect.top + window.scrollY;
-    return top + ((t + LEAD) / (last + 2 * LEAD)) * Math.max(0, rect.height - window.innerHeight);
+    return top + ((t + LEAD) / (last + 2 * LEAD)) * travel(rect);
   };
   filmApi = { scrollFor };
 
+  /* kamera mengejar posisi gulir dengan halus, supaya langkah piksel bulat di HP tidak terasa patah */
+  let shown = timeNow();
   let raf = 0;
+  let stamp = 0;
+  const follow = (now) => {
+    const target = timeNow();
+    const dt = stamp ? clamp((now - stamp) / 1000, 0, 0.05) : 1 / 60;
+    const gap = target - shown;
+    const arrived = Math.abs(gap) < 0.002 || Math.abs(gap) > 1.5; // lompatan jauh langsung diikuti
+    shown = arrived ? target : shown + gap * (1 - Math.exp(-12 * dt));
+    stamp = arrived ? 0 : now;
+    raf = arrived ? 0 : requestAnimationFrame(follow);
+    render(shown);
+  };
   const request = () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => {
-      raf = 0;
-      render(timeNow());
-    });
+    if (!raf) raf = requestAnimationFrame(follow);
   };
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  render(timeNow());
+  render(shown);
 
   new IntersectionObserver(([e]) => {
     film.toggleAttribute('data-play', e.isIntersecting);

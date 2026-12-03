@@ -1,5 +1,5 @@
 /* Tur otomatis: undangan bergulir sendiri, berhenti saat disentuh, lalu lanjut */
-import { $, reduceMotion, clamp, smooth } from './lib.js';
+import { $, reduceMotion, touchDevice, clamp, smooth } from './lib.js';
 import { filmScrollY, PLAY_EVENT } from './film.js';
 import { storyClock, seekMusic } from './audio.js';
 
@@ -47,17 +47,55 @@ export function initTour() {
   let cancels = 0;
   let autoResume = true;
 
-  const spotY = (spot) => {
-    const maxY = document.documentElement.scrollHeight - window.innerHeight;
-    if ('film' in spot) return clamp(filmScrollY(spot.film) ?? window.scrollY, 0, maxY);
+  const main = $('#main-content');
+  const filmTrack = $('#kisah .film-track');
+  const filmStage = $('#kisah .film-stage');
+  let shift = 0; // geseran pecahan piksel yang sedang dipasang di main
+
+  const maxScroll = () => document.documentElement.scrollHeight - window.innerHeight;
+
+  const measure = (spot) => {
+    const maxY = maxScroll();
+    if ('film' in spot) {
+      const top = filmScrollY(spot.film);
+      return clamp(top === null ? window.scrollY : top - shift, 0, maxY);
+    }
     const el = $(spot.sec);
     if (!el) return window.scrollY;
     const rect = el.getBoundingClientRect();
-    return clamp(rect.top + window.scrollY + spot.f * Math.max(0, rect.height - window.innerHeight), 0, maxY);
+    return clamp(rect.top - shift + window.scrollY + spot.f * Math.max(0, rect.height - window.innerHeight), 0, maxY);
+  };
+
+  /* posisi titik timeline disimpan; diukur ulang hanya bila isi atau lebar layar berubah,
+     jadi address bar HP yang muncul/hilang tidak menggeser target di tengah jalan */
+  let spots = null;
+  const spotY = (i) => (spots ??= TIMELINE.map(measure))[i];
+  const forget = () => (spots = null);
+  if (main && 'ResizeObserver' in window) new ResizeObserver(forget).observe(main);
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    forget();
+  });
+
+  /* HP membulatkan posisi gulir ke piksel utuh; sisanya digeser lewat transform agar langkahnya rata.
+     Saat panggung film menempel sisanya nol, supaya panggung tidak ikut bergetar. */
+  const smoothPixels = () => {
+    if (!touchDevice || !main) return;
+    const rect = filmTrack?.getBoundingClientRect();
+    const pinned = rect && rect.top <= 0 && rect.bottom >= filmStage.offsetHeight;
+    const rest = y - window.scrollY;
+    shift = pinned || Math.abs(rest) >= 2 ? 0 : -rest;
+    main.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+  };
+  const releasePixels = () => {
+    shift = 0;
+    if (main) main.style.transform = '';
   };
 
   /* kecepatan rata-rata antara titik i dan i+1 (px per detik) */
-  const secant = (i) => (spotY(TIMELINE[i + 1]) - spotY(TIMELINE[i])) / (TIMELINE[i + 1].at - TIMELINE[i].at);
+  const secant = (i) => (spotY(i + 1) - spotY(i)) / (TIMELINE[i + 1].at - TIMELINE[i].at);
 
   /* kecepatan di titik i; nol di ujung dan di sekitar jeda supaya tidak melewati target */
   const slope = (i) => {
@@ -83,13 +121,13 @@ export function initTour() {
       const k2 = k * k;
       const k3 = k2 * k;
       return (
-        spotY(a) * (2 * k3 - 3 * k2 + 1) +
+        spotY(i - 1) * (2 * k3 - 3 * k2 + 1) +
         slope(i - 1) * h * (k3 - 2 * k2 + k) +
-        spotY(b) * (3 * k2 - 2 * k3) +
+        spotY(i) * (3 * k2 - 2 * k3) +
         slope(i) * h * (k3 - k2)
       );
     }
-    return spotY(TIMELINE[TIMELINE.length - 1]);
+    return spotY(TIMELINE.length - 1);
   };
 
   /* lanjutkan tur dari posisi gulir sekarang */
@@ -139,10 +177,12 @@ export function initTour() {
     if (before < STORY_AT && elapsed >= STORY_AT) syncSong();
     const target = targetAt(elapsed);
     const move = (target - y) * (1 - Math.exp(-4 * dt));
-    y += clamp(move, -1200 * dt, 1200 * dt) * ease;
+    y = clamp(y + clamp(move, -1200 * dt, 1200 * dt) * ease, 0, maxScroll());
     window.scrollTo({ top: y, behavior: 'instant' });
+    smoothPixels();
     if (elapsed >= TOTAL && Math.abs(target - y) < 2) {
       state = 'done';
+      releasePixels();
       paint();
       return;
     }
@@ -188,6 +228,7 @@ export function initTour() {
     if (state !== 'running') return;
     state = 'paused';
     cancelAnimationFrame(raf);
+    releasePixels();
     if (hint) hint.hidden = true;
     paint();
     if (wait) waitIdle();
