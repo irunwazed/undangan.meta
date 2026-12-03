@@ -76,7 +76,7 @@ export const invitation = {
     title: 'Undangan Pernikahan Meta & Ridho',
     description:
       'Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dan memberikan doa restu di hari pernikahan Meta Fransiska & Ridho Permadi.',
-    themeColor: '#FAF1E9',
+    themeColor: '#FDF7F5',
     /** Path gambar preview (1200x630), atau '' jika belum ada */
     ogImage: '',
   },
@@ -108,18 +108,19 @@ export const invitation = {
   },
 
   /* ------------------------------------------------------------------ */
-  /*  SENTUHAN TEMA WAYANG                                               */
+  /*  SENTUHAN TEMA REJANG (Bengkulu)                                    */
   /* ------------------------------------------------------------------ */
   theme: {
-    /** "Meta lan Ridho" dalam aksara Jawa */
-    aksara: 'ꦩꦺꦠ ꦭꦤ꧀ ꦫꦶꦝꦺꦴ',
+    /** "Meta" & "Ridho" dalam aksara Rejang (Kaganga) */
+    aksara: '\uA938\uA949\uA933 \uA95F \uA93D\uA947\uA934\uA94B',
     /** Kota yang tampil tegak di sisi halaman depan */
     city: 'Rejang Lebong · Bengkulu',
     /** Nomor pada karcis */
     ticketNo: '0101',
     proverb: {
-      text: 'Witing tresna jalaran saka kulina.',
-      meaning: 'Cinta tumbuh karena terbiasa. Pepatah Jawa',
+      text: 'Cinta tumbuh karena terbiasa.',
+      /** Keterangan di bawah kalimat (boleh dikosongkan) */
+      meaning: '',
     },
     /** Kalimat janji di bawah kisah */
     vow: 'Dari teman sebangku, menjadi teman seumur hidup.',
@@ -247,6 +248,8 @@ export const invitation = {
     title: 'Memori Baik — Sheila On 7',
     /** Mulai otomatis setelah tombol "Buka Undangan" ditekan */
     autoplay: true,
+    /** Bagian ref (menit:detik) yang diputar saat cerita Kisah Kami berjalan */
+    ref: { start: '2:55', end: '4:16' },
   },
 
   /* ------------------------------------------------------------------ */

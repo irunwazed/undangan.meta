@@ -1,0 +1,27 @@
+---
+/** Bunga Rafflesia arnoldii (khas Bengkulu). `draw` memberi pathLength=1 agar garisnya bisa digambar. */
+interface Props { class?: string; draw?: boolean }
+const { class: cls, draw = false } = Astro.props;
+const len = draw ? 1 : undefined;
+const turns = [0, 72, 144, 216, 288];
+const petal = 'M76 70C50 58 46 30 62 18C72 9 86 6 100 6C114 6 128 9 138 18C154 30 150 58 124 70';
+const inner = 'M80 62C64 50 63 32 74 25C82 19 91 17 100 17C109 17 118 19 126 25C137 32 136 50 120 62';
+const spots = [[100, 29, 3.4], [84, 35, 2.4], [117, 34, 2.8], [93, 46, 2], [109, 48, 2.2], [75, 47, 1.7], [126, 47, 1.6], [101, 57, 1.5]];
+const ring = Array.from({ length: 24 }, (_, i) => (i * Math.PI) / 12);
+const core = [[100, 100], [100, 88], [100, 112], [88, 100], [112, 100], [92, 92], [108, 92], [92, 108], [108, 108]];
+const at = (r: number, a: number) => [(100 + Math.cos(a) * r).toFixed(1), (100 + Math.sin(a) * r).toFixed(1)];
+---
+
+<svg class={cls} viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {turns.map((r) => (
+    <g transform={`rotate(${r} 100 100)`}>
+      <path d={petal} fill="currentColor" fill-opacity=".05" pathLength={len} />
+      <path d={inner} stroke-width=".8" pathLength={len} />
+      {spots.map(([cx, cy, size]) => <circle cx={cx} cy={cy} r={size} fill="currentColor" fill-opacity=".45" stroke="none" />)}
+    </g>
+  ))}
+  <path d="M100 62A38 38 0 1 1 99.9 62Z" fill="currentColor" fill-opacity=".08" stroke-width="1.8" pathLength={len} />
+  <path d="M100 73A27 27 0 1 1 99.9 73Z" pathLength={len} />
+  {ring.map((a) => { const [x, y] = at(32.5, a); return <circle cx={x} cy={y} r="1.5" fill="currentColor" stroke="none" />; })}
+  {core.map(([x, y]) => <circle cx={x} cy={y} r="2.6" fill="currentColor" stroke="none" />)}
+</svg>

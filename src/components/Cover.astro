@@ -1,12 +1,12 @@
 ---
 /**
- * Sampul — kelir wayang berlapis: blencong, kawung, kayon yang menggambar diri,
+ * Sampul — latar berlapis: cahaya, pucuk rebung, Rafflesia yang menggambar diri,
  * debu (canvas), untaian melati, dan amplop bersegel.
  * Nama tamu lewat ?to=Nama
  */
 import { invitation } from '../config/invitation';
-import Kayon from './ornaments/Kayon.astro';
-import Kawung from './ornaments/Kawung.astro';
+import Rafflesia from './ornaments/Rafflesia.astro';
+import Rebung from './ornaments/Rebung.astro';
 import Garlands from './ornaments/Garlands.astro';
 import Monogram from './ornaments/Monogram.astro';
 import Icon from './Icon.astro';
@@ -20,15 +20,15 @@ const dateLine = `${get('weekday')} · ${get('day')} · ${get('month')} · ${get
 ---
 
 <section class="cover" id="cover" data-phase="intro" aria-label="Sampul undangan">
-  <div class="kelir" aria-hidden="true">
-    <div class="layer layer-far" style="--depth:6px"><Kawung id="kw-cover" class="far-field" /></div>
+  <div class="backdrop" aria-hidden="true">
+    <div class="layer layer-far" style="--depth:6px"><Rebung id="kw-cover" class="far-field" /></div>
     <div class="layer layer-mid" style="--depth:14px">
-      <Kayon class="side side-l" />
-      <Kayon class="side side-r" />
+      <Rafflesia class="side side-l" />
+      <Rafflesia class="side side-r" />
     </div>
-    <div class="blencong"></div>
+    <div class="lamp"></div>
     <canvas class="dust" id="cover-dust"></canvas>
-    <div class="layer" style="--depth:22px"><div class="big-kayon"><Kayon draw /></div></div>
+    <div class="layer" style="--depth:22px"><div class="big-flower"><Rafflesia draw /></div></div>
     <div class="layer layer-near" style="--depth:34px"><Garlands /></div>
     <div class="vignette"></div>
   </div>
@@ -45,7 +45,7 @@ const dateLine = `${get('weekday')} · ${get('day')} · ${get('month')} · ${get
   </div>
 
   <div class="envelope" aria-hidden="true">
-    <div class="env-back"><Kawung id="kw-env" class="env-lining" /></div>
+    <div class="env-back"><Rebung id="kw-env" class="env-lining" /></div>
     <div class="env-letter"><Monogram class="env-logo" /><span class="env-sheen"></span></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>

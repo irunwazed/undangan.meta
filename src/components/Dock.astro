@@ -6,13 +6,15 @@ import Icon from './Icon.astro';
 
 const { music } = invitation;
 const hasMusic = Boolean(music.src) && publicFileExists(music.src);
+/* "2:55" -> 175 detik */
+const seconds = (time: string) => time.split(':').reduce((total, part) => total * 60 + Number(part), 0);
 ---
 
-{hasMusic && <audio id="bg-music" src={music.src} loop preload="auto" data-autoplay={String(music.autoplay)}></audio>}
+{hasMusic && <audio id="bg-music" src={music.src} loop preload="auto" data-autoplay={String(music.autoplay)} data-ref-start={seconds(music.ref.start)} data-ref-end={seconds(music.ref.end)}></audio>}
 
 <div class="tournote" id="tour-hint" role="status" hidden>
   <Icon name="music" class="tournote-icon" />
-  <p class="small"><b>Santai saja.</b> Undangan berjalan sendiri{hasMusic ? ' diiringi lagu' : ''}, ± 2 menit.</p>
+  <p class="small"><b>Santai saja.</b> Undangan berjalan sendiri{hasMusic ? ' diiringi lagu' : ''}, ± 2,5 menit.</p>
 </div>
 
 <div class="tournote tournote-nudge" id="tour-nudge" role="status" hidden>

@@ -34,6 +34,12 @@
     <path d="M152 229Q162 222 172 229M202 229Q212 222 222 229" stroke-width="4.5"/>
     <path d="M187 232Q181 254 192 257" stroke-width="2.4" stroke="#9e6646"/>
   </g>
+  <!-- kacamata -->
+  <g fill="#ffffff" fill-opacity=".14" stroke="#24121a" stroke-width="4" stroke-linejoin="round">
+    <rect x="140" y="212" width="42" height="34" rx="14"/>
+    <rect x="192" y="212" width="42" height="34" rx="14"/>
+  </g>
+  <path d="M182 224Q187 219 192 224M140 224L120 222M234 224L254 222" fill="none" stroke="#24121a" stroke-width="4" stroke-linecap="round"/>
   <path d="M164 272Q187 296 210 272Q187 282 164 272Z" fill="#7b2d3b"/>
   <ellipse cx="146" cy="256" rx="12" ry="7" fill="#e9a4ac" opacity=".45"/>
   <ellipse cx="228" cy="256" rx="12" ry="7" fill="#e9a4ac" opacity=".45"/>

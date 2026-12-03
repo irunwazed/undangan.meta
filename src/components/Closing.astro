@@ -1,10 +1,10 @@
 ---
-/** Tancep kayon — penutup, doa, tanda tangan keluarga, RSVP cepat, hadiah. */
+/** penutup, doa, tanda tangan keluarga, RSVP cepat, hadiah. */
 import { invitation } from '../config/invitation';
 import Chapter from './Chapter.astro';
 import Garlands from './ornaments/Garlands.astro';
-import Kayon from './ornaments/Kayon.astro';
-import Kawung from './ornaments/Kawung.astro';
+import Rafflesia from './ornaments/Rafflesia.astro';
+import Rebung from './ornaments/Rebung.astro';
 import Monogram from './ornaments/Monogram.astro';
 import Icon from './Icon.astro';
 
@@ -15,9 +15,9 @@ const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
 
 <section class="sec closing" aria-labelledby="sec-close">
   <Garlands />
-  <Chapter n={6} name="Tancep kayon" id="sec-close" />
+  <Chapter n={6} name="Penutup" id="sec-close" />
   <div class="tancep" data-rise="tancep" aria-hidden="true">
-    <Kayon class="tancep-kayon" />
+    <Rafflesia class="finale-flower" />
     <span class="tancep-ground"></span>
   </div>
   <p class="body closing-lead" data-rise>{closing.thanks}</p>
@@ -55,7 +55,7 @@ const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
       <ul class="gift-list">
         {gift.accounts.map((acc, i) => (
           <li class="bank-card" data-tone={i % 3} data-rise>
-            <Kawung id={`kw-bank-${i}`} class="bank-pattern" />
+            <Rebung id={`kw-bank-${i}`} class="bank-pattern" />
             <div class="bank-top">
               <p class="bank-name">{acc.bank}</p>
               <svg class="bank-chip" viewBox="0 0 44 32" aria-hidden="true">
@@ -88,5 +88,5 @@ const groups = (value: string) => value.match(/.{1,4}/g) ?? [value];
     </div>
   )}
 
-  <p class="tamat mono" aria-hidden="true"><span>꧋</span>tamat<span>꧋</span></p>
+  <p class="tamat mono" aria-hidden="true"><span>꥟</span>tamat<span>꥟</span></p>
 </section>

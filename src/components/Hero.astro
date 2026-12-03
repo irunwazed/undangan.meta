@@ -1,7 +1,7 @@
 ---
 import { invitation } from '../config/invitation';
-import Kayon from './ornaments/Kayon.astro';
-import Kawung from './ornaments/Kawung.astro';
+import Rafflesia from './ornaments/Rafflesia.astro';
+import Rebung from './ornaments/Rebung.astro';
 import Monogram from './ornaments/Monogram.astro';
 
 const { couple, event, theme } = invitation;
@@ -21,11 +21,11 @@ const cells = [['days', 'hari'], ['hours', 'jam'], ['minutes', 'menit'], ['secon
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-field-wrap" data-depth=".12"><Kawung id="kw-hero" class="hero-field" /></div>
-  <div class="hero-kayon" aria-hidden="true"><Kayon draw /></div>
+  <div class="hero-field-wrap" data-depth=".12"><Rebung id="kw-hero" class="hero-field" /></div>
+  <div class="hero-flower" aria-hidden="true"><Rafflesia draw /></div>
 
   <div class="hero-top mono" aria-hidden="true">
-    <span>Lakon</span>
+    <span>Undangan</span>
     <Monogram class="hero-logo" />
     <span>{dd}·{mm}·{yyyy.slice(2)}</span>
   </div>
@@ -36,7 +36,7 @@ const cells = [['days', 'hari'], ['hours', 'jam'], ['minutes', 'menit'], ['secon
     <span class="hn hn-b" style={`--fit:${fit(b)}`} aria-hidden="true">{[...b].map((c, i) => <span class="l" style={`--i:${a.length + 1 + i}`}>{c}</span>)}</span>
   </h1>
 
-  <p class="aksara" lang="jv-Java" aria-label={`${a} lan ${b}, dalam aksara Jawa`}>{theme.aksara}</p>
+  <p class="aksara" lang="rej-Rjng" aria-label={`${a} dan ${b}, dalam aksara Rejang`}>{theme.aksara}</p>
   <p class="hero-side mono" aria-hidden="true">{theme.city} · {dd}.{mm}.{yyyy}</p>
 
   <div class="hero-foot">

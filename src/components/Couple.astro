@@ -11,12 +11,12 @@ const people = [
 ---
 
 <section class="sec paraga" aria-labelledby="sec-couple">
-  <Chapter n={2} name="Paraga" title="Kedua mempelai" id="sec-couple" />
+  <Chapter n={2} name="Mempelai" title="Kedua mempelai" id="sec-couple" />
   {people.map(({ person, side, photo }, i) => {
     const [first, ...rest] = person.fullName.split(' ');
     return (
       <Fragment>
-        {i === 1 && <p class="paraga-amp" aria-hidden="true">lan</p>}
+        {i === 1 && <p class="paraga-amp" aria-hidden="true">&amp;</p>}
         <article class="figure" data-side={side} data-rise={side === 'wanita' ? 'left' : 'right'}>
           <span class="figure-initial" aria-hidden="true" data-depth=".18">{person.name[0]}</span>
           <div class="figure-art">

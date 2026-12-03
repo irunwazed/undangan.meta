@@ -1,15 +1,15 @@
 # Undangan Pernikahan Digital — Meta & Ridho
 
-Undangan pernikahan digital bertema **elegan** (ivory + emas, ornamen kawung & kayon),
+Undangan pernikahan digital bertema **elegan** bernuansa **suku Rejang, Bengkulu** (wine + ivory, Rafflesia & pucuk rebung),
 dibangun dengan **Astro** — statis, siap di-hosting gratis, dengan **Supabase** untuk ucapan & RSVP.
 
 ## ✨ Fitur
 
-- **Sampul kelir wayang** — lapisan parallax mengikuti kursor, blencong (cahaya) berkedip,
-  **kayon yang garisnya menggambar dirinya sendiri**, medan kawung, debu melayang,
+- **Sampul berlapis** — lapisan parallax mengikuti kursor, cahaya berkedip,
+  **Rafflesia yang garisnya menggambar dirinya sendiri**, motif pucuk rebung, debu melayang,
   amplop 3D dengan segel berdenyut + animasi buka
 - **Personalisasi tamu** — `?to=Nama%20Tamu` tampil sebagai "Kepada Yth. …"
-- **Lampahan · Kisah Kami** — section bergaya film: gulir untuk menonton adegan
+- **Kisah Kami** — section bergaya film: gulir untuk menonton adegan
   (siang → hujan → malam → perayaan) dengan animasi hujan, bintang berkedip,
   konfeti & hati melayang, plus tombol **Putar Kisah** (auto-scroll)
 - Profil mempelai (foto / placeholder monogram)
@@ -21,8 +21,7 @@ dibangun dengan **Astro** — statis, siap di-hosting gratis, dengan **Supabase*
 - **Ucapan & Doa** — buku tamu bersama (Supabase) dengan balasan dan
   **reaksi emoji**
 - **Konfirmasi kehadiran (RSVP)** tersimpan di Supabase + **hujan konfeti** saat terkirim
-- **Penghuni kecil** — kupu-kupu 🦋 (melayang, sayap mengepak) & kepik 🐞
-  yang berkeliaran dan bisa di-klik untuk disapa
+- **Penghuni kecil** — kupu-kupu 🦋 yang beterbangan, bisa disentuh, dan datang saat bunga ditekan
 - **Musik latar** dengan tombol play/pause
 - Animasi reveal saat scroll, `prefers-reduced-motion` dihormati
 
@@ -108,4 +107,3 @@ src/
 └── utils/dates.ts         ← format tanggal bahasa Indonesia (WIB)
 ```
 
-eYzpDycsgzqThMCC

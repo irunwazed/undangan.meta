@@ -1,6 +1,6 @@
 ---
 /**
- * Lampahan · Kisah Kami — film 3D yang digerakkan gulir.
+ * Kisah Kami — film 3D yang digerakkan gulir.
  * Teks diambil dari `story` di config; adegan ke-1 s.d. ke-6 ada di
  * components/film/Scene1..6.astro.
  */
@@ -34,7 +34,7 @@ const thread = 'M0 15C25 2 35 2 50 15S75 28 100 15';
 <section class="film" id="kisah" aria-labelledby="sec-story" data-stations={JSON.stringify(stations)}>
   <div class="film-track" style={`--n:${n}`}>
     <div class="film-stage">
-      <Chapter n={4} name="Lampahan · kisah kami" title="Menata hati, merajut takdir" id="sec-story" />
+      <Chapter n={4} name="Kisah kami" title="Menata hati, merajut takdir" id="sec-story" />
 
       <div class="film-view">
         <div class="film-card">
@@ -100,7 +100,7 @@ const thread = 'M0 15C25 2 35 2 50 15S75 28 100 15';
 
   <figure class="proverb" data-rise>
     <blockquote class="sk-title">{theme.proverb.text}</blockquote>
-    <figcaption class="small muted">{theme.proverb.meaning}</figcaption>
+    {theme.proverb.meaning && <figcaption class="small muted">{theme.proverb.meaning}</figcaption>}
   </figure>
   <blockquote class="vow sk-title" data-rise>“{theme.vow}”</blockquote>
 </section>

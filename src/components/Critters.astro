@@ -1,63 +1,44 @@
 ---
-/** Teman kecil: semut, lebah, dan semangka yang bisa disentuh. */
-const seeds = [[-15, -5], [-6, 1], [5, 2], [14, -4], [-1, -6], [9, -7], [-10, -8]];
+/** Teman kecil: kupu-kupu dan bunga yang bisa disentuh. */
+const butterflies = [
+  { wing: 'var(--burgundy)', inner: 'var(--rose-soft)', size: 1 },
+  { wing: 'var(--il-sun)', inner: 'var(--il-gold-hi)', size: 0.85 },
+  { wing: 'var(--il-hijab)', inner: 'var(--paper)', size: 0.75 },
+];
 ---
 
 <div class="critters" id="critters" aria-hidden="true">
-  <div class="melon">
-    <svg viewBox="-32 -19 64 36" width="64" height="36">
-      <defs>
-        <mask id="melon-bites" maskUnits="userSpaceOnUse" x="-32" y="-19" width="64" height="36">
-          <rect x="-32" y="-19" width="64" height="36" fill="#fff" />
-          <circle class="melon-bite" cx="-14" cy="-13" r="0" fill="#000" />
-          <circle class="melon-bite" cx="1" cy="-13" r="0" fill="#000" />
-          <circle class="melon-bite" cx="15" cy="-13" r="0" fill="#000" />
-        </mask>
-      </defs>
-      <g mask="url(#melon-bites)">
-        <path d="M-30-12H30A30 28 0 0 1-30-12Z" fill="var(--il-leaf-dark)" />
-        <path d="M-28-12H28A28 25.6 0 0 1-28-12Z" fill="var(--paper)" />
-        <path d="M-26-12H26A26 23.4 0 0 1-26-12Z" fill="var(--old-rose)" />
-        {seeds.map(([x, y]) => <ellipse cx={x} cy={y} rx="1" ry="1.7" fill="var(--il-night)" />)}
-      </g>
+  <div class="bloom">
+    <svg viewBox="-28 -28 56 56" width="56" height="56">
+      <path d="M-6 8Q-22 8-26 22Q-12 26-2 12ZM6 8Q22 8 26 22Q12 26 2 12Z" fill="var(--il-leaf-dark)" />
+      {[0, 72, 144, 216, 288].map((r) => (
+        <path d="M-8-6C-18-11-15-24 0-24S18-11 8-6Z" fill="var(--burgundy)" stroke="var(--il-gold)" stroke-width="1" transform={`rotate(${r})`} />
+      ))}
+      <circle r="9.500" fill="var(--rose-soft)" stroke="var(--il-gold)" stroke-width="1.200" />
+      <circle r="4.500" fill="var(--burgundy-dark)" />
     </svg>
   </div>
 
-  <div class="ant">
-    <span class="say"></span>
-    <div class="ant-body">
-      <svg viewBox="-16 -12 34 24" width="34" height="24">
-        <path class="ant-legs ant-legs-a" d="M0-1L4-7L6-8M0 1L-1 7.5L-2.5 9M-1-1L-6-6.5L-8-7" />
-        <path class="ant-legs ant-legs-b" d="M0 1L4 7L6 8M0-1L-1-7.5L-2.5-9M-1 1L-6 6.5L-8 7" />
-        <g fill="var(--il-night)">
-          <ellipse cx="-7.6" cy="0" rx="5.6" ry="4.4" />
-          <ellipse cx="-.6" cy="0" rx="2.8" ry="2.3" />
-          <circle cx="5.6" cy="0" r="4.6" />
-        </g>
-        <path class="critter-line" d="M8.6-2.4Q11.6-4.4 12.6-7.6M8.6 2.4Q11.6 4.4 12.6 7.6" />
-        <g fill="var(--paper)"><circle cx="7.1" cy="-1.8" r="1.35" /><circle cx="7.1" cy="1.8" r="1.35" /></g>
-        <g fill="var(--il-night)"><circle cx="7.6" cy="-1.7" r=".6" /><circle cx="7.6" cy="1.7" r=".6" /></g>
-        <g fill="var(--il-cheek)"><circle cx="4.6" cy="-3.3" r=".9" /><circle cx="4.6" cy="3.3" r=".9" /></g>
-      </svg>
+  {butterflies.map((b) => (
+    <div class="bfly">
+      <span class="say"></span>
+      <div class="bfly-body">
+        <svg viewBox="-20 -18 40 36" width={40 * b.size} height={36 * b.size}>
+          {[1, -1].map((side) => (
+            <g transform={`scale(${side} 1)`}>
+              <g class="bfly-wing">
+                <path d="M1-3C5-15 19-18 18-8C17-1 9 1 1 0Z" fill={b.wing} stroke="var(--il-night)" stroke-width=".7" />
+                <path d="M1 1C10 0 16 6 13 12C9 17 3 11 1 3Z" fill={b.wing} stroke="var(--il-night)" stroke-width=".7" />
+                <ellipse cx="11" cy="-8" rx="4" ry="3" fill={b.inner} transform="rotate(-25 11 -8)" />
+                <circle cx="8" cy="7" r="2.200" fill={b.inner} />
+              </g>
+            </g>
+          ))}
+          <ellipse cx="0" cy="1" rx="1.700" ry="9" fill="var(--il-night)" />
+          <circle cx="0" cy="-9" r="2.400" fill="var(--il-night)" />
+          <path class="critter-line" d="M-1-11Q-3-16-6-16M1-11Q3-16 6-16" />
+        </svg>
+      </div>
     </div>
-  </div>
-
-  <div class="bee">
-    <span class="say"></span>
-    <div class="bee-body">
-      <svg viewBox="-17 -15 34 28" width="34" height="28">
-        <g class="bee-wings" fill="var(--paper)" fill-opacity=".9" stroke="var(--old-rose)" stroke-width=".7">
-          <ellipse cx="-3" cy="-8" rx="5.6" ry="7.4" transform="rotate(-24 -3 -8)" />
-          <ellipse cx="2.6" cy="-8.4" rx="4.6" ry="6.4" transform="rotate(18 2.6 -8.4)" />
-        </g>
-        <path d="M-12.4 1L-16 2L-12.4 3.4Z" fill="var(--il-night)" />
-        <ellipse cx="-1.4" cy="1.6" rx="11.4" ry="8.2" fill="var(--il-sun)" stroke="var(--il-night)" stroke-width=".7" />
-        <path d="M-7.4-5.4Q-9.4 1.6-7.4 8.8L-4.6 9.6Q-6.6 1.6-4.6-6.4ZM-1.2-6.6Q-3.2 1.6-1.2 9.8L1.6 9.6Q-.4 1.6 1.6-6.6Z" fill="var(--il-night)" />
-        <circle cx="9.4" cy=".6" r="5.6" fill="var(--il-sun)" stroke="var(--il-night)" stroke-width=".7" />
-        <path class="critter-line" d="M11-4.4Q12-9 15-10M12.6-3.6Q15-7 17-7M12.6 2.6Q13.8 3.8 14.8 2.4" />
-        <circle cx="11.4" cy="-.6" r="1.7" fill="var(--paper)" /><circle cx="12" cy="-.6" r=".8" fill="var(--il-night)" />
-        <circle cx="10.2" cy="2.8" r="1.1" fill="var(--il-cheek)" />
-      </svg>
-    </div>
-  </div>
+  ))}
 </div>

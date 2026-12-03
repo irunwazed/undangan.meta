@@ -1,33 +1,35 @@
 /* ============================================================================
    TOKEN WARNA & TIPOGRAFI
-   Tema: burgundy · old rose · rosewood · blush · cream
+   Tema: wine · plum · blush · ivory · emas
    Semua warna (termasuk ilustrasi) diatur dari file ini.
    ========================================================================== */
 :root {
   /* Warna inti */
-  --burgundy: #7b2d3b;
-  --old-rose: #b76e79;
-  --rosewood: #4a2c33;
-  --blush: #f3dcd2;
-  --cream: #faf1e9;
+  --burgundy: #9f0f34;
+  --old-rose: #af2145;
+  --rosewood: #34171f;
+  --blush: #f6e1e4;
+  --cream: #fdf7f5;
 
   /* Turunan */
-  --burgundy-dark: #581e2a;
-  --rose-soft: #e8c4c9;
-  --paper: #fffbf7;
+  --burgundy-dark: #7a0d2a;
+  --rose-soft: #f2b8c6;
+  --paper: #ffffff;
 
   /* Peran */
   --bg: var(--cream);
-  --bg-2: #f6e6dd;
+  --bg-2: #f8eae9;
+  /* area di luar kolom undangan (layar lebar) */
+  --stage-bg: radial-gradient(120% 90% at 50% 20%, var(--blush), #ecc9cf 80%);
   --surface: var(--paper);
   --ink: var(--rosewood);
-  --muted: #80545c;
-  --line: rgba(123, 45, 59, 0.2);
+  --muted: #6b4e57;
+  --line: #ead6d7;
   --accent: var(--burgundy);
-  --on-accent: #fff8f5;
+  --on-accent: #ffffff;
   --soft: var(--blush);
   --soft-ink: var(--burgundy-dark);
-  --ornament: var(--old-rose);
+  --ornament: #c8a15e;
   --danger: #9b2c22;
   --danger-bg: #f7e1dc;
   --ok: #4f6b4a;
@@ -38,24 +40,24 @@
   --il-skin-line: #b9805e;
   --il-skin-tan: #e2ae86;
   --il-cheek: #e9a4ac;
-  --il-hijab: #d9a0a8;
-  --il-hijab-2: #b76e79;
-  --il-dress: #9d5763;
-  --il-hair: #2e181e;
-  --il-pants: #4a2c33;
+  --il-hijab: #e58fa6;
+  --il-hijab-2: #c2546a;
+  --il-dress: #af2145;
+  --il-hair: #24121a;
+  --il-pants: #34171f;
   --il-wood: #8a5a50;
   --il-wood-dark: #6a3f3b;
   --il-leaf: #a9b79a;
   --il-leaf-dark: #7d906f;
   --il-sun: #f2c27b;
-  --il-gold: #c9975f;
-  --il-gold-hi: #f6dfc0;
-  --il-hill: #e6c3bb;
-  --il-hill-2: #efd5cb;
+  --il-gold: #c8a15e;
+  --il-gold-hi: #f7e9c8;
+  --il-hill: #ead6d7;
+  --il-hill-2: #f6e1e4;
   --il-rain: #b9aab4;
   --il-storm: #8d7078;
-  --il-night: #321a22;
-  --il-velvet: #5a2230;
+  --il-night: #24121a;
+  --il-velvet: #7a0d2a;
   --il-uniform: #fdfaf6;
   --il-grey: #9a9096;
 
@@ -64,13 +66,13 @@
   --f-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --f-meta: 'DM Mono', ui-monospace, monospace;
   --f-arab: 'Amiri', 'Noto Naskh Arabic', serif;
-  --f-jawa: 'Noto Sans Javanese', serif;
+  --f-rejang: 'Noto Sans Rejang', serif;
 
   --W: min(100vw, 560px);
   --r-card: 24px;
   --r-btn: 14px;
-  --shadow: 0 10px 26px rgba(74, 44, 51, 0.12);
-  --shadow-lg: 0 18px 44px rgba(74, 44, 51, 0.24);
+  --shadow: 0 10px 26px rgba(52, 23, 31, 0.12);
+  --shadow-lg: 0 18px 44px rgba(52, 23, 31, 0.24);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 }

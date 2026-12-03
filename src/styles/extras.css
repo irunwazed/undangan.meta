@@ -33,20 +33,17 @@
 .critters[data-ready] { opacity: 1; }
 .inv[data-stage='closed'] .critters { display: none; }
 .critters svg { display: block; overflow: visible; max-width: none; }
-.ant, .bee { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
-.ant-body, .bee-body { position: absolute; top: -12px; left: -17px; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
-.bee-body { top: -14px; }
+.bfly { position: absolute; top: 0; left: 0; width: 0; height: 0; will-change: transform; }
+.bfly-body { position: absolute; top: -18px; left: -20px; width: 40px; height: 36px; display: grid; place-items: center; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
 .critter-line { fill: none; stroke: var(--il-night); stroke-width: 0.9; stroke-linecap: round; }
-.ant-legs { fill: none; stroke: var(--il-night); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; transform-box: view-box; transform-origin: 0 0; }
-.ant[data-gait] .ant-legs-a { animation: ant-step 0.22s ease-in-out infinite alternate; }
-.ant[data-gait] .ant-legs-b { animation: ant-step 0.22s ease-in-out infinite alternate-reverse; }
-@keyframes ant-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
-.bee-wings { transform-box: view-box; transform-origin: 0 -2px; animation: bee-flap 70ms linear infinite alternate; }
-@keyframes bee-flap { from { transform: scaleY(1); } to { transform: scaleY(0.45); } }
-.melon { position: absolute; left: 12px; bottom: calc(22px + env(safe-area-inset-bottom)); pointer-events: auto; cursor: pointer; touch-action: manipulation; transform-origin: 50% 90%; }
-.melon.is-wobble { animation: melon-wobble 0.62s cubic-bezier(0.3, 0.7, 0.3, 1); }
-@keyframes melon-wobble { 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
-.is-hop :is(.ant-body, .bee-body) svg { animation: hop 0.52s cubic-bezier(0.3, 0.7, 0.3, 1); }
+.bfly-wing { transform-box: view-box; transform-origin: 0 0; animation: bfly-flap 0.19s ease-in-out infinite alternate; }
+.bfly:nth-of-type(3) .bfly-wing { animation-duration: 0.23s; }
+.bfly:nth-of-type(4) .bfly-wing { animation-duration: 0.16s; }
+@keyframes bfly-flap { from { transform: scaleX(1); } to { transform: scaleX(0.28); } }
+.bloom { position: absolute; left: 10px; bottom: calc(16px + env(safe-area-inset-bottom)); pointer-events: auto; cursor: pointer; touch-action: manipulation; transform-origin: 50% 90%; }
+.bloom.is-wobble { animation: bloom-wobble 0.62s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@keyframes bloom-wobble { 25% { transform: rotate(-14deg) scale(1.1); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+.is-hop .bfly-body svg { animation: hop 0.52s cubic-bezier(0.3, 0.7, 0.3, 1); }
 @keyframes hop { 35% { transform: scale(1.45) translateY(-3px); } 70% { transform: scale(0.92); } }
 .say { position: absolute; bottom: 16px; left: 0; padding: 3px 9px; border: 1px solid var(--ornament); border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); font-family: var(--f-meta); font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 4px) scale(0.8); transition: opacity 0.18s, transform 0.22s var(--ease-out); }
 [data-say] > .say { opacity: 1; transform: translate(-50%) scale(1); }
@@ -68,9 +65,9 @@
 .inv [data-rise][data-shown] { opacity: 1; transform: none; }
 .inv [data-rise='ticket'][data-shown] { transform: rotate(-1.4deg); }
 .inv [data-rise='tancep'] { opacity: 1; transform: none; }
-.inv [data-rise='tancep'] .tancep-kayon { opacity: 0; }
+.inv [data-rise='tancep'] .finale-flower { opacity: 0; }
 .inv [data-rise='tancep'] .tancep-ground { transform: scaleX(0); }
-.inv [data-rise='tancep'][data-shown] .tancep-kayon { animation: tancep 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.inv [data-rise='tancep'][data-shown] .finale-flower { animation: tancep 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
 .inv [data-rise='tancep'][data-shown] .tancep-ground { transform: scaleX(1); transition: transform 0.7s 0.38s var(--ease-out); }
 @keyframes tancep {
   0% { opacity: 0; transform: translateY(-46%) rotate(-24deg); }
@@ -82,9 +79,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .inv [data-rise], .inv [data-rise] > * { opacity: 1 !important; transform: none !important; clip-path: none !important; transition: none !important; }
-  .inv [data-rise='tancep'] .tancep-kayon { animation: none; }
+  .inv [data-rise='tancep'] .finale-flower { animation: none; }
   .critters { display: none; }
-  .hero-kayon path[pathLength] { stroke-dashoffset: 0; }
-  .inv[data-stage='open'] .hn .l, .inv[data-stage='open'] .hero-kayon path[pathLength] { animation: none; }
+  .hero-flower path[pathLength] { stroke-dashoffset: 0; }
+  .inv[data-stage='open'] .hn .l, .inv[data-stage='open'] .hero-flower path[pathLength] { animation: none; }
   .spine-mark { display: none; }
 }

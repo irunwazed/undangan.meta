@@ -1,5 +1,6 @@
 /* Lampahan — kamera 3D yang digerakkan gulir */
 import { $, $$, reduceMotion, clamp, smooth } from './lib.js';
+import { storyClock, seekMusic } from './audio.js';
 
 const P = 360; // harus sama dengan perspective di CSS
 const LEAD = 0.12; // jeda gulir di awal & akhir film
@@ -226,13 +227,15 @@ export function initFilm() {
     window.scrollTo({ top: y, behavior: 'instant' });
     playing = true;
     setButton(true);
+    const clock = storyClock();
+    seekMusic(clock.at(t));
     let prev = performance.now();
     const step = (now) => {
       if (!playing) return;
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       if (Math.abs(window.scrollY - y) > 40) return stop();
-      t = Math.min(last, t + dt / 8); // ±8 detik per adegan
+      t = Math.min(last, t + dt / clock.step); // kecepatan mengikuti ref lagu
       y = scrollFor(t);
       window.scrollTo({ top: y, behavior: 'instant' });
       if (t >= last) return stop();

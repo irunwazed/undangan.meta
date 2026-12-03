@@ -16,11 +16,11 @@ function intro(cover) {
   const fade = [{ opacity: 0 }, { opacity: 1 }];
   const rise = [{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }];
 
-  add('.blencong', fade, 1.4, 0, 'ease-out');
+  add('.lamp', fade, 1.4, 0, 'ease-out');
   add('.layer-far', fade, 1.6, 0.2);
   add('.layer-mid', fade, 1.6, 0.5);
   add(
-    '.big-kayon',
+    '.big-flower',
     [
       { opacity: 0, transform: 'translateY(38%) scale(.86)', filter: 'blur(16px)' },
       { opacity: 0.62, transform: 'translateY(0) scale(1)', filter: 'blur(0px)', offset: 0.58 },
@@ -194,7 +194,7 @@ export function initCover(onOpen) {
     stopParallax();
     cover.dataset.opening = '';
     const q = (sel) => $(sel, cover);
-    play(q('.blencong'), [{ scale: 1 }, { scale: 1.35 }], 0.6, 0, 'ease-out', 'forwards');
+    play(q('.lamp'), [{ scale: 1 }, { scale: 1.35 }], 0.6, 0, 'ease-out', 'forwards');
     play(q('.env-seal'), [{ scale: 1, rotate: '0deg', opacity: 1 }, { scale: 1.18, rotate: '-8deg', opacity: 1 }, { scale: 0.2, rotate: '24deg', opacity: 0 }], 0.42, 0, 'ease-in', 'forwards');
     play(q('.seal-ring'), [{ scale: 0.6, opacity: 0.9 }, { scale: 3.2, opacity: 0 }], 0.9, 0.18, EASE_OUT, 'forwards');
     $$('.cover-text, .cover-guest, .cover-sound', cover).forEach((el) =>
@@ -202,7 +202,7 @@ export function initCover(onOpen) {
     );
     play(q('.env-sheen'), [{ transform: 'translateX(-130%)' }, { transform: 'translateX(130%)' }], 0.9, 1.45, EASE_IN_OUT, 'forwards');
     play(
-      q('.big-kayon'),
+      q('.big-flower'),
       [
         { opacity: 0.24, transform: 'translateX(0) scale(1.18) rotate(0deg)', filter: 'blur(1px)' },
         { opacity: 0.75, transform: 'translateX(-70%) scale(2.6) rotate(-16deg)', filter: 'blur(6px)' },

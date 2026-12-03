@@ -1,9 +1,13 @@
 /* Tur otomatis: undangan bergulir sendiri, berhenti saat disentuh, lalu lanjut */
 import { $, reduceMotion, clamp, smooth } from './lib.js';
 import { filmScrollY, PLAY_EVENT } from './film.js';
+import { storyClock, seekMusic } from './audio.js';
+
+/* cerita mulai di detik ini; panjangnya mengikuti bagian ref lagu */
+const STORY_AT = 59;
 
 /* [detik, section, posisi 0..1 di dalam section] — atau film pada waktu t */
-const TIMELINE = [
+const timeline = ({ lead, len, step }) => [
   { at: 0, sec: '.hero', f: 0 },
   { at: 7, sec: '.hero', f: 0 },
   { at: 10, sec: '.opening', f: 0 },
@@ -12,14 +16,10 @@ const TIMELINE = [
   { at: 36, sec: '.paraga', f: 1 },
   { at: 39, sec: '.pagelaran', f: 0 },
   { at: 54, sec: '.pagelaran', f: 1 },
-  { at: 59, film: 0 },
-  { at: 71, film: 1 },
-  { at: 82, film: 2 },
-  { at: 93, film: 3 },
-  { at: 105, film: 4 },
-  { at: 118, film: 5 },
+  { at: STORY_AT, film: 0 },
+  ...[1, 2, 3, 4, 5].map((k) => ({ at: STORY_AT + lead + (k + 0.5) * step, film: k })),
+  { at: STORY_AT + lead + len, film: 5 },
 ];
-const TOTAL = TIMELINE[TIMELINE.length - 1].at;
 
 export function initTour() {
   if (reduceMotion) return;
@@ -30,6 +30,9 @@ export function initTour() {
   const countEl = $('#tour-count');
   const ring = nudge && $('.tournote-ring', nudge);
   if (!toggle) return;
+  const clock = storyClock();
+  const TIMELINE = timeline(clock);
+  const TOTAL = TIMELINE[TIMELINE.length - 1].at;
 
   let state = 'paused'; // running | paused | done
   let elapsed = 0;
@@ -91,12 +94,17 @@ export function initTour() {
     if (nudge) nudge.hidden = true;
   };
 
+  /* samakan posisi lagu dengan adegan yang sedang ditayangkan tur */
+  const syncSong = () => seekMusic(clock.start - clock.lead + (elapsed - STORY_AT));
+
   const frame = (now) => {
     if (state !== 'running') return;
     const dt = Math.min(0.05, (now - prev) / 1000);
     prev = now;
     if (Math.abs(window.scrollY - y) > 40) return pause();
+    const before = elapsed;
     elapsed = Math.min(TOTAL, elapsed + dt);
+    if (before < STORY_AT && elapsed >= STORY_AT) syncSong();
     const target = targetAt(elapsed);
     const move = (target - y) * Math.min(1, 4 * dt);
     y += clamp(move, -1200 * dt, 1200 * dt);
@@ -113,6 +121,7 @@ export function initTour() {
   const run = () => {
     clearNudge();
     state = 'running';
+    if (elapsed >= STORY_AT && elapsed < TOTAL - 1) syncSong();
     y = window.scrollY;
     prev = performance.now();
     cancelAnimationFrame(raf);

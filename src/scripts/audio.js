@@ -54,18 +54,50 @@ function sync() {
   btn.setAttribute('aria-label', playing ? 'Jeda lagu' : 'Putar lagu');
 }
 
+const VOLUME = 0.8;
+
+const fadeTo = (el, target, step, ms, done) => {
+  window.clearInterval(fadeTimer);
+  fadeTimer = window.setInterval(() => {
+    el.volume = target > el.volume ? Math.min(target, el.volume + step) : Math.max(target, el.volume - step);
+    if (el.volume !== target) return;
+    window.clearInterval(fadeTimer);
+    done?.();
+  }, ms);
+};
+
+/*
+ * Jam cerita: Kisah Kami diselaraskan dengan bagian ref lagu.
+ * lead = jeda sebelum ref, step = detik per adegan, at(t) = posisi lagu untuk adegan t (0..5).
+ */
+export function storyClock() {
+  const data = audio()?.dataset;
+  const start = Number(data?.refStart) || 0;
+  const length = Number(data?.refEnd) - start;
+  const synced = length > 0;
+  const len = synced ? length : 59;
+  const lead = 1.5;
+  const step = len / 6;
+  return { synced, start, len, lead, step, at: (t) => (t <= 0 ? start - lead : start + (t + 0.5) * step) };
+}
+
+/* lompat ke posisi lagu dengan fade singkat; diabaikan bila lagu tidak sedang diputar */
+export function seekMusic(time) {
+  const el = audio();
+  if (!el || el.paused || !storyClock().synced) return;
+  if (Math.abs(el.currentTime - time) < 2) return;
+  fadeTo(el, 0, 0.16, 50, () => {
+    el.currentTime = Math.max(0, time);
+    fadeTo(el, VOLUME, 0.1, 60);
+  });
+}
+
 export function playMusic() {
   const el = audio();
   if (!el) return;
   el.volume = 0;
   el.play()
-    .then(() => {
-      window.clearInterval(fadeTimer);
-      fadeTimer = window.setInterval(() => {
-        el.volume = Math.min(0.8, el.volume + 0.05);
-        if (el.volume >= 0.8) window.clearInterval(fadeTimer);
-      }, 150);
-    })
+    .then(() => fadeTo(el, VOLUME, 0.05, 150))
     .catch(sync);
 }
 
