@@ -20,6 +20,11 @@ const message = [
   'Wassalamu’alaikum Warahmatullahi Wabarakatuh',
   `*-${bride.name} & ${groom.name}-*`,
 ].join('\n\n');
+
+const images = [
+  { src: '/images/share/story.jpg', label: 'Story', width: 1080, height: 1920 },
+  { src: '/images/share/feed.jpg', label: 'Feed', width: 1080, height: 1350 },
+];
 ---
 
 <!doctype html>
@@ -43,7 +48,7 @@ const message = [
       <header class="gen-head">
         <p class="meta">{closing.family}</p>
         <h1 class="sk-title">Buat undangan</h1>
-        <p class="small muted">Masukkan nama tamu, lalu kirim lewat WhatsApp.</p>
+        <p class="small muted">Masukkan nama tamu, lalu kirim lewat WhatsApp, Facebook, atau Instagram.</p>
       </header>
 
       <p class="gen-warn small" id="gen-local" hidden>
@@ -70,6 +75,21 @@ const message = [
         </div>
         <p class="small muted" id="gen-empty">Belum ada nama.</p>
         <ul class="gen-list" id="gen-list"></ul>
+        <p class="small muted gen-note">Facebook dan Instagram: pesan disalin otomatis, tinggal ditempel. Tombol Facebook membuat postingan, jadi nama di link bisa terlihat orang lain. Untuk kirim pribadi, pakai WhatsApp atau DM.</p>
+      </section>
+
+      <section class="gen-card" aria-labelledby="gen-img-title">
+        <h2 class="sk-title" id="gen-img-title">Gambar untuk IG &amp; Facebook</h2>
+        <div class="gen-images">
+          {images.map((image) => (
+            <figure>
+              <img src={image.src} width={image.width} height={image.height} alt={`Gambar undangan ukuran ${image.label}`} loading="lazy" decoding="async" />
+              <figcaption class="small muted">{image.label} · {image.width}×{image.height}</figcaption>
+              <button class="btn btn-sm btn-cta" type="button" data-share-image={image.src}>Bagikan</button>
+              <a class="btn btn-sm" href={image.src} download={`undangan-${image.src.split('/').pop()}`}>Unduh</a>
+            </figure>
+          ))}
+        </div>
       </section>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

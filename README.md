@@ -82,6 +82,14 @@ Netlify, Vercel, GitHub Pages, Cloudflare Pages, atau hosting apa pun.
 
 Contoh (Netlify): build command `npm run build`, publish directory `dist`.
 
+### Tombol bagikan dan gambar Story/Feed
+
+- `/buat`: tiap tamu punya tombol WhatsApp, Facebook, dan Instagram. Untuk dua yang terakhir
+  pesan disalin otomatis, tinggal ditempel.
+- Penutup undangan: tamu bisa membagikan link umum (tanpa nama) ke Facebook atau Instagram.
+- Gambar unggahan ada di `public/images/share/` (`story.jpg` 1080×1920, `feed.jpg` 1080×1350).
+  Nama dan tanggal pada gambar **tidak** ikut berubah otomatis.
+
 ### Preview link di WhatsApp, Facebook, dan Instagram
 
 - Alamat gambar preview otomatis benar bila dibangun di Netlify (memakai variabel `URL`).

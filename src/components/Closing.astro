@@ -2,11 +2,14 @@
 /** penutup, doa, tanda tangan keluarga. */
 import { invitation } from '../config/invitation';
 import Chapter from './Chapter.astro';
+import Icon from './Icon.astro';
 import Garlands from './ornaments/Garlands.astro';
 import Rafflesia from './ornaments/Rafflesia.astro';
 import Monogram from './ornaments/Monogram.astro';
 
 const { closing, couple, gift } = invitation;
+/* diganti alamat yang sedang dibuka oleh share.js */
+const home = Astro.site?.href ?? '/';
 ---
 
 <section class="sec closing" aria-labelledby="sec-close">
@@ -38,6 +41,15 @@ const { closing, couple, gift } = invitation;
   <div class="note" data-rise>
     <p class="meta">Di hari bahagia</p>
     <p class="body">{closing.greeting}. Kehadiran dan doa restumu adalah hadiah terindah bagi kami.</p>
+  </div>
+
+  <div class="share" id="share" data-rise>
+    <p class="meta">Bagikan undangan</p>
+    <div class="share-actions">
+      <a class="btn" id="share-fb" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(home)}`} target="_blank" rel="noopener"><Icon name="facebook" />Facebook</a>
+      <button class="btn" type="button" id="share-ig"><Icon name="instagram" />Instagram</button>
+    </div>
+    <p class="small muted">Untuk Instagram, link disalin dan gambar Story disiapkan.</p>
   </div>
 
   <p class="tamat mono" aria-hidden="true"><span>꥟</span>tamat<span>꥟</span></p>

@@ -1,6 +1,7 @@
-/* Halaman /buat: dari daftar nama menjadi link & pesan WhatsApp */
-import { $, escapeHtml, copyText, showToast, store } from './lib.js';
-import { parseNames, guestLink, guestMessage, whatsappUrl } from './guestlink.js';
+/* Halaman /buat: dari daftar nama menjadi link & pesan untuk WhatsApp, Facebook, Instagram */
+import { $, $$, escapeHtml, copyText, showToast, store } from './lib.js';
+import { parseNames, guestLink, guestMessage, whatsappUrl, facebookUrl, INSTAGRAM_DM } from './guestlink.js';
+import { shareImage, prepareImage } from './share.js';
 
 const NAMES_KEY = 'ur_gen_names';
 const MESSAGE_KEY = 'ur_gen_message';
@@ -20,6 +21,8 @@ const card = ({ name, link, message }, i) => `
     <p class="gen-link mono">${escapeHtml(link)}</p>
     <div class="gen-actions">
       <a class="btn btn-cta gen-wa" href="${escapeHtml(whatsappUrl(message))}" target="_blank" rel="noopener">Kirim WhatsApp</a>
+      <a class="btn btn-sm gen-social" href="${escapeHtml(facebookUrl(link))}" target="_blank" rel="noopener" data-send="Facebook" data-i="${i}">Facebook</a>
+      <a class="btn btn-sm gen-social" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-send="Instagram" data-i="${i}">Instagram</a>
       <button class="btn btn-sm" type="button" data-act="message" data-i="${i}">Salin pesan</button>
       <button class="btn btn-sm" type="button" data-act="link" data-i="${i}">Salin link</button>
       <a class="btn btn-sm" href="${escapeHtml(link)}" target="_blank" rel="noopener">Buka</a>
@@ -54,6 +57,17 @@ $('#gen-reset').addEventListener('click', () => {
 });
 
 listEl.addEventListener('click', async (e) => {
+  /* Facebook & Instagram tidak bisa diisi pesan otomatis: pesan disalin, tinggal ditempel */
+  const send = e.target.closest('[data-send]');
+  if (send) {
+    try {
+      await copyText(guests[send.dataset.i].message);
+      showToast(`Pesan tersalin, tempel di ${send.dataset.send}`);
+    } catch {
+      showToast('Gagal menyalin');
+    }
+    return;
+  }
   const btn = e.target.closest('[data-act]');
   if (!btn) return;
   const isLink = btn.dataset.act === 'link';
@@ -63,6 +77,14 @@ listEl.addEventListener('click', async (e) => {
   } catch {
     showToast('Gagal menyalin');
   }
+});
+
+$$('[data-share-image]').forEach((btn) => {
+  const url = btn.dataset.shareImage;
+  btn.addEventListener('pointerdown', () => prepareImage(url));
+  btn.addEventListener('click', async () => {
+    if ((await shareImage(url)) === 'downloaded') showToast('Gambar diunduh');
+  });
 });
 
 $('#gen-local').hidden = !['localhost', '127.0.0.1'].includes(window.location.hostname);

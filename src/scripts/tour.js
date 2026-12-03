@@ -209,6 +209,7 @@ export function initTour() {
   window.addEventListener(PLAY_EVENT, stay);
   $('.gb-channel')?.addEventListener('click', stay);
   $('.gb-channel')?.addEventListener('focusin', stay);
+  $('#share')?.addEventListener('click', stay);
 
   toggle.addEventListener('click', () => {
     if (state === 'running') {

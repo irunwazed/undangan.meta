@@ -29,3 +29,8 @@ export function guestMessage(template, name, link) {
 }
 
 export const whatsappUrl = (message) => `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+/* Facebook hanya menerima link; Instagram tidak punya tautan kirim, hanya bisa dibuka */
+export const facebookUrl = (link) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
+export const INSTAGRAM = 'https://www.instagram.com/';
+export const INSTAGRAM_DM = 'https://www.instagram.com/direct/inbox/';

@@ -363,6 +363,9 @@
 .map-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .map-venue { font-family: var(--f-head); font-size: 1.1rem; font-weight: 500; }
 
+.share { display: grid; justify-items: center; gap: 12px; width: 100%; max-width: 26rem; }
+.share-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+
 .tamat { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-bottom: 40px; font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--muted); }
 .tamat span { font-family: var(--f-rejang); font-size: 1.3rem; letter-spacing: 0; color: var(--ornament); }
 
