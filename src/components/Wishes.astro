@@ -6,8 +6,8 @@ import { invitation } from '../config/invitation';
 ---
 
 <section class="sec gb" id="ucapan" aria-labelledby="sec-wish">
-  <Chapter n={invitation.gift.enabled ? 6 : 5} name="Doa restu" title="Titip doa untuk kami" id="sec-wish" />
-  <p class="body gb-lead" data-rise>Tulis doa dan ucapanmu untuk kedua mempelai.</p>
+  <Chapter n={invitation.gift.enabled ? 6 : 5} name="Kehadiran & doa" title="Titip doa untuk kami" id="sec-wish" />
+  <p class="body gb-lead" data-rise>Konfirmasi kehadiranmu sekaligus tulis doa dan ucapan untuk kedua mempelai.</p>
   <div class="gb-channel" data-rise>
     <div class="gb-channel-head">
       <h3 class="gb-channel-name"><span aria-hidden="true">#</span> doa-restu</h3>
@@ -15,6 +15,22 @@ import { invitation } from '../config/invitation';
     </div>
     <form class="gb-form" id="gb-form" novalidate>
       <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" autocomplete="name" aria-label="Nama" />
+      <fieldset class="gb-attend">
+        <legend>Konfirmasi kehadiran</legend>
+        <div class="rsvp-quick">
+          <button type="button" data-s="hadir" aria-pressed="false"><i aria-hidden="true">✓</i>Hadir</button>
+          <button type="button" data-s="ragu" aria-pressed="false"><i aria-hidden="true">?</i>Masih ragu</button>
+          <button type="button" data-s="tidak" aria-pressed="false"><i aria-hidden="true">✕</i>Tidak bisa</button>
+        </div>
+        <div class="rsvp-pax" hidden>
+          <span>Datang berapa orang?</span>
+          <span class="rsvp-step">
+            <button type="button" data-step="-1" aria-label="Kurangi">−</button>
+            <output>1</output>
+            <button type="button" data-step="1" aria-label="Tambah">+</button>
+          </span>
+        </div>
+      </fieldset>
       <textarea class="gb-input gb-text" name="text" rows="3" maxlength="500" placeholder="Tulis doa untuk kedua mempelai…" aria-label="Pesan"></textarea>
       <p class="gb-error" role="alert" hidden></p>
       <div class="gb-form-foot">

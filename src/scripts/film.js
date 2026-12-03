@@ -30,10 +30,6 @@ const ramp = (t, a, b) => clamp((t - a) / (b - a || 1));
 const backOut = (p) => 1 + 2.70158 * (p - 1) ** 3 + 1.70158 * (p - 1) ** 2;
 const parse = (value) => (value ? value.split(',').map(Number) : null);
 
-let filmApi = null;
-/** posisi gulir (px) untuk waktu film t — dipakai tur otomatis */
-export const filmScrollY = (t) => filmApi?.scrollFor(t) ?? null;
-
 export function initFilm() {
   const film = $('#kisah');
   const trackEl = film && $('.film-track', film);
@@ -172,8 +168,11 @@ export function initFilm() {
     return;
   }
 
-  live = true;
-  film.dataset.live = '';
+  /* bawaannya tertutup supaya tamu bisa langsung menggulir melewati cerita */
+  const cover = $('#film-cover', film);
+  const openBtn = $('#film-open', film);
+  film.dataset.closed = '';
+  cover.hidden = false;
   fit();
 
   /* jarak gulir selama panggung menempel; tinggi panggung (100svh) tidak ikut berubah saat address bar HP muncul/hilang */
@@ -188,19 +187,18 @@ export function initFilm() {
     const top = rect.top + window.scrollY;
     return top + ((t + LEAD) / (last + 2 * LEAD)) * travel(rect);
   };
-  filmApi = { scrollFor };
 
   let raf = 0;
   const request = () => {
-    if (raf) return;
+    if (raf || !live) return;
     raf = requestAnimationFrame(() => {
       raf = 0;
-      render(timeNow());
+      if (live) render(timeNow());
     });
   };
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  render(timeNow());
+  render(0);
 
   new IntersectionObserver(([e]) => {
     film.toggleAttribute('data-play', e.isIntersecting);
@@ -249,6 +247,35 @@ export function initFilm() {
     playRaf = requestAnimationFrame(step);
   };
 
+  const jump = (el) => window.scrollTo({ left: 0, top: el.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+
+  const open = () => {
+    delete film.dataset.closed;
+    film.dataset.live = '';
+    cover.hidden = true;
+    live = true;
+    fit();
+    jump(trackEl);
+    render(timeNow());
+    start();
+    playBtn?.focus({ preventScroll: true });
+  };
+
+  const close = () => {
+    stop();
+    live = false;
+    delete film.dataset.live;
+    film.dataset.closed = '';
+    cover.hidden = false;
+    caps.forEach((cap) => cap.removeAttribute('style'));
+    fit();
+    render(0);
+    jump($('.proverb', film) ?? film);
+    openBtn.focus({ preventScroll: true });
+  };
+
+  openBtn.addEventListener('click', open);
+  $('#film-skip', film)?.addEventListener('click', close);
   playBtn?.addEventListener('click', () => (playing ? stop() : start()));
   window.addEventListener('wheel', stop, { passive: true });
   window.addEventListener('touchmove', stop, { passive: true });

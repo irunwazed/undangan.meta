@@ -74,6 +74,11 @@ const thread = 'M0 15C25 2 35 2 50 15S75 28 100 15';
             ))}
           </ol>
 
+          <div class="film-cover" id="film-cover" hidden>
+            <button type="button" class="btn btn-cta btn-lg" id="film-open"><Icon name="play" />Lihat cerita kami</button>
+            <p>{n} adegan · atau gulir terus untuk melewati</p>
+          </div>
+
           <span class="film-frame" aria-hidden="true"></span>
           {['tl', 'tr', 'bl', 'br'].map((c) => (
             <svg class={`film-corner film-corner-${c}`} viewBox="0 0 34 34" aria-hidden="true">
@@ -94,6 +99,7 @@ const thread = 'M0 15C25 2 35 2 50 15S75 28 100 15';
           <Icon name="play" class="i-play" /><Icon name="pause" class="i-pause" />
           <span>Putar</span>
         </button>
+        <button type="button" class="film-play film-skip" id="film-skip">Lewati</button>
       </div>
     </div>
   </div>

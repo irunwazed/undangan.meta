@@ -1,13 +1,10 @@
 /* Tur otomatis: undangan bergulir sendiri, berhenti saat disentuh, lalu lanjut */
 import { $, reduceMotion, clamp, smooth } from './lib.js';
-import { filmScrollY, PLAY_EVENT } from './film.js';
-import { storyClock, seekMusic } from './audio.js';
+import { PLAY_EVENT } from './film.js';
 
-/* cerita mulai di detik ini; panjangnya mengikuti bagian ref lagu */
-const STORY_AT = 59;
-
-/* [detik, section, posisi 0..1 di dalam section] — atau film pada waktu t */
-const timeline = ({ lead, len, step }) => [
+/* [detik, section, posisi 0..1 di dalam section]. Cerita tidak diputar tur:
+   hanya berhenti sebentar di kartunya agar tombol "Lihat cerita kami" terlihat. */
+const TIMELINE_ALL = [
   { at: 0, sec: '.hero', f: 0 },
   { at: 7, sec: '.hero', f: 0 },
   { at: 10, sec: '.opening', f: 0 },
@@ -16,9 +13,14 @@ const timeline = ({ lead, len, step }) => [
   { at: 36, sec: '.paraga', f: 1 },
   { at: 39, sec: '.pagelaran', f: 0 },
   { at: 54, sec: '.pagelaran', f: 1 },
-  { at: STORY_AT, film: 0 },
-  ...[1, 2, 3, 4, 5].map((k) => ({ at: STORY_AT + lead + (k + 0.5) * step, film: k })),
-  { at: STORY_AT + lead + len, film: 5 },
+  { at: 57, sec: '#kisah', f: 0 },
+  { at: 63, sec: '#kisah', f: 0 },
+  { at: 66, sec: '.tanda', f: 0 },
+  { at: 74, sec: '.tanda', f: 1 },
+  { at: 77, sec: '.gb', f: 0 },
+  { at: 84, sec: '.gb', f: 0 },
+  { at: 88, sec: '.closing', f: 0 },
+  { at: 96, sec: '.closing', f: 1 },
 ];
 
 export function initTour() {
@@ -30,8 +32,7 @@ export function initTour() {
   const countEl = $('#tour-count');
   const ring = nudge && $('.tournote-ring', nudge);
   if (!toggle) return;
-  const clock = storyClock();
-  const TIMELINE = timeline(clock);
+  const TIMELINE = TIMELINE_ALL.filter((spot) => $(spot.sec));
   const TOTAL = TIMELINE[TIMELINE.length - 1].at;
 
   let state = 'paused'; // running | paused | done
@@ -49,7 +50,6 @@ export function initTour() {
 
   const measure = (spot) => {
     const maxY = maxScroll();
-    if ('film' in spot) return clamp(filmScrollY(spot.film) ?? window.scrollY, 0, maxY);
     const el = $(spot.sec);
     if (!el) return window.scrollY;
     const rect = el.getBoundingClientRect();
@@ -115,17 +115,12 @@ export function initTour() {
     if (nudge) nudge.hidden = true;
   };
 
-  /* samakan posisi lagu dengan adegan yang sedang ditayangkan tur */
-  const syncSong = () => seekMusic(clock.start - clock.lead + (elapsed - STORY_AT));
-
   const frame = (now) => {
     if (state !== 'running') return;
     const dt = clamp((now - prev) / 1000, 0, 0.05);
     prev = now;
     if (Math.abs(window.scrollY - y) > 40) return pause();
-    const before = elapsed;
     elapsed = Math.min(TOTAL, elapsed + dt);
-    if (before < STORY_AT && elapsed >= STORY_AT) syncSong();
     const target = targetAt(elapsed);
     const move = (target - y) * Math.min(1, 4 * dt);
     y = clamp(y + clamp(move, -1200 * dt, 1200 * dt), 0, maxScroll());
@@ -142,7 +137,6 @@ export function initTour() {
   const run = () => {
     clearNudge();
     state = 'running';
-    if (elapsed >= STORY_AT && elapsed < TOTAL - 1) syncSong();
     y = window.scrollY;
     prev = performance.now();
     cancelAnimationFrame(raf);

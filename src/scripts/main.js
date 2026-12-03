@@ -4,7 +4,6 @@ import { initAudio } from './audio.js';
 import { initCover } from './cover.js';
 import { initReveal } from './reveal.js';
 import { initEvent } from './event.js';
-import { initRsvp } from './rsvp.js';
 import { initGuestbook } from './guestbook.js';
 import { initFilm } from './film.js';
 import { initTour } from './tour.js';
@@ -20,7 +19,6 @@ if (guestName) {
 
 initAudio();
 initEvent();
-initRsvp();
 initGuestbook();
 initFilm();
 initTyping();

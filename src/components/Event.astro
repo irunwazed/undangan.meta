@@ -1,5 +1,5 @@
 ---
-/** Acara — tiket undangan: jadwal, lokasi, RSVP, QR peta, kalender. */
+/** Acara — tiket undangan: jadwal, lokasi, QR peta, kalender. */
 import QRCode from 'qrcode';
 import { invitation } from '../config/invitation';
 import { ejaHari, formatDateID, formatRangeID } from '../utils/dates';
@@ -51,7 +51,6 @@ for (let y = 0; y < size; y++)
       <div class="ticket-for">
         <p class="meta">Untuk</p>
         <p class="ticket-guest sk-title" data-guest>Bapak/Ibu/Saudara/i</p>
-        <div class="rsvp-slot" data-rsvp></div>
       </div>
       <figure class="mapqr">
         <svg viewBox={`-2 -2 ${size + 4} ${size + 4}`} role="img" aria-label={`Kode QR peta lokasi ${main.venue}`} shape-rendering="crispEdges">

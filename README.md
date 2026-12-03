@@ -20,7 +20,7 @@ dibangun dengan **Astro** — statis, siap di-hosting gratis, dengan **Supabase*
 - **Wedding Gift** — rekening dengan tombol salin
 - **Ucapan & Doa** — buku tamu bersama (Supabase) dengan balasan dan
   **reaksi emoji**
-- **Konfirmasi kehadiran (RSVP)** tersimpan di Supabase + **hujan konfeti** saat terkirim
+- **Konfirmasi kehadiran** dikirim bersama ucapan, tersimpan di Supabase + **hujan konfeti** saat terkirim
 - **Penghuni kecil** — kupu-kupu 🦋 yang beterbangan, bisa disentuh, dan datang saat bunga ditekan
 - **Musik latar** dengan tombol play/pause
 - Animasi reveal saat scroll, `prefers-reduced-motion` dihormati
@@ -95,7 +95,7 @@ https://domain-anda.com/?to=Budi%20Santoso
 ```
 
 Nama akan tampil di sampul sebagai "Kepada Yth. Budi Santoso" dan otomatis
-mengisi kolom nama pada form RSVP & ucapan.
+mengisi kolom nama pada form kehadiran & ucapan.
 
 ## 📂 Struktur
 

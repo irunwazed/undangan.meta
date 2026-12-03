@@ -1,10 +1,35 @@
 /* Buku tamu #doa-restu (tersimpan di Supabase, tampil untuk semua tamu) */
-import { $, escapeHtml, showToast, store, guestName } from './lib.js';
+import { $, $$, escapeHtml, showToast, store, guestName, reduceMotion } from './lib.js';
 import { isConnected, rpc, clientId } from './supabase.js';
 
 const NAME_KEY = 'ur_guestbook_name';
 const REACTIONS = { love: ['❤️', 'Suka'], pray: ['🤲', 'Aamiin'], laugh: ['😄', 'Tertawa'], wow: ['😮', 'Takjub'], clap: ['👏', 'Tepuk tangan'] };
 const PAGE = 15;
+/* jawaban kehadiran terakhir di perangkat ini */
+const RSVP_KEY = 'ur_rsvp_v2';
+const ATTEND = { hadir: '✓ Hadir', ragu: '? Masih ragu', tidak: '✕ Tidak bisa hadir' };
+
+const badge = (c) => {
+  if (!ATTEND[c.attendance]) return '';
+  const pax = c.attendance === 'hadir' && c.pax > 0 ? ` · ${Number(c.pax)} orang` : '';
+  return `<span class="gb-badge" data-s="${c.attendance}">${ATTEND[c.attendance]}${pax}</span>`;
+};
+
+function confetti(x, y) {
+  const colors = ['var(--burgundy)', 'var(--old-rose)', 'var(--rose-soft)', 'var(--blush)', 'var(--rosewood)'];
+  for (let i = 0; i < 30; i++) {
+    const bit = document.createElement('span');
+    bit.className = 'confetti-bit';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 60 + Math.random() * 150;
+    bit.style.cssText = `left:${x}px;top:${y}px;background:${colors[i % colors.length]}`;
+    bit.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+    bit.style.setProperty('--ty', `${Math.sin(angle) * dist * 0.7 - 60}px`);
+    bit.style.setProperty('--rot', `${(Math.random() - 0.5) * 720}deg`);
+    document.body.appendChild(bit);
+    window.setTimeout(() => bit.remove(), 1250);
+  }
+}
 
 const LINK = /(https?:\/\/|www\.|\bwa\.me\b|\bt\.me\b|\bbit\.ly\b|\b[a-z0-9-]{2,}\.(com|net|org|id|co|io|me|xyz|site|online|link|info)\b)/i;
 const PHONE = /(?:\+?62[\s.-]?|0)8(?:[\s.-]?\d){7,11}(?!\d)/;
@@ -49,7 +74,28 @@ export function initGuestbook() {
   const errorEl = $('.gb-error', form);
   const leftEl = $('.gb-left', form);
   const sendBtn = $('[type="submit"]', form);
-  const myName = () => store.get(NAME_KEY, '') || guestName.slice(0, 40);
+  const saved = store.get(RSVP_KEY, null);
+  const myName = () => store.get(NAME_KEY, '') || saved?.name?.slice(0, 40) || guestName.slice(0, 40);
+
+  /* pilihan kehadiran di formulir utama */
+  let attend = ATTEND[saved?.status] ? saved.status : '';
+  let pax = Math.min(10, Math.max(1, Number(saved?.pax) || 1));
+  const attendEl = $('.gb-attend', form);
+  const paintAttend = () => {
+    $$('[data-s]', attendEl).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === attend)));
+    $('.rsvp-pax', attendEl).hidden = attend !== 'hadir';
+    $('output', attendEl).textContent = String(pax);
+    $('[data-step="-1"]', attendEl).disabled = pax <= 1;
+    $('[data-step="1"]', attendEl).disabled = pax >= 10;
+  };
+  attendEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.s) attend = btn.dataset.s;
+    else pax = Math.min(10, Math.max(1, pax + Number(btn.dataset.step)));
+    errorEl.hidden = true;
+    paintAttend();
+  });
   nameInput.value = myName();
   sendBtn.disabled = !isConnected;
 
@@ -69,6 +115,7 @@ export function initGuestbook() {
       <span class="gb-av" aria-hidden="true">${escapeHtml(initials(c.name) || '•')}</span>
       <div class="gb-c-body">
         <p class="gb-c-head"><b>${escapeHtml(c.name)}</b><span class="gb-c-time mono">${escapeHtml(ago(Date.parse(c.created_at)))}</span></p>
+        ${badge(c)}
         <p class="gb-c-text">${escapeHtml(c.body)}</p>
         <div class="gb-chips">
           ${chips}
@@ -143,10 +190,10 @@ export function initGuestbook() {
     render();
   };
 
-  const send = async (name, text, parent) => {
-    await rpc('post_message', { p_name: name, p_body: text, p_parent: parent });
+  const send = async (name, text, parent, answer) => {
+    await rpc('post_message', { p_name: name, p_body: text, p_parent: parent, ...answer });
     store.set(NAME_KEY, name);
-    showToast('Terima kasih atas doa & ucapannya');
+    showToast(answer ? 'Terima kasih atas konfirmasi & doanya' : 'Terima kasih atas doa & ucapannya');
   };
 
   const showError = (message) => {
@@ -159,12 +206,18 @@ export function initGuestbook() {
     if (!isConnected || sendBtn.disabled) return;
     const name = nameInput.value.trim().slice(0, 40);
     const text = textInput.value.trim().slice(0, 500);
-    const error = check(name, text);
+    const error = !name ? 'Tulis namamu dulu.' : !attend ? 'Pilih dulu: hadir, masih ragu, atau tidak bisa.' : check(name, text);
     showError(error);
     if (error) return;
     sendBtn.disabled = true;
+    const answer = { p_client: clientId(), p_status: attend, p_pax: attend === 'hadir' ? pax : 0 };
     try {
-      await send(name, text, null);
+      await send(name, text, null, answer);
+      store.set(RSVP_KEY, { name, status: attend, pax, ts: Date.now() });
+      if (!reduceMotion && attend === 'hadir') {
+        const rect = sendBtn.getBoundingClientRect();
+        confetti(rect.left + rect.width / 2, rect.top);
+      }
       textInput.value = '';
       leftEl.textContent = '0/500';
       await load();
@@ -261,6 +314,7 @@ export function initGuestbook() {
     load();
   });
 
+  paintAttend();
   render();
   load();
 }

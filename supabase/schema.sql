@@ -15,6 +15,10 @@ create table if not exists public.messages (
   created_at timestamptz not null default now()
 );
 
+-- konfirmasi kehadiran yang dikirim bersama pesan
+alter table public.messages add column if not exists attendance text check (attendance in ('hadir', 'ragu', 'tidak'));
+alter table public.messages add column if not exists pax int not null default 0 check (pax between 0 and 10);
+
 create index if not exists messages_parent_created_idx on public.messages (parent_id, created_at desc);
 
 create table if not exists public.reactions (
@@ -49,6 +53,8 @@ as $$
     'id', m.id,
     'name', m.name,
     'body', m.body,
+    'attendance', m.attendance,
+    'pax', m.pax,
     'created_at', m.created_at,
     'reactions', coalesce((
       select jsonb_object_agg(t.kind, t.n)
@@ -94,7 +100,17 @@ as $$
   );
 $$;
 
-create or replace function public.post_message(p_name text, p_body text, p_parent uuid default null)
+-- versi lama (3 argumen) dibuang agar panggilan tidak ambigu
+drop function if exists public.post_message(text, text, uuid);
+
+create or replace function public.post_message(
+  p_name text,
+  p_body text,
+  p_parent uuid default null,
+  p_client uuid default null,
+  p_status text default null,
+  p_pax int default 1
+)
 returns uuid
 language plpgsql volatile security definer
 set search_path = ''
@@ -104,6 +120,8 @@ declare
   v_body text := btrim(coalesce(p_body, ''), E' \t\r\n');
   v_all  text;
   v_id   uuid;
+  v_status text := case when p_parent is null then p_status end;  -- balasan tanpa konfirmasi
+  v_pax  int  := 0;
 begin
   if char_length(v_name) not between 1 and 40 then
     raise exception 'Nama harus 1–40 karakter.';
@@ -126,9 +144,24 @@ begin
     raise exception 'Pesan yang dibalas sudah tidak tersedia.';
   end if;
 
-  insert into public.messages (parent_id, name, body)
-  values (p_parent, v_name, v_body)
+  if v_status is not null and v_status not in ('hadir', 'ragu', 'tidak') then
+    raise exception 'Pilihan kehadiran tidak dikenal.';
+  end if;
+  if v_status = 'hadir' then
+    v_pax := least(greatest(coalesce(p_pax, 1), 1), 10);
+  end if;
+
+  insert into public.messages (parent_id, name, body, attendance, pax)
+  values (p_parent, v_name, v_body, v_status, v_pax)
   returning id into v_id;
+
+  -- rekap kehadiran: satu perangkat = satu jawaban terbaru
+  if v_status is not null and p_client is not null then
+    insert into public.rsvps (client_id, name, status, pax)
+    values (p_client, v_name, v_status, v_pax)
+    on conflict (client_id) do update
+      set name = excluded.name, status = excluded.status, pax = excluded.pax, updated_at = now();
+  end if;
   return v_id;
 end;
 $$;
@@ -178,14 +211,14 @@ $$;
 revoke execute on function
   public.message_json(public.messages, uuid),
   public.get_guestbook(uuid, int),
-  public.post_message(text, text, uuid),
+  public.post_message(text, text, uuid, uuid, text, int),
   public.toggle_reaction(uuid, uuid, text),
   public.submit_rsvp(uuid, text, text, int)
 from public, anon, authenticated;
 
 grant execute on function
   public.get_guestbook(uuid, int),
-  public.post_message(text, text, uuid),
+  public.post_message(text, text, uuid, uuid, text, int),
   public.toggle_reaction(uuid, uuid, text),
   public.submit_rsvp(uuid, text, text, int)
 to anon, authenticated;
