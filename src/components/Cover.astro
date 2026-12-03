@@ -15,7 +15,7 @@ import Icon from './Icon.astro';
 const { couple, event } = invitation;
 const parts = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
-}).formatToParts(new Date(event.moments[0].start));
+}).formatToParts(new Date(event.moments[1].start));
 const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
 const dateLine = `${ejaHari(get('weekday'))} · ${get('day')} · ${get('month')} · ${get('year')}`;
 ---

@@ -6,7 +6,7 @@ import Rebung from './ornaments/Rebung.astro';
 import Monogram from './ornaments/Monogram.astro';
 
 const { couple, event, theme } = invitation;
-const start = event.moments[0].start;
+const start = event.moments[1].start;
 const parts = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
 }).formatToParts(new Date(start));

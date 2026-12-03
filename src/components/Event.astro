@@ -7,7 +7,7 @@ import Chapter from './Chapter.astro';
 import Icon from './Icon.astro';
 
 const { event, maps, theme } = invitation;
-const main = event.moments[0];
+const main = event.moments[1];
 const parts = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
 }).formatToParts(new Date(main.start));
