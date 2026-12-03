@@ -1,24 +1,24 @@
 ---
 /** Halaman pembuat undangan per tamu — /buat (tidak ditautkan dari undangan) */
 import { invitation } from '../config/invitation';
-import { formatDateID, formatRangeID } from '../utils/dates';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/generator.css';
 
-const { couple, event, meta, closing } = invitation;
-const pair = `${couple.bride.fullName} & ${couple.groom.fullName}`;
-const schedule = event.moments
-  .map((m) => `*${m.label}*\n${formatDateID(m.start)}\n${formatRangeID(m.start, m.end, m.until)}\n${m.venue}`)
-  .join('\n\n');
+const { couple, meta, closing } = invitation;
+const { bride, groom } = couple;
+/* *teks* tampil tebal di WhatsApp */
 const message = [
-  'Kepada Yth. Bapak/Ibu/Saudara/i\n*{nama}*',
-  invitation.opening.salam,
-  `Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir memberikan doa restu pada pernikahan *${pair}*.`,
-  schedule,
-  'Undangan lengkap dapat dibuka di:\n{link}',
-  `${closing.thanks}`,
-  `${closing.signature}\n${closing.family}`,
+  'Assalamu’alaikum Warahmatullahi Wabarakatuh',
+  'Kepada Yth.\nBapak/Ibu/Saudara/i\n*{nama}*',
+  'Tanpa mengurangi rasa hormat, dengan penuh kebahagiaan kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:',
+  `*${bride.name} dan ${groom.name}*`,
+  'Untuk mengetahui informasi lengkap mengenai acara pernikahan kami, silakan kunjungi tautan undangan berikut:',
+  '{link}',
+  'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu kepada kami.',
+  'Atas perhatian dan doa restunya, kami ucapkan terima kasih.',
+  'Wassalamu’alaikum Warahmatullahi Wabarakatuh',
+  `*-${bride.name} & ${groom.name}-*`,
 ].join('\n\n');
 ---
 
