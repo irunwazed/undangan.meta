@@ -76,7 +76,8 @@ export function initGuestbook() {
   const leftEl = $('.gb-left', form);
   const sendBtn = $('[type="submit"]', form);
   const saved = store.get(RSVP_KEY, null);
-  const myName = () => store.get(NAME_KEY, '') || saved?.name?.slice(0, 40) || guestName.slice(0, 40);
+  /* nama pada link undangan didahulukan; nama tersimpan dipakai bila link tanpa nama */
+  const myName = () => guestName.slice(0, 40) || store.get(NAME_KEY, '') || saved?.name?.slice(0, 40) || '';
 
   /* pilihan kehadiran di formulir utama */
   let attend = ATTEND[saved?.status] ? saved.status : '';
@@ -101,6 +102,9 @@ export function initGuestbook() {
       textInput.dispatchEvent(new Event('input'));
     })
   );
+
+  nameInput.value = myName();
+  sendBtn.disabled = !isConnected;
 
   const comment = (c, rootId) => {
     const counts = c.reactions || {};
