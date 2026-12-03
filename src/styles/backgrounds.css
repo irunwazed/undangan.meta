@@ -1,0 +1,107 @@
+/* ============================================================================
+   LATAR & HIASAN — motif melati, pucuk rebung, Rafflesia, dan mawar
+   (gambar ada di public/images/bg/)
+   ========================================================================== */
+
+/* dasar kolom undangan: motif melati samar di atas krem */
+.inv-main { background: url('/images/bg/motif.svg') 0 0 / 64px, var(--bg); }
+/* motif diredam agar teks tetap nyaman dibaca */
+.inv-main::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg); opacity: 0.72; pointer-events: none; }
+
+.film { isolation: isolate; }
+.hero::before, .hero::after,
+.sec::before, .sec::after,
+.film::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; }
+.hero::before { z-index: -3; }
+.hero::after { z-index: -1; }
+.sec::before, .film::before { z-index: -2; }
+.sec::after { z-index: -1; }
+
+/* semburat warna: memudar di atas dan bawah supaya antarbagian menyatu */
+.paraga::before, .film::before, .tanda::before {
+  background-image: linear-gradient(180deg, transparent, rgba(246, 225, 228, 0.92) 18%, rgba(246, 225, 228, 0.92) 82%, transparent);
+}
+
+/* sampul depan isi */
+.hero::before {
+  background-image:
+    radial-gradient(90% 45% at 100% 0%, rgba(242, 184, 198, 0.55), transparent 70%),
+    radial-gradient(90% 24% at 0% 78%, rgba(242, 184, 198, 0.6), transparent 70%);
+}
+.hero::after { background-image: url('/images/bg/mawar-kanan-bawah.svg'); background-position: right -34px bottom 96px; background-size: 150px; opacity: 0.55; }
+
+/* I. Pembuka */
+.opening::before {
+  background-image: url('/images/bg/rebung.svg'), radial-gradient(80% 30% at 0% 55%, rgba(242, 184, 198, 0.4), transparent 70%);
+  background-repeat: repeat-x, no-repeat;
+  background-position: 0 14px, 0 0;
+  background-size: 36px 48px, auto;
+}
+.opening::after { background-image: url('/images/bg/mawar-kanan-atas.svg'); background-position: right -18px top -18px; background-size: 160px; opacity: 0.7; }
+
+/* II. Mempelai */
+.paraga::after {
+  background-image: url('/images/bg/mawar-kiri-atas.svg'), url('/images/bg/mawar-kanan-bawah.svg');
+  background-position: left -42px top -42px, right -28px bottom -24px;
+  background-size: 150px, 165px;
+  opacity: 0.8;
+}
+
+/* III. Acara */
+.pagelaran::before {
+  background-image: url('/images/bg/rafflesia.svg'), url('/images/bg/rafflesia.svg'), url('/images/bg/rebung.svg');
+  background-repeat: no-repeat, no-repeat, repeat-x;
+  background-position: right -130px top 22%, left -150px bottom 12%, 0 14px;
+  background-size: 360px, 340px, 36px 48px;
+  opacity: 0.4;
+}
+
+/* V. Tanda kasih */
+.tanda::after {
+  background-image: url('/images/bg/rafflesia.svg'), url('/images/bg/rafflesia.svg');
+  background-position: right -110px top -50px, left -140px bottom -60px;
+  background-size: 320px;
+  opacity: 0.35;
+}
+
+/* VI. Titip doa */
+.gb::after {
+  background-image: url('/images/bg/mawar-kanan-atas.svg'), url('/images/bg/mawar-kiri-bawah.svg');
+  background-position: right -30px top -30px, left -34px bottom -34px;
+  background-size: 150px;
+  opacity: 0.75;
+}
+
+/* VII. Penutup */
+.closing::before {
+  background-image:
+    linear-gradient(180deg, transparent 45%, rgba(246, 225, 228, 0.85) 80%, var(--rose-soft)),
+    url('/images/bg/rafflesia-samar.svg');
+  background-position: 0 0, center 38%;
+  background-size: auto, 130%;
+}
+.closing::after {
+  background-image: url('/images/bg/mawar-kiri-bawah.svg'), url('/images/bg/mawar-kanan-bawah.svg');
+  background-position: left -26px bottom -26px, right -26px bottom -26px;
+  background-size: 160px;
+}
+
+/* area di luar kolom undangan (layar lebar) */
+@media (min-width: 561px) {
+  body { background: var(--blush); }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      url('/images/bg/mawar-kiri-bawah.svg') left -30px bottom -30px / clamp(180px, 24vw, 380px) no-repeat,
+      url('/images/bg/mawar-kanan-atas.svg') right -30px top -30px / clamp(180px, 24vw, 380px) no-repeat,
+      url('/images/bg/rafflesia.svg') left -14vw top -14vw / 40vw no-repeat,
+      url('/images/bg/rafflesia.svg') right -14vw bottom -14vw / 40vw no-repeat,
+      url('/images/bg/motif.svg') center / 64px,
+      var(--stage-bg);
+  }
+  .inv-main { box-shadow: 0 0 0 1px var(--ornament), 0 0 0 7px rgba(255, 255, 255, 0.55), 0 0 0 8px var(--ornament), 0 0 60px rgba(122, 13, 42, 0.28); }
+}

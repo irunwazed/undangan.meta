@@ -6,6 +6,9 @@ import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const { title = invitation.meta.title, description = invitation.meta.description } = Astro.props;
 const { meta } = invitation;
+/* pratinjau link (WhatsApp dll.) butuh alamat lengkap */
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = meta.ogImage && new URL(meta.ogImage, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,7 +25,9 @@ const { meta } = invitation;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="id_ID" />
-    {meta.ogImage && <meta property="og:image" content={meta.ogImage} />}
+    <meta property="og:url" content={pageUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

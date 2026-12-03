@@ -23,7 +23,8 @@ if (supabaseKey.startsWith('sb_secret_') || role() === 'service_role') {
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  site: 'https://example.com',
+  /* URL diisi otomatis oleh Netlify dengan alamat utama situs */
+  site: env.URL || 'http://localhost:4321',
   vite: {
     define: {
       'import.meta.env.PUBLIC_SUPABASE_URL': JSON.stringify(supabaseUrl),
