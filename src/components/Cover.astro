@@ -5,6 +5,7 @@
  * Nama tamu lewat ?to=Nama
  */
 import { invitation } from '../config/invitation';
+import { ejaHari } from '../utils/dates';
 import Rafflesia from './ornaments/Rafflesia.astro';
 import Rebung from './ornaments/Rebung.astro';
 import Garlands from './ornaments/Garlands.astro';
@@ -16,7 +17,7 @@ const parts = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric',
 }).formatToParts(new Date(event.moments[0].start));
 const get = (t: string) => parts.find((p) => p.type === t)?.value ?? '';
-const dateLine = `${get('weekday')} · ${get('day')} · ${get('month')} · ${get('year')}`;
+const dateLine = `${ejaHari(get('weekday'))} · ${get('day')} · ${get('month')} · ${get('year')}`;
 ---
 
 <section class="cover" id="cover" data-phase="intro" aria-label="Sampul undangan">

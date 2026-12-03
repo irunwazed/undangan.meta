@@ -1,5 +1,6 @@
 ---
 import { invitation } from '../config/invitation';
+import { ejaHari } from '../utils/dates';
 import Rafflesia from './ornaments/Rafflesia.astro';
 import Rebung from './ornaments/Rebung.astro';
 import Monogram from './ornaments/Monogram.astro';
@@ -40,7 +41,7 @@ const cells = [['days', 'hari'], ['hours', 'jam'], ['minutes', 'menit'], ['secon
   <p class="hero-side mono" aria-hidden="true">{theme.city} · {dd}.{mm}.{yyyy}</p>
 
   <div class="hero-foot">
-    <p class="hero-date"><span>{get('weekday')},</span> {Number(get('day'))} {get('month')} {get('year')}</p>
+    <p class="hero-date"><span>{ejaHari(get('weekday'))},</span> {Number(get('day'))} {get('month')} {get('year')}</p>
     <div class="clock" id="countdown" data-target={start} role="timer" aria-label="Hitung mundur menuju akad">
       {cells.map(([k, label]) => (
         <span class="clock-cell" aria-hidden="true"><b data-cd={k}>··</b><i>{label}</i></span>

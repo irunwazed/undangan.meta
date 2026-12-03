@@ -8,15 +8,20 @@ function parts(iso: string) {
   return d;
 }
 
+/** Ejaan nama hari yang dipakai undangan: "Jum'at" */
+export const ejaHari = (teks: string) => teks.replace('Jumat', "Jum'at");
+
 /** "Sabtu, 20 Februari 2027" */
 export function formatDateID(iso: string): string {
-  return new Intl.DateTimeFormat('id-ID', {
-    timeZone: TZ,
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(parts(iso));
+  return ejaHari(
+    new Intl.DateTimeFormat('id-ID', {
+      timeZone: TZ,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(parts(iso))
+  );
 }
 
 /** "08.00 WIB" */

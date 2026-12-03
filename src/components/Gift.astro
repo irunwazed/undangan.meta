@@ -1,5 +1,5 @@
 ---
-/** Tanda kasih — kartu rekening (warna mengikuti bank) dan alamat kirim kado. */
+/** Wedding Gift — kartu rekening (warna mengikuti bank) dan alamat kirim kado. */
 import { invitation } from '../config/invitation';
 import Chapter from './Chapter.astro';
 import Rebung from './ornaments/Rebung.astro';
@@ -14,7 +14,7 @@ const bankKey = (name: string) => name.replace(/^bank\s+/i, '').trim().toLowerCa
 
 {gift.enabled && (
   <section class="sec tanda" id="hadiah" aria-labelledby="sec-gift">
-    <Chapter n={5} name="Hadiah" title="Tanda kasih" id="sec-gift" />
+    <Chapter n={5} name="Hadiah" title="Wedding Gift" id="sec-gift" />
     <p class="body tanda-lead" data-rise>{gift.intro}</p>
     <ul class="gift-list">
       {gift.accounts.map((acc, i) => (

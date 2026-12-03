@@ -2,7 +2,7 @@
 /** Acara — tiket undangan: jadwal, lokasi, RSVP, QR peta, kalender. */
 import QRCode from 'qrcode';
 import { invitation } from '../config/invitation';
-import { formatDateID, formatRangeID } from '../utils/dates';
+import { ejaHari, formatDateID, formatRangeID } from '../utils/dates';
 import Chapter from './Chapter.astro';
 import Icon from './Icon.astro';
 
@@ -30,7 +30,7 @@ for (let y = 0; y < size; y++)
       <div class="ticket-date">
         <span class="ticket-day">{get('day')}</span>
         <span class="ticket-month">{get('month')}<br />{get('year')}</span>
-        <span class="ticket-wd mono">{get('weekday')}</span>
+        <span class="ticket-wd mono">{ejaHari(get('weekday'))}</span>
       </div>
       <dl class="ticket-rows">
         {event.moments.map((m) => (
