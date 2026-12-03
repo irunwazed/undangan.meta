@@ -3,6 +3,9 @@
 import Chapter from './Chapter.astro';
 import Icon from './Icon.astro';
 import { invitation } from '../config/invitation';
+
+/* ucapan siap pakai: tinggal diketuk, masih bisa diedit */
+const quick = ['Selamat menempuh hidup baru!', 'Semoga sakinah, mawaddah, warahmah.', 'Barakallah, semoga bahagia selalu.'];
 ---
 
 <section class="sec gb" id="ucapan" aria-labelledby="sec-wish">
@@ -13,30 +16,29 @@ import { invitation } from '../config/invitation';
       <h3 class="gb-channel-name"><span aria-hidden="true">#</span> doa-restu</h3>
       <span class="gb-count mono" id="gb-count"></span>
     </div>
-    <form class="gb-form" id="gb-form" novalidate>
-      <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" autocomplete="name" aria-label="Nama" />
-      <fieldset class="gb-attend">
-        <legend>Konfirmasi kehadiran</legend>
-        <div class="rsvp-quick">
+    <form class="gb-form gb-main" id="gb-form" novalidate>
+      <label class="gb-field">
+        <span class="gb-label">Nama</span>
+        <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" autocomplete="name" />
+      </label>
+      <div class="gb-field" role="group" aria-labelledby="gb-attend-label">
+        <span class="gb-label" id="gb-attend-label">Akan hadir?</span>
+        <div class="gb-attend">
           <button type="button" data-s="hadir" aria-pressed="false"><i aria-hidden="true">✓</i>Hadir</button>
-          <button type="button" data-s="ragu" aria-pressed="false"><i aria-hidden="true">?</i>Masih ragu</button>
-          <button type="button" data-s="tidak" aria-pressed="false"><i aria-hidden="true">✕</i>Tidak bisa</button>
+          <button type="button" data-s="ragu" aria-pressed="false"><i aria-hidden="true">?</i>Ragu</button>
+          <button type="button" data-s="tidak" aria-pressed="false"><i aria-hidden="true">✕</i>Tidak</button>
         </div>
-        <div class="rsvp-pax" hidden>
-          <span>Datang berapa orang?</span>
-          <span class="rsvp-step">
-            <button type="button" data-step="-1" aria-label="Kurangi">−</button>
-            <output>1</output>
-            <button type="button" data-step="1" aria-label="Tambah">+</button>
-          </span>
-        </div>
-      </fieldset>
-      <textarea class="gb-input gb-text" name="text" rows="3" maxlength="500" placeholder="Tulis doa untuk kedua mempelai…" aria-label="Pesan"></textarea>
-      <p class="gb-error" role="alert" hidden></p>
-      <div class="gb-form-foot">
-        <span class="mono gb-left" aria-hidden="true">0/500</span>
-        <button class="btn btn-cta btn-sm" type="submit"><Icon name="send" />Kirim</button>
       </div>
+      <div class="gb-field">
+        <label class="gb-label" for="gb-message">Ucapan &amp; doa</label>
+        <div class="gb-quick">
+          {quick.map((text) => <button type="button" data-quick={text}>{text}</button>)}
+        </div>
+        <textarea class="gb-input gb-text" id="gb-message" name="text" rows="3" maxlength="500" placeholder="Pilih ucapan di atas atau tulis sendiri…"></textarea>
+        <span class="mono gb-left" aria-hidden="true">0/500</span>
+      </div>
+      <p class="gb-error" role="alert" hidden></p>
+      <button class="btn btn-cta btn-lg" type="submit"><Icon name="send" />Kirim</button>
     </form>
     <p class="gb-state small muted" id="gb-empty">Memuat doa restu…</p>
     <ol class="gb-threads" id="gb-threads" aria-label="Doa restu tamu" aria-live="polite"></ol>

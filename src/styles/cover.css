@@ -170,6 +170,12 @@
   text-transform: uppercase;
 }
 
+/* amplop bisa diketuk */
+.envelope { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cover[data-phase='idle']:not([data-opening]) .env-seal { animation: seal-call 2s ease-in-out infinite; }
+@keyframes seal-call { 50% { box-shadow: var(--shadow-lg), inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 0 9px rgba(159, 15, 52, 0.18); } }
+@media (prefers-reduced-motion: reduce) { .cover .env-seal { animation: none !important; } }
+
 /* monogram */
 .monogram { height: auto; overflow: visible; }
 .mg-line { fill: none; stroke: var(--ornament); stroke-width: 4; }

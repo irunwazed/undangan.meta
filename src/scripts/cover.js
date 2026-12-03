@@ -175,6 +175,9 @@ export function initCover(onOpen) {
   const skipIntro = () => introList.forEach((a) => a.finish());
   cover.addEventListener('pointerdown', skipIntro, { once: true });
 
+  /* amplop bersegel "buka dong!" sama dengan menekan tombol buka */
+  $('.envelope', cover)?.addEventListener('click', () => openBtn.click());
+
   openBtn.addEventListener('click', () => {
     openBtn.disabled = true;
     skipIntro();

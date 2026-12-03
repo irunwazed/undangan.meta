@@ -57,7 +57,7 @@ Mengelola data lewat **Table Editor**:
 | --- | --- |
 | Menyembunyikan ucapan | Tabel `messages`, ubah `hidden` menjadi `true` |
 | Menghapus ucapan | Hapus barisnya (balasan & reaksi ikut terhapus) |
-| Melihat kehadiran | Tabel `rsvps` (`pax` = jumlah orang yang datang) |
+| Melihat kehadiran | Tabel `rsvps` (kolom `status`: hadir / ragu / tidak; satu perangkat = satu jawaban) |
 
 ## ✏️ Mengubah Isi Undangan
 

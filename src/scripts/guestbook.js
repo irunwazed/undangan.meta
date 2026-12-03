@@ -7,12 +7,13 @@ const REACTIONS = { love: ['❤️', 'Suka'], pray: ['🤲', 'Aamiin'], laugh: [
 const PAGE = 15;
 /* jawaban kehadiran terakhir di perangkat ini */
 const RSVP_KEY = 'ur_rsvp_v2';
-const ATTEND = { hadir: '✓ Hadir', ragu: '? Masih ragu', tidak: '✕ Tidak bisa hadir' };
+const ATTEND = { hadir: ['✓', 'Akan hadir'], ragu: ['?', 'Masih ragu'], tidak: ['✕', 'Tidak bisa hadir'] };
 
-const badge = (c) => {
+/* simbol kehadiran di samping nama */
+const mark = (c) => {
   if (!ATTEND[c.attendance]) return '';
-  const pax = c.attendance === 'hadir' && c.pax > 0 ? ` · ${Number(c.pax)} orang` : '';
-  return `<span class="gb-badge" data-s="${c.attendance}">${ATTEND[c.attendance]}${pax}</span>`;
+  const [symbol, label] = ATTEND[c.attendance];
+  return `<span class="gb-mark" data-s="${c.attendance}" role="img" aria-label="${label}" title="${label}">${symbol}</span>`;
 };
 
 function confetti(x, y) {
@@ -79,25 +80,27 @@ export function initGuestbook() {
 
   /* pilihan kehadiran di formulir utama */
   let attend = ATTEND[saved?.status] ? saved.status : '';
-  let pax = Math.min(10, Math.max(1, Number(saved?.pax) || 1));
   const attendEl = $('.gb-attend', form);
-  const paintAttend = () => {
+  const paintAttend = () =>
     $$('[data-s]', attendEl).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.s === attend)));
-    $('.rsvp-pax', attendEl).hidden = attend !== 'hadir';
-    $('output', attendEl).textContent = String(pax);
-    $('[data-step="-1"]', attendEl).disabled = pax <= 1;
-    $('[data-step="1"]', attendEl).disabled = pax >= 10;
-  };
   attendEl.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
-    if (btn.dataset.s) attend = btn.dataset.s;
-    else pax = Math.min(10, Math.max(1, pax + Number(btn.dataset.step)));
+    attend = btn.dataset.s;
     errorEl.hidden = true;
     paintAttend();
   });
-  nameInput.value = myName();
-  sendBtn.disabled = !isConnected;
+
+  /* ucapan siap pakai: mengisi kotak kosong, atau menyambung tulisan sendiri */
+  const quickButtons = $$('[data-quick]', form);
+  quickButtons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const current = textInput.value.trim();
+      const replace = !current || quickButtons.some((b) => b.dataset.quick === current);
+      textInput.value = (replace ? btn.dataset.quick : `${current} ${btn.dataset.quick}`).slice(0, 500);
+      textInput.dispatchEvent(new Event('input'));
+    })
+  );
 
   const comment = (c, rootId) => {
     const counts = c.reactions || {};
@@ -114,8 +117,7 @@ export function initGuestbook() {
     return `<div class="gb-c" data-id="${escapeHtml(c.id)}" data-root="${escapeHtml(rootId)}">
       <span class="gb-av" aria-hidden="true">${escapeHtml(initials(c.name) || '•')}</span>
       <div class="gb-c-body">
-        <p class="gb-c-head"><b>${escapeHtml(c.name)}</b><span class="gb-c-time mono">${escapeHtml(ago(Date.parse(c.created_at)))}</span></p>
-        ${badge(c)}
+        <p class="gb-c-head"><b>${escapeHtml(c.name)}</b>${mark(c)}<span class="gb-c-time mono">${escapeHtml(ago(Date.parse(c.created_at)))}</span></p>
         <p class="gb-c-text">${escapeHtml(c.body)}</p>
         <div class="gb-chips">
           ${chips}
@@ -210,10 +212,10 @@ export function initGuestbook() {
     showError(error);
     if (error) return;
     sendBtn.disabled = true;
-    const answer = { p_client: clientId(), p_status: attend, p_pax: attend === 'hadir' ? pax : 0 };
+    const answer = { p_client: clientId(), p_status: attend };
     try {
       await send(name, text, null, answer);
-      store.set(RSVP_KEY, { name, status: attend, pax, ts: Date.now() });
+      store.set(RSVP_KEY, { name, status: attend, ts: Date.now() });
       if (!reduceMotion && attend === 'hadir') {
         const rect = sendBtn.getBoundingClientRect();
         confetti(rect.left + rect.width / 2, rect.top);

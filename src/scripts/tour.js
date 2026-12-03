@@ -200,11 +200,15 @@ export function initTour() {
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) interrupted();
   });
   window.addEventListener('focusin', (e) => e.target.matches?.('input, textarea') && pause());
-  window.addEventListener(PLAY_EVENT, () => {
+  /* tamu sedang menonton cerita atau mengisi doa restu: berhenti, jangan lanjut sendiri */
+  const stay = () => {
     autoResume = false;
     clearNudge();
     pause(false);
-  });
+  };
+  window.addEventListener(PLAY_EVENT, stay);
+  $('.gb-channel')?.addEventListener('click', stay);
+  $('.gb-channel')?.addEventListener('focusin', stay);
 
   toggle.addEventListener('click', () => {
     if (state === 'running') {
