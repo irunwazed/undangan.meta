@@ -190,26 +190,17 @@ export function initFilm() {
   };
   filmApi = { scrollFor };
 
-  /* kamera mengejar posisi gulir dengan halus, supaya langkah piksel bulat di HP tidak terasa patah */
-  let shown = timeNow();
   let raf = 0;
-  let stamp = 0;
-  const follow = (now) => {
-    const target = timeNow();
-    const dt = stamp ? clamp((now - stamp) / 1000, 0, 0.05) : 1 / 60;
-    const gap = target - shown;
-    const arrived = Math.abs(gap) < 0.002 || Math.abs(gap) > 1.5; // lompatan jauh langsung diikuti
-    shown = arrived ? target : shown + gap * (1 - Math.exp(-12 * dt));
-    stamp = arrived ? 0 : now;
-    raf = arrived ? 0 : requestAnimationFrame(follow);
-    render(shown);
-  };
   const request = () => {
-    if (!raf) raf = requestAnimationFrame(follow);
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      render(timeNow());
+    });
   };
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
-  render(shown);
+  render(timeNow());
 
   new IntersectionObserver(([e]) => {
     film.toggleAttribute('data-play', e.isIntersecting);
@@ -236,7 +227,7 @@ export function initFilm() {
     window.dispatchEvent(new Event(PLAY_EVENT));
     let t = timeNow() >= last - 0.05 ? 0 : timeNow();
     let y = scrollFor(t);
-    window.scrollTo({ top: y, behavior: 'instant' });
+    window.scrollTo({ left: 0, top: y, behavior: 'instant' });
     playing = true;
     setButton(true);
     const clock = storyClock();
@@ -251,7 +242,7 @@ export function initFilm() {
       if (Math.abs(window.scrollY - y) > 40) return stop();
       t = Math.min(last, t + (dt * ease) / clock.step); // kecepatan mengikuti ref lagu
       y = scrollFor(t);
-      window.scrollTo({ top: y, behavior: 'instant' });
+      window.scrollTo({ left: 0, top: y, behavior: 'instant' });
       if (t >= last) return stop();
       playRaf = requestAnimationFrame(step);
     };

@@ -88,3 +88,9 @@
 
 /* saat mengetik di HP, tombol melayang tidak boleh menutupi kolom */
 [data-typing] :is(.dock, .critters, .tournote) { visibility: hidden; }
+
+/* HP: semua elemen masuk dari bawah, tidak meluncur dari samping */
+@media (pointer: coarse) {
+  .inv [data-rise='left'], .inv [data-rise='right'] { transform: translateY(28px); }
+  .inv [data-rise='ticket'] { transform: translateY(60px) rotate(-1.4deg); }
+}

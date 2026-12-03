@@ -375,3 +375,10 @@
 
 .tamat { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding-bottom: 40px; font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--muted); }
 .tamat span { font-family: var(--f-rejang); font-size: 1.3rem; letter-spacing: 0; color: var(--ornament); }
+
+/* HP: efek hero mengikuti gulir hanya naik/turun, tanpa geser atau putar ke samping */
+@media (pointer: coarse) {
+  .hn-a, .hn-b { transform: translateY(calc(var(--gd-scroll) * -24px)); }
+  .hn-amp { transform: none; }
+  .hero-flower { transform: rotate(-9deg) translateY(calc(var(--gd-scroll) * -48px)); }
+}

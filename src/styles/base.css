@@ -1,5 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* halaman hanya bergulir naik/turun; iOS tidak selalu mematuhi overflow di body saja */
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+@media (pointer: coarse) { body { touch-action: pan-y pinch-zoom; } }
 body {
   margin: 0;
   min-height: 100dvh;
