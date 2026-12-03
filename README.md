@@ -1,7 +1,7 @@
 # Undangan Pernikahan Digital — Meta & Ridho
 
 Undangan pernikahan digital bertema **elegan** (ivory + emas, ornamen kawung & kayon),
-dibangun dengan **Astro** — statis, tanpa server, siap di-hosting gratis.
+dibangun dengan **Astro** — statis, siap di-hosting gratis, dengan **Supabase** untuk ucapan & RSVP.
 
 ## ✨ Fitur
 
@@ -18,9 +18,9 @@ dibangun dengan **Astro** — statis, tanpa server, siap di-hosting gratis.
 - **Galeri foto** dengan lightbox (keyboard: ← → Esc)
 - **Lokasi** — peta embed + tombol Google Maps + salin alamat
 - **Wedding Gift** — rekening dengan tombol salin
-- **Ucapan & Doa** — buku tamu localStorage dengan **chip reaksi emoji**
-  (😄 🤲 😮, terhitung otomatis dari isi pesan)
-- **Konfirmasi kehadiran (RSVP)** + **hujan konfeti** saat terkirim
+- **Ucapan & Doa** — buku tamu bersama (Supabase) dengan balasan dan
+  **reaksi emoji**
+- **Konfirmasi kehadiran (RSVP)** tersimpan di Supabase + **hujan konfeti** saat terkirim
 - **Penghuni kecil** — kupu-kupu 🦋 (melayang, sayap mengepak) & kepik 🐞
   yang berkeliaran dan bisa di-klik untuk disapa
 - **Musik latar** dengan tombol play/pause
@@ -37,6 +37,28 @@ npm run dev      # preview di http://localhost:4321
 npm run build    # build statis ke folder dist/
 npm run preview  # preview hasil build
 ```
+
+## 🗄️ Menyambungkan Supabase (ucapan & RSVP)
+
+1. Buat proyek gratis di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor**, tempel seluruh isi `supabase/schema.sql`, lalu **Run**.
+3. Salin `.env.example` menjadi `.env`, isi `PUBLIC_SUPABASE_URL` (Project URL) dan
+   `PUBLIC_SUPABASE_ANON_KEY` (anon / publishable key) dari **Project Settings → API**.
+4. Jalankan ulang `npm run dev`.
+5. Di hosting, pasang dua variabel yang sama pada pengaturan *environment variables*,
+   lalu build ulang (nilainya ditanam saat build).
+
+Nama `SUPABASE_URL` dan `SUPABASE_KEY` juga diterima.
+Key tersebut memang terlihat di browser. Jangan pernah memakai `service_role` /
+secret key atau kata sandi database di `.env` ini.
+
+Mengelola data lewat **Table Editor**:
+
+| Keperluan | Cara |
+| --- | --- |
+| Menyembunyikan ucapan | Tabel `messages`, ubah `hidden` menjadi `true` |
+| Menghapus ucapan | Hapus barisnya (balasan & reaksi ikut terhapus) |
+| Melihat kehadiran | Tabel `rsvps` (`pax` = jumlah orang yang datang) |
 
 ## ✏️ Mengubah Isi Undangan
 
@@ -85,3 +107,5 @@ src/
 ├── styles/global.css      ← design token + seluruh gaya + animasi
 └── utils/dates.ts         ← format tanggal bahasa Indonesia (WIB)
 ```
+
+eYzpDycsgzqThMCC

@@ -1,7 +1,7 @@
-/* Buku tamu #doa-restu (disimpan di browser tamu, tanpa server) */
+/* Buku tamu #doa-restu (tersimpan di Supabase, tampil untuk semua tamu) */
 import { $, escapeHtml, showToast, store, guestName } from './lib.js';
+import { isConnected, rpc, clientId } from './supabase.js';
 
-const KEY = 'ur_guestbook_v2';
 const NAME_KEY = 'ur_guestbook_name';
 const REACTIONS = { love: ['❤️', 'Suka'], pray: ['🤲', 'Aamiin'], laugh: ['😄', 'Tertawa'], wow: ['😮', 'Takjub'], clap: ['👏', 'Tepuk tangan'] };
 const PAGE = 15;
@@ -9,6 +9,7 @@ const PAGE = 15;
 const LINK = /(https?:\/\/|www\.|\bwa\.me\b|\bt\.me\b|\bbit\.ly\b|\b[a-z0-9-]{2,}\.(com|net|org|id|co|io|me|xyz|site|online|link|info)\b)/i;
 const PHONE = /(?:\+?62[\s.-]?|0)8(?:[\s.-]?\d){7,11}(?!\d)/;
 
+/* aturan yang sama diperiksa ulang di server (supabase/schema.sql) */
 function check(name, text) {
   if (!name) return 'Tulis namamu dulu.';
   if (!text) return 'Tulis pesan dulu.';
@@ -27,44 +28,52 @@ const ago = (at) => {
 };
 
 const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]?.toUpperCase() ?? '').join('');
-const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 export function initGuestbook() {
   const form = $('#gb-form');
   const feed = $('#gb-threads');
   if (!form || !feed) return;
-  const stored = store.get(KEY, []);
-  let list = Array.isArray(stored) ? stored : [];
+  let list = [];
+  let total = 0;
+  let threadCount = 0;
   let limit = PAGE;
+  let status = isConnected ? 'loading' : 'off'; // off | loading | ready | error
   let replyTo = '';
+  let replyDraft = null; // { name, text, error, sending }
   let pickerFor = '';
+  let request = 0;
+  const reacting = new Set();
 
   const nameInput = $('.gb-name', form);
   const textInput = $('.gb-text', form);
   const errorEl = $('.gb-error', form);
   const leftEl = $('.gb-left', form);
+  const sendBtn = $('[type="submit"]', form);
   const myName = () => store.get(NAME_KEY, '') || guestName.slice(0, 40);
   nameInput.value = myName();
+  sendBtn.disabled = !isConnected;
 
   const comment = (c, rootId) => {
-    const reactions = c.reactions || [];
-    const chips = reactions
-      .filter((r) => REACTIONS[r])
-      .map((r) => `<button type="button" class="gb-chip" data-react="${r}" aria-pressed="true" aria-label="${REACTIONS[r][1]}">${REACTIONS[r][0]} 1</button>`)
+    const counts = c.reactions || {};
+    const mine = c.mine || [];
+    const chip = (key, label) =>
+      `<button type="button" class="gb-chip" data-react="${key}" aria-pressed="${mine.includes(key)}" aria-label="${REACTIONS[key][1]}">${label}</button>`;
+    const chips = Object.keys(REACTIONS)
+      .filter((key) => counts[key] > 0)
+      .map((key) => chip(key, `${REACTIONS[key][0]} ${Number(counts[key])}`))
       .join('');
-    const picker = Object.entries(REACTIONS)
-      .map(([key, [emoji, label]]) => `<button type="button" class="gb-chip" data-react="${key}" aria-pressed="${reactions.includes(key)}" aria-label="${label}">${emoji}</button>`)
+    const picker = Object.keys(REACTIONS)
+      .map((key) => chip(key, REACTIONS[key][0]))
       .join('');
     return `<div class="gb-c" data-id="${escapeHtml(c.id)}" data-root="${escapeHtml(rootId)}">
       <span class="gb-av" aria-hidden="true">${escapeHtml(initials(c.name) || '•')}</span>
       <div class="gb-c-body">
-        <p class="gb-c-head"><b>${escapeHtml(c.name)}</b><span class="gb-c-time mono">${escapeHtml(ago(c.at))}</span></p>
-        <p class="gb-c-text">${escapeHtml(c.text)}</p>
+        <p class="gb-c-head"><b>${escapeHtml(c.name)}</b><span class="gb-c-time mono">${escapeHtml(ago(Date.parse(c.created_at)))}</span></p>
+        <p class="gb-c-text">${escapeHtml(c.body)}</p>
         <div class="gb-chips">
           ${chips}
           <button type="button" class="gb-chip" data-ghost data-pick aria-expanded="${pickerFor === c.id}">+ reaksi</button>
           <button type="button" class="gb-chip" data-ghost data-reply>Balas</button>
-          <button type="button" class="gb-chip" data-ghost data-remove>Hapus</button>
           <span class="gb-picker" ${pickerFor === c.id ? 'data-open' : ''}>${picker}</span>
         </div>
       </div>
@@ -72,18 +81,28 @@ export function initGuestbook() {
   };
 
   const replyForm = () => `<form class="gb-form gb-reply-form" novalidate>
-      <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" aria-label="Nama" value="${escapeHtml(myName())}" />
-      <textarea class="gb-input gb-text" name="text" rows="2" maxlength="500" placeholder="Tulis balasan…" aria-label="Balasan"></textarea>
-      <p class="gb-error" role="alert" hidden></p>
+      <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" aria-label="Nama" value="${escapeHtml(replyDraft.name)}" />
+      <textarea class="gb-input gb-text" name="text" rows="2" maxlength="500" placeholder="Tulis balasan…" aria-label="Balasan">${escapeHtml(replyDraft.text)}</textarea>
+      <p class="gb-error" role="alert" ${replyDraft.error ? '' : 'hidden'}>${escapeHtml(replyDraft.error)}</p>
       <div class="gb-form-foot">
         <button type="button" class="btn btn-sm" data-close>Batal</button>
-        <button type="submit" class="btn btn-cta btn-sm">Balas</button>
+        <button type="submit" class="btn btn-cta btn-sm" ${replyDraft.sending ? 'disabled' : ''}>${replyDraft.sending ? 'Mengirim…' : 'Balas'}</button>
       </div>
     </form>`;
 
+  const stateText = () => {
+    if (status === 'off') return 'Buku tamu belum tersambung ke server.';
+    if (status === 'loading') return 'Memuat doa restu…';
+    if (status === 'error') return 'Doa restu gagal dimuat.';
+    return total ? '' : 'Belum ada doa. Jadilah yang pertama menulis.';
+  };
+
   const render = () => {
+    /* render ulang tidak boleh melepas kursor dari form balasan */
+    const focused = feed.contains(document.activeElement) && document.activeElement.closest('.gb-reply-form') ? document.activeElement : null;
+    const caret = focused?.name ? [focused.name, focused.selectionStart, focused.selectionEnd] : null;
+
     feed.innerHTML = list
-      .slice(0, limit)
       .map(
         (c) => `<li class="gb-thread">
           ${comment(c, c.id)}
@@ -92,95 +111,156 @@ export function initGuestbook() {
         </li>`
       )
       .join('');
-    const total = list.reduce((sum, c) => sum + 1 + (c.replies?.length || 0), 0);
-    $('#gb-count').textContent = total ? `${total} pesan` : 'belum ada pesan';
-    $('#gb-empty').hidden = total > 0;
-    $('#gb-more').hidden = list.length <= limit;
-  };
 
-  const save = () => store.set(KEY, list);
-
-  /* kirim dari form utama atau form balasan; mengembalikan true bila terkirim */
-  const submit = (el, rootId) => {
-    const name = $('.gb-name', el).value.trim().slice(0, 40);
-    const text = $('.gb-text', el).value.trim().slice(0, 500);
-    const error = check(name, text);
-    const box = $('.gb-error', el);
-    box.textContent = error;
-    box.hidden = !error;
-    if (error) return false;
-    const entry = { id: newId(), name, text, at: Date.now(), reactions: [] };
-    if (rootId) {
-      const root = list.find((c) => c.id === rootId);
-      if (!root) return false;
-      (root.replies ||= []).push(entry);
-    } else {
-      list.unshift({ ...entry, replies: [] });
+    if (caret) {
+      const field = $(`.gb-reply-form [name="${caret[0]}"]`, feed);
+      field?.focus({ preventScroll: true });
+      field?.setSelectionRange(caret[1], caret[2]);
     }
-    store.set(NAME_KEY, name);
-    save();
-    showToast('Terima kasih atas doa & ucapannya');
-    return true;
+
+    const text = stateText();
+    $('#gb-count').textContent = status !== 'ready' ? '' : total ? `${total} pesan` : 'belum ada pesan';
+    $('#gb-empty').textContent = text;
+    $('#gb-empty').hidden = !text;
+    $('#gb-retry').hidden = status !== 'error';
+    $('#gb-more').hidden = threadCount <= list.length;
   };
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!submit(form)) return;
-    textInput.value = '';
-    leftEl.textContent = '0/500';
+  const load = async () => {
+    if (!isConnected) return;
+    const current = ++request;
+    try {
+      const data = await rpc('get_guestbook', { p_client: clientId(), p_limit: limit });
+      if (current !== request) return;
+      list = data.threads;
+      total = data.total;
+      threadCount = data.thread_count;
+      status = 'ready';
+    } catch {
+      if (current !== request) return;
+      status = 'error';
+    }
     render();
+  };
+
+  const send = async (name, text, parent) => {
+    await rpc('post_message', { p_name: name, p_body: text, p_parent: parent });
+    store.set(NAME_KEY, name);
+    showToast('Terima kasih atas doa & ucapannya');
+  };
+
+  const showError = (message) => {
+    errorEl.textContent = message;
+    errorEl.hidden = !message;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!isConnected || sendBtn.disabled) return;
+    const name = nameInput.value.trim().slice(0, 40);
+    const text = textInput.value.trim().slice(0, 500);
+    const error = check(name, text);
+    showError(error);
+    if (error) return;
+    sendBtn.disabled = true;
+    try {
+      await send(name, text, null);
+      textInput.value = '';
+      leftEl.textContent = '0/500';
+      await load();
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      sendBtn.disabled = false;
+    }
   });
   textInput.addEventListener('input', () => {
     leftEl.textContent = `${textInput.value.length}/500`;
     errorEl.hidden = true;
   });
 
-  feed.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!submit(e.target, replyTo)) return;
-    replyTo = '';
-    render();
+  feed.addEventListener('input', (e) => {
+    if (replyDraft && e.target.name) replyDraft[e.target.name] = e.target.value;
   });
+
+  feed.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const draft = replyDraft;
+    const parent = replyTo;
+    if (!draft || draft.sending) return;
+    const name = draft.name.trim().slice(0, 40);
+    const text = draft.text.trim().slice(0, 500);
+    draft.error = check(name, text);
+    if (draft.error) return render();
+    draft.sending = true;
+    render();
+    try {
+      await send(name, text, parent);
+      if (replyDraft === draft) {
+        replyTo = '';
+        replyDraft = null;
+      }
+      await load();
+    } catch (err) {
+      draft.error = err.message;
+      draft.sending = false;
+      render();
+    }
+  });
+
+  const react = async (id, kind) => {
+    const tag = `${id}:${kind}`;
+    if (reacting.has(tag)) return;
+    reacting.add(tag);
+    try {
+      await rpc('toggle_reaction', { p_client: clientId(), p_message: id, p_kind: kind });
+      await load();
+    } catch (err) {
+      showToast(err.message);
+    } finally {
+      reacting.delete(tag);
+    }
+  };
 
   feed.addEventListener('click', (e) => {
     const btn = e.target.closest('button');
     if (!btn) return;
     if (btn.hasAttribute('data-close')) {
       replyTo = '';
+      replyDraft = null;
       render();
       return;
     }
     const node = btn.closest('.gb-c');
     if (!node) return;
     const { id, root } = node.dataset;
-    const parent = list.find((c) => c.id === root);
-    const target = id === root ? parent : parent?.replies?.find((r) => r.id === id);
-    if (!target) return;
 
     if (btn.dataset.react) {
-      const set = new Set(target.reactions || []);
-      if (!set.delete(btn.dataset.react)) set.add(btn.dataset.react);
-      target.reactions = [...set];
       pickerFor = '';
-      save();
+      render();
+      react(id, btn.dataset.react);
     } else if (btn.hasAttribute('data-pick')) {
       pickerFor = pickerFor === id ? '' : id;
+      render();
     } else if (btn.hasAttribute('data-reply')) {
       replyTo = root;
-    } else if (btn.hasAttribute('data-remove')) {
-      if (!window.confirm('Hapus pesan ini?')) return;
-      if (id === root) list = list.filter((c) => c.id !== root);
-      else parent.replies = parent.replies.filter((r) => r.id !== id);
-      save();
+      replyDraft = { name: myName(), text: '', error: '', sending: false };
+      render();
+      $('.gb-reply-form .gb-text', feed)?.focus({ preventScroll: true });
     }
-    render();
-    if (btn.hasAttribute('data-reply')) $('.gb-reply-form .gb-text', feed)?.focus({ preventScroll: true });
   });
 
   $('#gb-more').addEventListener('click', () => {
     limit += PAGE;
+    load();
+  });
+
+  $('#gb-retry').addEventListener('click', () => {
+    status = 'loading';
     render();
+    load();
   });
 
   render();
+  load();
 }

@@ -1,5 +1,5 @@
 ---
-/** Pangestu — buku tamu bergaya kanal #doa-restu (disimpan di browser tamu). */
+/** Pangestu — buku tamu bergaya kanal #doa-restu (tersimpan di Supabase). */
 import Chapter from './Chapter.astro';
 import Icon from './Icon.astro';
 ---
@@ -10,7 +10,7 @@ import Icon from './Icon.astro';
   <div class="gb-channel" data-rise>
     <div class="gb-channel-head">
       <h3 class="gb-channel-name"><span aria-hidden="true">#</span> doa-restu</h3>
-      <span class="gb-count mono" id="gb-count">belum ada pesan</span>
+      <span class="gb-count mono" id="gb-count"></span>
     </div>
     <form class="gb-form" id="gb-form" novalidate>
       <input class="gb-input gb-name" name="name" placeholder="Nama kamu" maxlength="40" autocomplete="name" aria-label="Nama" />
@@ -21,9 +21,10 @@ import Icon from './Icon.astro';
         <button class="btn btn-cta btn-sm" type="submit"><Icon name="send" />Kirim</button>
       </div>
     </form>
-    <p class="gb-state small muted" id="gb-empty">Belum ada doa. Jadilah yang pertama menulis.</p>
+    <p class="gb-state small muted" id="gb-empty">Memuat doa restu…</p>
     <ol class="gb-threads" id="gb-threads" aria-label="Doa restu tamu" aria-live="polite"></ol>
+    <button class="gb-more mono" id="gb-retry" type="button" hidden>Coba lagi</button>
     <button class="gb-more mono" id="gb-more" type="button" hidden>Tampilkan lebih banyak</button>
   </div>
-  <p class="small muted gb-note">Ucapan tersimpan di perangkat ini sebagai kenang-kenangan.</p>
+  <p class="small muted gb-note">Ucapanmu akan tampil untuk semua tamu undangan.</p>
 </section>

@@ -1,7 +1,9 @@
-/* Konfirmasi kehadiran (disimpan di browser). Semua slot [data-rsvp] selalu sama. */
+/* Konfirmasi kehadiran (dikirim ke Supabase). Semua slot [data-rsvp] selalu sama. */
 import { $, $$, escapeHtml, showToast, store, guestName, reduceMotion } from './lib.js';
+import { isConnected, rpc, clientId } from './supabase.js';
 
-const KEY = 'ur_rsvp_v1';
+/* jawaban terakhir di perangkat ini; v1 (belum pernah terkirim ke server) diabaikan */
+const KEY = 'ur_rsvp_v2';
 const OPTIONS = {
   hadir: { label: 'Hadir', icon: '✓', done: 'Akan hadir' },
   ragu: { label: 'Masih ragu', icon: '?', done: 'Masih ragu' },
@@ -9,7 +11,7 @@ const OPTIONS = {
 };
 
 let saved = store.get(KEY, null);
-let draft = null; // { status, name, pax, error }
+let draft = null; // { status, name, pax, error, sending }
 
 function confetti(x, y) {
   const colors = ['var(--burgundy)', 'var(--old-rose)', 'var(--rose-soft)', 'var(--blush)', 'var(--rosewood)'];
@@ -30,13 +32,14 @@ function confetti(x, y) {
 function markup(index) {
   if (draft) {
     const error = draft.error ? `<p class="rsvp-error" role="alert">${escapeHtml(draft.error)}</p>` : '';
+    const busy = draft.sending ? 'disabled' : '';
     const pax =
       draft.status === 'hadir'
         ? `<div class="rsvp-pax"><span>Datang berapa orang?</span>
              <span class="rsvp-step">
-               <button type="button" data-step="-1" aria-label="Kurangi" ${draft.pax <= 1 ? 'disabled' : ''}>−</button>
+               <button type="button" data-step="-1" aria-label="Kurangi" ${draft.sending || draft.pax <= 1 ? 'disabled' : ''}>−</button>
                <output>${draft.pax}</output>
-               <button type="button" data-step="1" aria-label="Tambah" ${draft.pax >= 10 ? 'disabled' : ''}>+</button>
+               <button type="button" data-step="1" aria-label="Tambah" ${draft.sending || draft.pax >= 10 ? 'disabled' : ''}>+</button>
              </span>
            </div>`
         : '';
@@ -47,8 +50,8 @@ function markup(index) {
       </label>
       ${pax}${error}
       <div class="rsvp-foot">
-        <button type="button" class="btn btn-sm" data-cancel>Batal</button>
-        <button type="submit" class="btn btn-cta btn-sm">Kirim jawaban</button>
+        <button type="button" class="btn btn-sm" data-cancel ${busy}>Batal</button>
+        <button type="submit" class="btn btn-cta btn-sm" ${busy}>${draft.sending ? 'Mengirim…' : 'Kirim jawaban'}</button>
       </div>
     </form>`;
   }
@@ -67,9 +70,10 @@ function markup(index) {
     <p class="meta">Konfirmasi kehadiran</p>
     <div class="rsvp-quick">
       ${Object.entries(OPTIONS)
-        .map(([key, o]) => `<button type="button" data-s="${key}"><i aria-hidden="true">${o.icon}</i>${o.label}</button>`)
+        .map(([key, o]) => `<button type="button" data-s="${key}" ${isConnected ? '' : 'disabled'}><i aria-hidden="true">${o.icon}</i>${o.label}</button>`)
         .join('')}
     </div>
+    ${isConnected ? '' : '<p class="small muted">Konfirmasi belum tersambung ke server.</p>'}
   </div>`;
 }
 
@@ -90,10 +94,10 @@ export function initRsvp() {
   slots.forEach((slot, index) => {
     slot.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
-      if (!btn) return;
+      if (!btn || draft?.sending) return;
       if (btn.dataset.s) {
         active = index;
-        draft = { status: btn.dataset.s, name: saved?.name || guestName, pax: Number(saved?.pax) || 1, error: '' };
+        draft = { status: btn.dataset.s, name: saved?.name || guestName, pax: Number(saved?.pax) || 1, error: '', sending: false };
         render();
         $('input', slot)?.focus({ preventScroll: true });
       } else if (btn.hasAttribute('data-edit')) {
@@ -112,16 +116,28 @@ export function initRsvp() {
     slot.addEventListener('input', (e) => {
       if (draft && e.target.name === 'name') draft.name = e.target.value;
     });
-    slot.addEventListener('submit', (e) => {
+    slot.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!draft) return;
+      if (!draft || draft.sending) return;
       const name = draft.name.trim().slice(0, 60);
       if (!name) {
         draft.error = 'Mohon isi nama kamu dulu.';
         render();
         return;
       }
-      saved = { name, status: draft.status, pax: draft.pax, ts: Date.now() };
+      const answer = { name, status: draft.status, pax: draft.pax };
+      draft.error = '';
+      draft.sending = true;
+      render();
+      try {
+        await rpc('submit_rsvp', { p_client: clientId(), p_name: name, p_status: answer.status, p_pax: answer.pax });
+      } catch (err) {
+        draft.error = err.message;
+        draft.sending = false;
+        render();
+        return;
+      }
+      saved = { ...answer, ts: Date.now() };
       store.set(KEY, saved);
       draft = null;
       render();
