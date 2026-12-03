@@ -230,12 +230,14 @@ export function initFilm() {
     const clock = storyClock();
     seekMusic(clock.at(t));
     let prev = performance.now();
+    const startedAt = prev;
     const step = (now) => {
       if (!playing) return;
-      const dt = Math.min(0.05, (now - prev) / 1000);
+      const dt = clamp((now - prev) / 1000, 0, 0.05);
       prev = now;
+      const ease = smooth(clamp((now - startedAt) / 800)); // mulai pelan
       if (Math.abs(window.scrollY - y) > 40) return stop();
-      t = Math.min(last, t + dt / clock.step); // kecepatan mengikuti ref lagu
+      t = Math.min(last, t + (dt * ease) / clock.step); // kecepatan mengikuti ref lagu
       y = scrollFor(t);
       window.scrollTo({ top: y, behavior: 'instant' });
       if (t >= last) return stop();

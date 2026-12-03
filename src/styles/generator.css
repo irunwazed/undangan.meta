@@ -1,0 +1,31 @@
+/* Halaman /buat */
+.gen {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  padding: 32px 18px calc(120px + env(safe-area-inset-bottom));
+}
+.gen-head { display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.gen-head h1 { font-size: 2.2rem; color: var(--accent); }
+.gen-warn { padding: 12px 14px; border-radius: 12px; background: var(--danger-bg); color: var(--danger); }
+
+.gen-card { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow); }
+.gen-card:is(details):not([open]) { display: block; }
+.gen-card label, .gen-card summary { font-weight: 600; }
+.gen-card summary { cursor: pointer; }
+.gen-card textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.5; resize: vertical; }
+details.gen-card[open] summary { margin-bottom: 2px; }
+details.gen-card .btn { align-self: flex-start; }
+
+.gen-bar { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.gen-bar h2 { font-size: 1.4rem; }
+.gen-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.gen-item { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.gen-name { font-family: var(--f-head); font-size: 1.25rem; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; }
+.gen-link { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.gen-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gen-actions .btn-sm { padding: 0 6px; font-size: 0.82rem; white-space: nowrap; }
+.gen-wa { grid-column: 1 / -1; }

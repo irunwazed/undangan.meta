@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: clamp(20px, 4svh, 36px);
   padding: 32px 24px calc(32px + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -15,6 +14,9 @@
   background: radial-gradient(90% 55% at 50% 0%, var(--bg-2), transparent 72%), var(--bg);
 }
 .cover > :not(.backdrop, .cover-sound) { position: relative; z-index: 1; flex: none; }
+/* center vertikal lewat margin otomatis: bagian atas tidak terpotong bila layar terlalu pendek */
+.cover > .cover-text { margin-top: auto; }
+.cover > .cover-guest { margin-bottom: auto; }
 
 .backdrop {
   position: absolute;
@@ -202,7 +204,7 @@
 .cover[data-phase='intro'] :is(.lamp, .layer-far, .layer-mid, .layer-near, .big-flower, .envelope, .cover-text > *, .cover-guest > *) { opacity: 0; }
 
 @media (max-height: 700px) {
-  .cover { justify-content: flex-start; gap: 16px; padding-top: 22px; }
+  .cover { gap: 16px; padding-block: 22px calc(22px + env(safe-area-inset-bottom)); }
   .envelope { width: min(48vw, 190px); }
 }
 @media (prefers-reduced-motion: reduce) {

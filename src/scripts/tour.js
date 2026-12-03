@@ -5,6 +5,8 @@ import { storyClock, seekMusic } from './audio.js';
 
 /* cerita mulai di detik ini; panjangnya mengikuti bagian ref lagu */
 const STORY_AT = 59;
+/* lama percepatan saat tur mulai atau dilanjutkan */
+const EASE_MS = 1200;
 
 /* [detik, section, posisi 0..1 di dalam section] — atau film pada waktu t */
 const timeline = ({ lead, len, step }) => [
@@ -39,6 +41,7 @@ export function initTour() {
   let y = 0;
   let raf = 0;
   let prev = 0;
+  let startedAt = 0;
   let idleTimer = 0;
   let countTimer = 0;
   let cancels = 0;
@@ -53,14 +56,38 @@ export function initTour() {
     return clamp(rect.top + window.scrollY + spot.f * Math.max(0, rect.height - window.innerHeight), 0, maxY);
   };
 
+  /* kecepatan rata-rata antara titik i dan i+1 (px per detik) */
+  const secant = (i) => (spotY(TIMELINE[i + 1]) - spotY(TIMELINE[i])) / (TIMELINE[i + 1].at - TIMELINE[i].at);
+
+  /* kecepatan di titik i; nol di ujung dan di sekitar jeda supaya tidak melewati target */
+  const slope = (i) => {
+    if (i <= 0 || i >= TIMELINE.length - 1) return 0;
+    const d0 = secant(i - 1);
+    const d1 = secant(i);
+    if (d0 * d1 <= 0) return 0;
+    const h0 = TIMELINE[i].at - TIMELINE[i - 1].at;
+    const h1 = TIMELINE[i + 1].at - TIMELINE[i].at;
+    const w0 = 2 * h1 + h0;
+    const w1 = h1 + 2 * h0;
+    return (w0 + w1) / (w0 / d0 + w1 / d1);
+  };
+
+  /* kurva kubik monoton: kecepatan menyambung mulus antar titik timeline */
   const targetAt = (time) => {
     for (let i = 1; i < TIMELINE.length; i++) {
       const b = TIMELINE[i];
       if (time > b.at) continue;
       const a = TIMELINE[i - 1];
-      const k = (time - a.at) / (b.at - a.at);
-      const glide = a.sec !== b.sec; // perpindahan antar section dibuat halus
-      return spotY(a) + (spotY(b) - spotY(a)) * (glide ? smooth(k) : k);
+      const h = b.at - a.at;
+      const k = clamp((time - a.at) / h);
+      const k2 = k * k;
+      const k3 = k2 * k;
+      return (
+        spotY(a) * (2 * k3 - 3 * k2 + 1) +
+        slope(i - 1) * h * (k3 - 2 * k2 + k) +
+        spotY(b) * (3 * k2 - 2 * k3) +
+        slope(i) * h * (k3 - k2)
+      );
     }
     return spotY(TIMELINE[TIMELINE.length - 1]);
   };
@@ -79,10 +106,14 @@ export function initTour() {
     return best;
   };
 
+  /* dipanggil tiap frame, jadi DOM hanya ditulis bila tampilannya berubah */
+  let painted = '';
   const paint = () => {
+    const s = Math.max(0, Math.ceil(TOTAL - elapsed));
+    if (painted === `${state}|${s}`) return;
+    painted = `${state}|${s}`;
     toggle.setAttribute('aria-pressed', String(state === 'running'));
     toggle.setAttribute('aria-label', state === 'running' ? 'Jeda tur otomatis' : 'Jalankan tur otomatis');
-    const s = Math.max(0, Math.ceil(TOTAL - elapsed));
     left.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     toggle.hidden = state === 'done';
   };
@@ -99,15 +130,16 @@ export function initTour() {
 
   const frame = (now) => {
     if (state !== 'running') return;
-    const dt = Math.min(0.05, (now - prev) / 1000);
+    const dt = clamp((now - prev) / 1000, 0, 0.05);
     prev = now;
     if (Math.abs(window.scrollY - y) > 40) return pause();
     const before = elapsed;
-    elapsed = Math.min(TOTAL, elapsed + dt);
+    const ease = smooth(clamp((now - startedAt) / EASE_MS));
+    elapsed = Math.min(TOTAL, elapsed + dt * ease);
     if (before < STORY_AT && elapsed >= STORY_AT) syncSong();
     const target = targetAt(elapsed);
-    const move = (target - y) * Math.min(1, 4 * dt);
-    y += clamp(move, -1200 * dt, 1200 * dt);
+    const move = (target - y) * (1 - Math.exp(-4 * dt));
+    y += clamp(move, -1200 * dt, 1200 * dt) * ease;
     window.scrollTo({ top: y, behavior: 'instant' });
     if (elapsed >= TOTAL && Math.abs(target - y) < 2) {
       state = 'done';
@@ -123,7 +155,7 @@ export function initTour() {
     state = 'running';
     if (elapsed >= STORY_AT && elapsed < TOTAL - 1) syncSong();
     y = window.scrollY;
-    prev = performance.now();
+    prev = startedAt = performance.now();
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(frame);
     paint();

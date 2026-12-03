@@ -84,6 +84,12 @@ Contoh (Netlify): build command `npm run build`, publish directory `dist`.
 
 ## 📤 Membagikan Link dengan Nama Tamu
 
+Buka halaman **`/buat`** (mis. `https://domain-anda.com/buat`), isi nama tamu satu per
+baris, lalu tekan **Kirim WhatsApp**. Isi pesan bisa diedit. Halaman ini tidak
+ditautkan dari undangan, tetapi tidak berkata sandi.
+
+Link juga bisa ditulis manual:
+
 ```
 https://domain-anda.com/?to=Budi%20Santoso
 ```
