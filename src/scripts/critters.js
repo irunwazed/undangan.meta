@@ -1,7 +1,6 @@
 /* Kupu-kupu dan bunga — beterbangan dan bisa disapa */
 import { $, $$, reduceMotion, clamp } from './lib.js';
 
-const pick = (list) => list[Math.floor(Math.random() * list.length)];
 const between = (a, b) => a + Math.random() * (b - a);
 
 export function initCritters() {
@@ -16,15 +15,35 @@ export function initCritters() {
     H = window.innerHeight;
   });
 
+  /* ucapan diambil acak bergiliran: tidak berulang sebelum semuanya keluar */
+  const words = JSON.parse(root.dataset.words || '[]');
+  let deck = [];
+  let last = '';
+  const nextWord = () => {
+    if (!deck.length) {
+      deck = [...words];
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      /* kocokan baru tidak diawali ucapan yang barusan tampil */
+      if (deck.length > 1 && deck[deck.length - 1] === last) deck.unshift(deck.pop());
+    }
+    last = deck.pop() ?? '♥';
+    return last;
+  };
+
   const flies = $$('.bfly', root).map((el, i) => {
     const fly = { el, body: $('.bfly-body', el), say: $('.say', el), x: W * (0.2 + 0.3 * i), y: H * (0.3 + 0.18 * i), vx: 0, vy: 0, tx: W * 0.5, ty: H * 0.4, until: 0, mode: 'roam', phase: i * 2.1, sayUntil: 0 };
     fly.body.addEventListener('pointerdown', () => {
       el.classList.remove('is-hop');
       void el.offsetWidth;
       el.classList.add('is-hop');
-      fly.say.textContent = pick(['hai!', 'halo!', 'selamat ya!', '♥']);
+      const word = nextWord();
+      fly.say.textContent = word;
+      fly.sayHalf = fly.say.offsetWidth / 2;
       el.setAttribute('data-say', '');
-      fly.sayUntil = performance.now() + 1400;
+      fly.sayUntil = performance.now() + clamp(1100 + 75 * word.length, 1400, 2800);
       fly.mode = 'loop';
       fly.until = performance.now() + 900;
       fly.tx = fly.x;
@@ -78,6 +97,11 @@ export function initCritters() {
       const bob = 5 * Math.sin(fly.phase * 7);
       fly.el.style.transform = `translate3d(${fly.x.toFixed(1)}px, ${(fly.y + bob).toFixed(1)}px, 0)`;
       fly.body.style.rotate = `${clamp(fly.vx * 0.18, -32, 32).toFixed(1)}deg`;
+      /* balon ucapan digeser agar tidak terpotong di tepi layar */
+      if (fly.sayUntil) {
+        const edge = fly.sayHalf + 6;
+        fly.say.style.translate = `${(clamp(fly.x, edge, Math.max(edge, W - edge)) - fly.x).toFixed(1)}px 0`;
+      }
     });
 
     requestAnimationFrame(frame);

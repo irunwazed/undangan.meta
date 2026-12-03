@@ -1,5 +1,7 @@
 ---
 /** Teman kecil: kupu-kupu dan bunga yang bisa disentuh. */
+import { invitation } from '../config/invitation';
+
 const butterflies = [
   { wing: 'var(--burgundy)', inner: 'var(--rose-soft)', size: 1 },
   { wing: 'var(--il-sun)', inner: 'var(--il-gold-hi)', size: 0.85 },
@@ -7,7 +9,7 @@ const butterflies = [
 ];
 ---
 
-<div class="critters" id="critters" aria-hidden="true">
+<div class="critters" id="critters" aria-hidden="true" data-words={JSON.stringify(invitation.critterWords)}>
   <div class="bloom">
     <svg viewBox="-28 -28 56 56" width="56" height="56">
       <path d="M-6 8Q-22 8-26 22Q-12 26-2 12ZM6 8Q22 8 26 22Q12 26 2 12Z" fill="var(--il-leaf-dark)" />

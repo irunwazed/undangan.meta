@@ -263,6 +263,42 @@ export const invitation = {
     /** Nama keluarga yang menandatangani penutup */
     family: 'Meta & Ridho',
   },
+
+  /* ------------------------------------------------------------------ */
+  /*  UCAPAN KUPU-KUPU (muncul saat kupu-kupu disentuh)                   */
+  /* ------------------------------------------------------------------ */
+  /** Buat pendek saja (sekitar 22 huruf) agar muat di balon ucapan */
+  critterWords: [
+    'hai!',
+    'halo!',
+    'apa kabar?',
+    '♥',
+    'selamat ya!',
+    'barakallah',
+    'semoga sakinah',
+    'mawaddah wa rahmah',
+    'bahagia selalu',
+    'langgeng ya!',
+    'sampai kakek-nenek',
+    'aamiin 🤲',
+    'rezekinya lancar',
+    'datang ya!',
+    'ditunggu ya!',
+    'jangan lupa hadir',
+    'doain kami ya',
+    'sudah isi ucapan?',
+    'lihat ceritanya yuk',
+    'makan yang kenyang ya',
+    'dandan yang cakep ya',
+    'cieee…',
+    'geli ah!',
+    'ups, ketahuan!',
+    'jangan dipencet 😆',
+    'aku terbang dulu ya',
+    'tekan bunganya deh',
+    'sah! sah! 🎉',
+    'Meta ♥ Ridho',
+  ],
 };
 
 export type InvitationConfig = typeof invitation;
