@@ -73,7 +73,7 @@ Catatan penting:
 | Galeri | Sama — isi `src: "/images/prewed-1.jpg"`, atau `null` untuk placeholder. |
 | Peta | Google Maps → Share → Embed, salin URL-nya ke `maps.embed`, dan link di `maps.url`. |
 | Musik | Taruh file **"Memori Baik — Sheila On 7"** di `public/music/latar.mp3` (atau ubah `music.src`). Jika tidak ada, tombol musik otomatis disembunyikan. |
-| Gambar preview link (OG) | Isi `meta.ogImage` dengan URL gambar 1200×630. |
+| Gambar preview link (OG) | Isi `meta.ogImage` dengan gambar 1200×630 (di bawah 300 KB). Tanggal di gambar **tidak** ikut berubah otomatis. |
 
 ## 🌐 Hosting
 
@@ -81,6 +81,15 @@ Hasil `npm run build` ada di folder `dist/` — murni statis, bisa langsung di-u
 Netlify, Vercel, GitHub Pages, Cloudflare Pages, atau hosting apa pun.
 
 Contoh (Netlify): build command `npm run build`, publish directory `dist`.
+
+### Preview link di WhatsApp, Facebook, dan Instagram
+
+- Alamat gambar preview otomatis benar bila dibangun di Netlify (memakai variabel `URL`).
+  Di hosting lain, pasang variabel `URL=https://domain-anda.com` sebelum build.
+- Setelah deploy, tempel link di [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
+  lalu tekan **Scrape Again** agar preview lama diganti.
+- Instagram hanya menampilkan preview link di **DM**. Link di caption tidak bisa diklik,
+  dan stiker link di Story tidak menampilkan gambar.
 
 ## 📤 Membagikan Link dengan Nama Tamu
 

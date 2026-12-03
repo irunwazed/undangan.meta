@@ -6,9 +6,11 @@ import '../styles/global.css';
 interface Props { title?: string; description?: string }
 const { title = invitation.meta.title, description = invitation.meta.description } = Astro.props;
 const { meta } = invitation;
-/* pratinjau link (WhatsApp dll.) butuh alamat lengkap */
-const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+/* pratinjau link (WhatsApp, Facebook, DM Instagram) butuh alamat gambar lengkap */
 const ogImage = meta.ogImage && new URL(meta.ogImage, Astro.site).href;
+const ogType = ogImage && (ogImage.endsWith('.png') ? 'image/png' : 'image/jpeg');
+const ogAlt = `Undangan pernikahan ${invitation.couple.bride.name} & ${invitation.couple.groom.name}`;
+const siteName = `${invitation.couple.bride.name} & ${invitation.couple.groom.name}`;
 ---
 
 <!doctype html>
@@ -20,14 +22,21 @@ const ogImage = meta.ogImage && new URL(meta.ogImage, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Preview link (OG / WhatsApp) -->
+    <!-- Preview link (OG). og:url sengaja tidak dipasang: Facebook akan memakainya
+         sebagai tujuan klik sehingga ?to=Nama pada link tamu hilang -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:url" content={pageUrl} />
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage?.startsWith('https:') && <meta property="og:image:secure_url" content={ogImage} />}
+    {ogImage && <meta property="og:image:type" content={ogType} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={ogAlt} />}
     {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:image:alt" content={ogAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

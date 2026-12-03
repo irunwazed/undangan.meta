@@ -77,8 +77,9 @@ export const invitation = {
     description:
       'Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dan memberikan doa restu di hari pernikahan Meta Fransiska & Ridho Permadi.',
     themeColor: '#FDF7F5',
-    /** Path gambar preview (1200x630), atau '' jika belum ada */
-    ogImage: '/images/og.jpg',
+    /** Path gambar preview (1200x630), atau '' jika belum ada.
+        Bila gambarnya diganti, pakai nama berkas baru agar tidak tertahan cache Facebook/WhatsApp */
+    ogImage: '/images/og-v2.jpg',
   },
 
   /* ------------------------------------------------------------------ */
