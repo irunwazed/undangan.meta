@@ -47,9 +47,10 @@ const home = Astro.site?.href ?? '/';
     <p class="meta">Bagikan undangan</p>
     <div class="share-actions">
       <a class="btn" id="share-fb" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(home)}`} target="_blank" rel="noopener"><Icon name="facebook" />Facebook</a>
-      <button class="btn" type="button" id="share-ig"><Icon name="instagram" />Instagram</button>
+      <button class="btn" type="button" id="share-ig"><Icon name="instagram" />DM Instagram</button>
+      <button class="btn" type="button" id="share-story"><Icon name="instagram" />Gambar Story</button>
     </div>
-    <p class="small muted">Untuk Instagram, link disalin dan gambar Story disiapkan.</p>
+    <p class="small muted">Di HP, tombol DM membuka menu bagikan: pilih Instagram, lalu chat tujuan.</p>
   </div>
 
   <p class="tamat mono" aria-hidden="true"><span>꥟</span>tamat<span>꥟</span></p>

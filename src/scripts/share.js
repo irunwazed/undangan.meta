@@ -1,6 +1,6 @@
 /* Bagikan ke Facebook & Instagram: tombol di penutup undangan dan gambar siap unggah */
 import { $, copyText, showToast, touchDevice } from './lib.js';
-import { facebookUrl, INSTAGRAM } from './guestlink.js';
+import { facebookUrl, INSTAGRAM, INSTAGRAM_DM } from './guestlink.js';
 
 export const STORY_IMAGE = '/images/share/story.jpg';
 
@@ -48,6 +48,28 @@ export async function shareImage(url) {
   return 'downloaded';
 }
 
+/* DM Instagram: di HP hanya link yang dibagikan supaya muncul kartu preview;
+   pesannya disalin untuk ditempel. Komputer tidak punya menu itu, jadi inbox dibuka */
+export async function shareToDm(link, message) {
+  const label = message === link ? 'Link' : 'Pesan';
+  const copied = copyText(message).then(
+    () => true,
+    () => false
+  );
+  if (touchDevice && navigator.share) {
+    try {
+      await navigator.share({ url: link });
+      if (await copied) showToast(`${label} juga tersalin, bisa ditempel di chat`);
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  /* dibuka sebelum menunggu apa pun agar tidak diblokir */
+  window.open(INSTAGRAM_DM, '_blank', 'noopener');
+  showToast((await copied) ? `${label} tersalin, tempel di DM Instagram` : 'Gagal menyalin');
+}
+
 /* tombol "Bagikan undangan" di penutup: selalu link umum, tanpa nama tamu */
 export function initShare() {
   const box = $('#share');
@@ -64,17 +86,16 @@ export function initShare() {
     seen.observe(box);
   }
 
-  $('#share-ig').addEventListener('click', async () => {
-    const copied = copyText(link).then(
-      () => true,
-      () => false
-    );
+  $('#share-ig').addEventListener('click', () => shareToDm(link, link));
+
+  $('#share-story').addEventListener('click', async () => {
     if (!touchDevice) {
       /* komputer: unduh gambar lalu buka Instagram (dibuka segera agar tidak diblokir) */
       downloadImage(STORY_IMAGE);
       window.open(INSTAGRAM, '_blank', 'noopener');
+    } else if ((await shareImage(STORY_IMAGE)) !== 'downloaded') {
+      return;
     }
-    showToast((await copied) ? 'Link disalin, tempel di Instagram' : 'Gagal menyalin link');
-    if (touchDevice && (await shareImage(STORY_IMAGE)) === 'downloaded') showToast('Gambar diunduh, unggah di Instagram');
+    showToast('Gambar diunduh, unggah di Instagram');
   });
 }

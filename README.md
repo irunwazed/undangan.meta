@@ -84,9 +84,12 @@ Contoh (Netlify): build command `npm run build`, publish directory `dist`.
 
 ### Tombol bagikan dan gambar Story/Feed
 
-- `/buat`: tiap tamu punya tombol WhatsApp, Facebook, dan Instagram. Untuk dua yang terakhir
+- `/buat`: tiap tamu punya tombol WhatsApp, Facebook, dan DM Instagram. Untuk dua yang terakhir
   pesan disalin otomatis, tinggal ditempel.
-- Penutup undangan: tamu bisa membagikan link umum (tanpa nama) ke Facebook atau Instagram.
+- DM Instagram: di HP membuka menu bagikan berisi link saja (agar muncul preview); di komputer
+  membuka inbox Instagram.
+- Penutup undangan: tamu bisa membagikan link umum (tanpa nama) ke Facebook atau DM Instagram,
+  atau mengambil gambar Story.
 - Gambar unggahan ada di `public/images/share/` (`story.jpg` 1080×1920, `feed.jpg` 1080×1350).
   Nama dan tanggal pada gambar **tidak** ikut berubah otomatis.
 
