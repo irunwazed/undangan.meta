@@ -1,7 +1,7 @@
 /* Halaman /buat: dari daftar nama menjadi link & pesan untuk WhatsApp, Facebook, Instagram */
-import { $, $$, escapeHtml, copyText, showToast, store } from './lib.js';
+import { $, $$, escapeHtml, copyText, showToast, store, touchDevice } from './lib.js';
 import { parseNames, guestLink, guestMessage, whatsappUrl, facebookUrl, INSTAGRAM_DM } from './guestlink.js';
-import { shareImage, shareToDm, prepareImage } from './share.js';
+import { shareImage, shareToDm, prepareImage, FEED_IMAGE } from './share.js';
 
 const NAMES_KEY = 'ur_gen_names';
 const MESSAGE_KEY = 'ur_gen_message';
@@ -22,7 +22,7 @@ const card = ({ name, link, message }, i) => `
     <div class="gen-actions">
       <a class="btn btn-cta gen-wa" href="${escapeHtml(whatsappUrl(message))}" target="_blank" rel="noopener">Kirim WhatsApp</a>
       <a class="btn btn-sm gen-social" href="${escapeHtml(facebookUrl(link))}" target="_blank" rel="noopener" data-send="Facebook" data-i="${i}">Facebook</a>
-      <a class="btn btn-sm gen-social" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-dm="${i}">DM Instagram</a>
+      <a class="btn btn-sm gen-social" href="${INSTAGRAM_DM}" target="_blank" rel="noopener" data-dm="${i}">Salin undangan IG</a>
       <button class="btn btn-sm" type="button" data-act="message" data-i="${i}">Salin pesan</button>
       <button class="btn btn-sm" type="button" data-act="link" data-i="${i}">Salin link</button>
       <a class="btn btn-sm" href="${escapeHtml(link)}" target="_blank" rel="noopener">Buka</a>
@@ -60,8 +60,7 @@ listEl.addEventListener('click', async (e) => {
   const dm = e.target.closest('[data-dm]');
   if (dm) {
     e.preventDefault();
-    const { link, message } = guests[dm.dataset.dm];
-    await shareToDm(link, message);
+    await shareToDm(guests[dm.dataset.dm].message);
     return;
   }
   /* Facebook tidak bisa diisi pesan otomatis: pesan disalin, tinggal ditempel */
@@ -93,6 +92,9 @@ $$('[data-share-image]').forEach((btn) => {
     if ((await shareImage(url)) === 'downloaded') showToast('Gambar diunduh');
   });
 });
+
+/* disiapkan lebih dulu agar menu bagikan di HP langsung terbuka */
+if (touchDevice) prepareImage(FEED_IMAGE);
 
 $('#gen-local').hidden = !['localhost', '127.0.0.1'].includes(window.location.hostname);
 render();

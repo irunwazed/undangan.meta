@@ -84,11 +84,11 @@ Contoh (Netlify): build command `npm run build`, publish directory `dist`.
 
 ### Tombol bagikan dan gambar Story/Feed
 
-- `/buat`: tiap tamu punya tombol WhatsApp, Facebook, dan DM Instagram. Untuk dua yang terakhir
-  pesan disalin otomatis, tinggal ditempel.
-- DM Instagram: di HP membuka menu bagikan berisi link saja (agar muncul preview); di komputer
-  membuka inbox Instagram.
-- Penutup undangan: tamu bisa membagikan link umum (tanpa nama) ke Facebook atau DM Instagram,
+- `/buat`: tiap tamu punya tombol WhatsApp, Facebook, dan Salin undangan IG. Untuk dua yang
+  terakhir pesan disalin otomatis, tinggal ditempel.
+- Salin undangan IG: kirim `feed.jpg` ke DM sebagai foto (di HP lewat menu bagikan, di komputer
+  diunduh), lalu tempel teks berisi link sebagai chat berikutnya.
+- Penutup undangan: tamu bisa membagikan link umum (tanpa nama) ke Facebook atau Instagram,
   atau mengambil gambar Story.
 - Gambar unggahan ada di `public/images/share/` (`story.jpg` 1080×1920, `feed.jpg` 1080×1350).
   Nama dan tanggal pada gambar **tidak** ikut berubah otomatis.
@@ -99,7 +99,7 @@ Contoh (Netlify): build command `npm run build`, publish directory `dist`.
   Di hosting lain, pasang variabel `URL=https://domain-anda.com` sebelum build.
 - Setelah deploy, tempel link di [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
   lalu tekan **Scrape Again** agar preview lama diganti.
-- Instagram hanya menampilkan preview link di **DM**. Link di caption tidak bisa diklik,
+- DM Instagram bisa tidak menampilkan preview link walau tag di situs sudah benar. Link di caption tidak bisa diklik,
   dan stiker link di Story tidak menampilkan gambar.
 
 ## 📤 Membagikan Link dengan Nama Tamu

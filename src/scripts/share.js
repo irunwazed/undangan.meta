@@ -3,6 +3,7 @@ import { $, copyText, showToast, touchDevice } from './lib.js';
 import { facebookUrl, INSTAGRAM, INSTAGRAM_DM } from './guestlink.js';
 
 export const STORY_IMAGE = '/images/share/story.jpg';
+export const FEED_IMAGE = '/images/share/feed.jpg';
 
 const files = new Map();
 const fileName = (url) => `undangan-${url.split('/').pop()}`;
@@ -48,26 +49,25 @@ export async function shareImage(url) {
   return 'downloaded';
 }
 
-/* DM Instagram: di HP hanya link yang dibagikan supaya muncul kartu preview;
-   pesannya disalin untuk ditempel. Komputer tidak punya menu itu, jadi inbox dibuka */
-export async function shareToDm(link, message) {
-  const label = message === link ? 'Link' : 'Pesan';
+/* DM Instagram tidak bisa diandalkan menampilkan preview link, jadi undangan dikirim
+   dua langkah: gambar sebagai foto, lalu teks berisi link yang sudah tersalin */
+export async function shareToDm(message) {
   const copied = copyText(message).then(
     () => true,
     () => false
   );
-  if (touchDevice && navigator.share) {
-    try {
-      await navigator.share({ url: link });
-      if (await copied) showToast(`${label} juga tersalin, bisa ditempel di chat`);
-      return;
-    } catch (error) {
-      if (error.name === 'AbortError') return;
-    }
+  let result = 'downloaded';
+  if (touchDevice) {
+    result = await shareImage(FEED_IMAGE);
+    if (result === 'cancelled') return;
+  } else {
+    /* dibuka sebelum menunggu apa pun agar tidak diblokir */
+    downloadImage(FEED_IMAGE);
+    window.open(INSTAGRAM_DM, '_blank', 'noopener');
   }
-  /* dibuka sebelum menunggu apa pun agar tidak diblokir */
-  window.open(INSTAGRAM_DM, '_blank', 'noopener');
-  showToast((await copied) ? `${label} tersalin, tempel di DM Instagram` : 'Gagal menyalin');
+  if (!(await copied)) showToast('Teks undangan gagal disalin');
+  else if (result === 'shared') showToast('Teks tersalin, tempel di chat setelah gambar');
+  else showToast('Gambar diunduh. Kirim di DM, lalu tempel teksnya');
 }
 
 /* tombol "Bagikan undangan" di penutup: selalu link umum, tanpa nama tamu */
@@ -81,12 +81,16 @@ export function initShare() {
     const seen = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       seen.disconnect();
+      prepareImage(FEED_IMAGE);
       prepareImage(STORY_IMAGE);
     });
     seen.observe(box);
   }
 
-  $('#share-ig').addEventListener('click', () => shareToDm(link, link));
+  const igButton = $('#share-ig');
+  igButton.addEventListener('click', () => shareToDm(`${igButton.dataset.title}
+
+${link}`));
 
   $('#share-story').addEventListener('click', async () => {
     if (!touchDevice) {

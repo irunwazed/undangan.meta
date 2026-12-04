@@ -7,7 +7,7 @@ import Garlands from './ornaments/Garlands.astro';
 import Rafflesia from './ornaments/Rafflesia.astro';
 import Monogram from './ornaments/Monogram.astro';
 
-const { closing, couple, gift } = invitation;
+const { closing, couple, gift, meta } = invitation;
 /* diganti alamat yang sedang dibuka oleh share.js */
 const home = Astro.site?.href ?? '/';
 ---
@@ -43,15 +43,15 @@ const home = Astro.site?.href ?? '/';
     <p class="body">{closing.greeting}. Kehadiran dan doa restumu adalah hadiah terindah bagi kami.</p>
   </div>
 
-  <div class="share" id="share" data-rise>
+  <!-- <div class="share" id="share" data-rise>
     <p class="meta">Bagikan undangan</p>
     <div class="share-actions">
       <a class="btn" id="share-fb" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(home)}`} target="_blank" rel="noopener"><Icon name="facebook" />Facebook</a>
-      <button class="btn" type="button" id="share-ig"><Icon name="instagram" />DM Instagram</button>
+      <button class="btn" type="button" id="share-ig" data-title={meta.title}><Icon name="instagram" />Salin undangan IG</button>
       <button class="btn" type="button" id="share-story"><Icon name="instagram" />Gambar Story</button>
     </div>
-    <p class="small muted">Di HP, tombol DM membuka menu bagikan: pilih Instagram, lalu chat tujuan.</p>
-  </div>
+    <p class="small muted">Untuk DM Instagram: kirim gambarnya, lalu tempel teks undangan yang sudah tersalin.</p>
+  </div> -->
 
   <p class="tamat mono" aria-hidden="true"><span>꥟</span>tamat<span>꥟</span></p>
 </section>
