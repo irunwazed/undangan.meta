@@ -99,6 +99,9 @@ Contoh (Netlify): build command `npm run build`, publish directory `dist`.
   Di hosting lain, pasang variabel `URL=https://domain-anda.com` sebelum build.
 - Setelah deploy, tempel link di [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/)
   lalu tekan **Scrape Again** agar preview lama diganti.
+- `og:url` diisi halaman utama saat build, lalu ditambah `?to=Nama` oleh Netlify Edge Function
+  (`netlify/edge-functions/og-url.ts`). Di hosting selain Netlify, og:url tetap halaman utama.
+- Instagram memakai cache Meta per link: setelah deploy, uji dengan link `?to=` yang belum pernah dikirim.
 - DM Instagram bisa tidak menampilkan preview link walau tag di situs sudah benar. Link di caption tidak bisa diklik,
   dan stiker link di Story tidak menampilkan gambar.
 

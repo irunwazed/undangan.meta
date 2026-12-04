@@ -10,6 +10,7 @@ const { meta } = invitation;
 const ogImage = meta.ogImage && new URL(meta.ogImage, Astro.site).href;
 const ogType = ogImage && (ogImage.endsWith('.png') ? 'image/png' : 'image/jpeg');
 const ogAlt = `Undangan pernikahan ${invitation.couple.bride.name} & ${invitation.couple.groom.name}`;
+const home = new URL('/', Astro.site).href;
 const siteName = `${invitation.couple.bride.name} & ${invitation.couple.groom.name}`;
 ---
 
@@ -22,9 +23,10 @@ const siteName = `${invitation.couple.bride.name} & ${invitation.couple.groom.na
     <title>{title}</title>
     <meta name="description" content={description} />
 
-    <!-- Preview link (OG). og:url sengaja tidak dipasang: Facebook akan memakainya
-         sebagai tujuan klik sehingga ?to=Nama pada link tamu hilang -->
+    <!-- Preview link (OG). og:url ditambah ?to=Nama oleh netlify/edge-functions/og-url.ts,
+         supaya Facebook tetap membuka link dengan nama tamu. Instagram butuh og:url -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={home} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -42,6 +44,8 @@ const siteName = `${invitation.couple.bride.name} & ${invitation.couple.groom.na
     <meta name="twitter:description" content={description} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
